@@ -113,13 +113,13 @@
         box-shadow: 0 4px 10px rgba(70,45,20,.2); }
 
       /* RAIL (tour progress) */
-      #rail { left: 40px; top: 700px; width: 72px; height: 600px; opacity: 0; }
+      #rail { left: 40px; top: 560px; width: 72px; height: 610px; opacity: 0; }
       .rail-track { position: absolute; left: 33px; top: 30px; width: 6px; height: 540px; border-radius: 3px; background: rgba(255,248,238,.35); }
       .rail-fill { position: absolute; left: 33px; top: 30px; width: 6px; height: 540px; border-radius: 3px; background: var(--oak); transform-origin: top center; }
       .node { position: absolute; left: 4px; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,248,238,.88); display: grid; place-items: center;
         box-shadow: 0 6px 18px rgba(20,14,8,.35); }
       .node svg { width: 34px; height: 34px; }
-      #n1 { top: 0; } #n2 { top: 180px; } #n3 { top: 360px; } #n4 { top: 540px; }
+      #n1 { top: 0px; } #n2 { top: 135px; } #n3 { top: 270px; } #n4 { top: 405px; } #n5 { top: 540px; }
       .node .on { position: absolute; inset: 0; border-radius: 50%; background: var(--oak); transform: scale(0); }
       .node svg { position: relative; }
 
@@ -131,11 +131,16 @@
       .loc-place { font-family: var(--font-display); font-weight: 600; font-size: 80px; line-height: 1.05; letter-spacing: -0.01em; opacity: 0; }
 
       /* ROOM TAGS */
-      .tag { left: 140px; top: 1080px; display: flex; align-items: center; gap: 18px; padding: 14px 34px 14px 14px; border-radius: 999px;
+      .tag { left: 132px; top: 1080px; display: flex; align-items: center; gap: 18px; padding: 14px 34px 14px 14px; border-radius: 999px;
         background: rgba(255,248,238,.95); color: var(--ink); box-shadow: 0 12px 30px rgba(20,14,8,.35); opacity: 0; transform-origin: 0% 50%; }
       .tag .ic { width: 72px; height: 72px; border-radius: 50%; background: var(--oak); display: grid; place-items: center; }
       .tag .ic svg { width: 40px; height: 40px; }
       .tag span { font-weight: 800; font-size: 50px; letter-spacing: -0.02em; }
+      .tag.room::before { content: ""; position: absolute; left: -22px; top: 48px; width: 24px; height: 5px; border-radius: 3px; background: var(--oak); }
+      .tag.obj { padding: 10px 28px 10px 10px; gap: 14px; }
+      .tag.obj .ic { width: 56px; height: 56px; }
+      .tag.obj .ic svg { width: 32px; height: 32px; }
+      .tag.obj span { font-size: 42px; }
 
       /* LEPAK */
       .lepak { left: 100px; right: 150px; top: 380px; text-align: center; }
@@ -178,8 +183,8 @@
 
         <!-- footage, back to front -->
         <div class="shot" id="w01"><video id="vs01" src="assets/shots/s01_hook.mp4" data-start="0" data-duration="3.9" muted playsinline></video></div>
-        <div class="shot" id="w02"><video id="vs02" src="assets/shots/s02_gate.mp4" data-start="3.3" data-duration="1.9" muted playsinline></video></div>
-        <div class="shot" id="w03"><video id="vs03" src="assets/shots/s03_walk.mp4" data-start="4.9" data-duration="1.9" muted playsinline></video></div>
+        <div class="shot" id="w02"><video id="vs02" src="assets/shots/s02_gate.mp4" data-start="3.3" data-duration="2.4" muted playsinline></video></div>
+        <div class="shot" id="w03"><video id="vs03" src="assets/shots/s03_walk.mp4" data-start="5.4" data-duration="1.4" muted playsinline></video></div>
         <div class="shot" id="w04"><video id="vs04" src="assets/shots/s04_layout.mp4" data-start="6.4" data-duration="2.9" muted playsinline></video></div>
         <div class="shot" id="w05"><video id="vs05" src="assets/shots/s05_dining.mp4" data-start="9.0" data-duration="1.7" muted playsinline></video></div>
         <div class="shot" id="w06"><video id="vs06" src="assets/shots/s06_saji.mp4" data-start="10.5" data-duration="1.2" muted playsinline></video></div>
@@ -227,10 +232,11 @@
         <!-- tour rail -->
         <div id="rail">
           <div class="rail-track"></div><div class="rail-fill"></div>
-          <div class="node" id="n1"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></div>
-          <div class="node" id="n2"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/></svg></div>
-          <div class="node" id="n3"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></svg></div>
-          <div class="node" id="n4"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></div>
+          <div class="node" id="n1"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg></div>
+          <div class="node" id="n2"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/></svg></div>
+          <div class="node" id="n3"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h18M6 10v9M18 10v9"/><path d="M8 7a4 3 0 0 1 8 0"/></svg></div>
+          <div class="node" id="n4"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></svg></div>
+          <div class="node" id="n5"><i class="on"></i><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></div>
         </div>
 
         <!-- location -->
@@ -242,11 +248,12 @@
           </div>
         </div>
 
-        <!-- room tags -->
-        <div class="tag" id="tg1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/></svg></div><span>Ruang tamu</span></div>
-        <div class="tag" id="tg2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h18M6 12v8M18 12v8"/><path d="M7 12a5 5 0 0 1 10 0"/></svg></div><span>Ruang makan</span></div>
-        <div class="tag" id="tg3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20"/></svg></div><span>Dapur</span></div>
-        <div class="tag" id="tg4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/></svg></div><span>Bilik tidur</span></div>
+        <!-- room tags (each row level with its rail node) -->
+        <div class="tag room" id="tg0" style="top:542px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg></div><span>Parking luas</span></div>
+        <div class="tag room" id="tg1" style="top:677px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 17v2M19 17v2"/></svg></div><span>Ruang tamu</span></div>
+        <div class="tag room" id="tg2" style="top:812px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10h18M6 10v9M18 10v9"/><path d="M8 7a4 3 0 0 1 8 0"/></svg></div><span>Ruang makan</span></div>
+        <div class="tag room" id="tg3" style="top:947px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></svg></div><span>Dapur</span></div>
+        <div class="tag room" id="tg4" style="top:1082px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></div><span>Bilik tidur</span></div>
 
         <!-- lepak -->
         <div class="lepak shadow">
@@ -254,11 +261,12 @@
           <div class="lepak-2">lepak sini <em>je.</em></div>
         </div>
 
-        <div class="tag" id="tg5"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/></svg></div><span>Spot lepak</span></div>
-        <div class="tag" id="tg6"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14"/></svg></div><span>Tuala</span></div>
-        <div class="tag" id="tg7"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3h8l3 8H5z"/><path d="M12 11v7M8 21h8"/></svg></div><span>Lampu tidur</span></div>
-        <div class="tag" id="tg8"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><path d="M8 21h8M12 17v4"/></svg></div><span>Sudut bersiap</span></div>
+        <div class="tag obj" id="tg5" style="left:520px;top:1010px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/></svg></div><span>Spot lepak</span></div>
+        <div class="tag obj" id="tg6" style="left:330px;top:1000px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14"/></svg></div><span>Tuala</span></div>
+        <div class="tag obj" id="tg7" style="left:360px;top:790px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3h8l3 8H5z"/><path d="M12 11v7M8 21h8"/></svg></div><span>Lampu tidur</span></div>
+        <div class="tag obj" id="tg8" style="left:230px;top:360px"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><path d="M8 21h8M12 17v4"/></svg></div><span>Sudut bersiap</span></div>
         <svg class="doodle" viewBox="0 0 600 70"><path id="dpath" d="M12 46 C 140 14, 300 64, 588 22" stroke="#ecc995" stroke-width="11" fill="none" stroke-linecap="round"/></svg>
+        <svg class="callout" id="co3" style="left:330px;top:1220px" viewBox="0 0 380 380"><circle cx="190" cy="190" r="165" stroke="#fff8ee" stroke-width="8" stroke-dasharray="26 18" fill="none"/></svg>
         <svg class="callout" id="co1" style="left:560px;top:1300px" viewBox="0 0 380 380"><circle cx="190" cy="190" r="170" stroke="#fff8ee" stroke-width="8" stroke-dasharray="26 18" fill="none"/></svg>
         <div class="glow" id="gl1" style="left:540px;top:1060px"></div>
         <svg class="callout" id="co2" style="left:540px;top:1060px" viewBox="0 0 380 380"><circle cx="190" cy="190" r="150" stroke="#ecc995" stroke-width="7" stroke-dasharray="20 16" fill="none"/></svg>
@@ -358,28 +366,28 @@
       // T1: circle iris (round-mirror motif) opens onto the gate
       tl.fromTo("#w02", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 0.5, ease: "power3.inOut", immediateRender: false }, 3.3);
       tl.fromTo("#ring1", { opacity: 1, scale: 0 }, { scale: 12, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 3.3).to("#ring1", { opacity: 0, duration: 0.15 }, 3.7);
-      tl.fromTo("#w02 video", { scale: 1.25 }, { scale: 1.02, duration: 1.6, ease: "power2.out", immediateRender: false }, 3.3);
+      tl.fromTo("#w02 video", { scale: 1.25 }, { scale: 1.0, duration: 2.1, ease: "power2.out", immediateRender: false }, 3.3);
       // location + rail
       tl.fromTo("#scrimBot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 3.6);
-      tl.fromTo(".pin", { scale: 0, y: -80 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(2.6)", immediateRender: false }, 3.75);
-      textIn(".loc-brand", 3.9, { x: -50, y: 0, axis: "x", dur: 0.45 });
-      textIn(".loc-place", 4.0, { x: -70, y: 0, axis: "x", dur: 0.5 });
+      tl.fromTo(".pin", { scale: 0, y: -80 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(2.6)", immediateRender: false }, 4.3);
+      textIn(".loc-brand", 4.45, { x: -50, y: 0, axis: "x", dur: 0.45 });
+      textIn(".loc-place", 4.55, { x: -70, y: 0, axis: "x", dur: 0.5 });
       textOut(".loc", 6.2, { x: -60, y: 0, axis: "x" });
-      tl.fromTo("#rail", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 3.8);
+      tl.fromTo("#rail", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, 3.4);
       const node = (n, at) => {
         tl.fromTo(`#${n} .on`, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at);
         tl.fromTo(`#${n}`, { scale: 1 }, { scale: 1.25, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, at);
       };
-      node("n1", 3.95);
+      node("n1", 3.6);
       // T2: whip left (gate -> walkway), no gap: incoming covers from the right
-      tl.to("#w02", { x: -540, filter: "blur(18px)", duration: 0.25, ease: "power2.in" }, 4.9);
-      tl.fromTo("#w03", { x: 760, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 4.9);
-      tl.fromTo("#w03 video", { scale: 1 }, { scale: 1.08, duration: 1.9, ease: "none", immediateRender: false }, 4.9);
+      tl.to("#w02", { x: -540, filter: "blur(18px)", duration: 0.25, ease: "power2.in" }, 5.4);
+      tl.fromTo("#w03", { x: 760, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 5.4);
+      tl.fromTo("#w03 video", { scale: 1 }, { scale: 1.08, duration: 1.4, ease: "none", immediateRender: false }, 5.4);
       // T3: push-through into the house
       tl.to("#w03", { scale: 2.6, opacity: 0, filter: "blur(14px)", duration: 0.35, ease: "power3.in" }, 6.3);
       tl.fromTo("#w04", { scale: 1.4, filter: "blur(16px)", opacity: 0 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 6.4);
       tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.35, duration: 0.1, ease: "none", immediateRender: false }, 6.45).to("#flash", { opacity: 0, duration: 0.35 }, 6.55);
-      tl.to("#rail .rail-fill", { scaleY: 1 / 3, duration: 0.35, ease: "power2.inOut" }, 6.4);
+      tl.to("#rail .rail-fill", { scaleY: 0.25, duration: 0.35, ease: "power2.inOut" }, 6.4);
       node("n2", 6.7);
       // tags
       const tag = (id, at, out) => {
@@ -387,18 +395,21 @@
         dirBlur(id, at, 22, 0, 0.4, "x");
         if (out) { tl.to(id, { opacity: 0, x: -80, duration: 0.25, ease: "power2.in" }, out); }
       };
+      tag("#tg0", 3.65, 5.3);
       tag("#tg1", 6.75, 8.85);
+      tl.to("#rail .rail-fill", { scaleY: 0.5, duration: 0.3, ease: "power2.inOut" }, 8.85);
+      node("n3", 9.05);
       // 9.0 dining: beat cut, quick bump
       tl.fromTo("#w05", { scale: 1.06 }, { scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 9.0);
-      tag("#tg2", 9.1, 11.25);
+      tag("#tg2", 9.1, 10.35);
+      tl.to("#rail .rail-fill", { scaleY: 0.75, duration: 0.3, ease: "power2.inOut" }, 10.3);
+      node("n4", 10.5);
+      tag("#tg3", 10.55, 12.6);
       // 10.5 tudung saji: zoom punch
       tl.fromTo("#w06", { scale: 1.22 }, { scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, 10.5);
       // T4: kitchen slides up like a page
       tl.fromTo("#w07", { y: 1920, filter: "blur(18px)" }, { y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, 11.35);
       tl.to("#w06", { y: -500, duration: 0.32, ease: "power3.in" }, 11.35);
-      tl.to("#rail .rail-fill", { scaleY: 2 / 3, duration: 0.35, ease: "power2.inOut" }, 11.4);
-      node("n3", 11.65);
-      tag("#tg3", 11.65, 12.6);
       // breakdown build (music drops out 12.47 – 13.47): push in + vignette
       tl.fromTo("#w07 video", { scale: 1 }, { scale: 1.16, duration: 1.9, ease: "power2.in", immediateRender: false }, 11.6);
       tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.85, duration: 1.0, ease: "power1.in", immediateRender: false }, 12.45).set("#dim", { opacity: 0 }, 13.5);
@@ -439,7 +450,7 @@
       tl.fromTo("#w12 video", { scale: 1.12 }, { scale: 1, duration: 2.6, ease: "sine.out", immediateRender: false }, 21.0);
       tl.to(["#c1", "#c2", "#c3"], { scale: 1.25, opacity: 0, duration: 0.4, ease: "power2.in", stagger: 0.04 }, 21.1);
       tl.to("#rail .rail-fill", { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, 21.2);
-      node("n4", 21.6);
+      node("n5", 21.6);
       tl.to("#scrimBot", { opacity: 1, duration: 0.3 }, 21.4);
       tag("#tg4", 21.65, 23.8);
 
@@ -524,6 +535,9 @@
       tl.to(dp, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 14.95);
       tl.to(".doodle", { opacity: 0, duration: 0.3 }, 17.0);
       tl.to("#scrimBot", { opacity: 1, duration: 0.3 }, 15.4);
+      tl.fromTo("#co3", { opacity: 0, scale: 0.3, rotation: -120 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)", immediateRender: false }, 15.5);
+      tl.to("#co3", { rotation: 60, duration: 1.0, ease: "none" }, 15.95);
+      tl.to("#co3", { opacity: 0, scale: 1.3, duration: 0.25 }, 16.95);
       tag("#tg5", 15.55, 17.05);
       tl.to("#scrimBot", { opacity: 0, duration: 0.3 }, 17.1);
       twinkle("#hs3", 15.0, 860, 470);

@@ -18,7 +18,7 @@
    "id": "s02_gate",
    "src": "v26",
    "at": 3.3,
-   "dur": 1.9,
+   "dur": 2.4,
    "start": 2.7,
    "reverse": true,
    "rate": 1.0
@@ -26,8 +26,8 @@
   {
    "id": "s03_walk",
    "src": "v25",
-   "at": 4.9,
-   "dur": 1.9,
+   "at": 5.4,
+   "dur": 1.4,
    "start": 0.3,
    "zoom": 1.7,
    "cx": 0.95,
@@ -42,20 +42,23 @@
   },
   {
    "id": "s05_dining",
-   "src": "v18",
+   "src": "v04",
    "at": 9.0,
    "dur": 1.7,
-   "start": 1.3
+   "start": 0.5,
+   "zoom": 1.2,
+   "cx": 0.4,
+   "cy": 0.9
   },
   {
    "id": "s06_saji",
-   "src": "v04",
+   "src": "v11",
    "at": 10.5,
    "dur": 1.2,
-   "start": 0.7,
-   "zoom": 1.3,
-   "cx": 0.4,
-   "cy": 0.85
+   "start": 2.0,
+   "zoom": 1.1,
+   "cx": 0.5,
+   "cy": 0.8
   },
   {
    "id": "s07_kitchen",
