@@ -1,0 +1,29 @@
+{
+  "title": "Kitastay Forest Heights - Baru sampai, dah rasa nak tambah semalam",
+  "bpm": 100,
+  "first_downbeat": 1.8,
+  "note": "src = album clip number (v01..v44, album order). start = media seconds. All film durations sit on the 0.6 s beat grid.",
+  "segments": [
+    {"act": "hook",    "src": "v36", "start": 0.75, "dur": 3.6, "why": "camera walks past foyer wall, living room opens at film 1.8 s"},
+
+    {"act": "arrive",  "src": "v26", "start": 0.8, "src_dur": 1.8, "dur": 1.8, "reverse": true, "why": "front gate swings open (clip played backwards)"},
+    {"act": "arrive",  "src": "v25", "start": 0.4, "dur": 1.8, "why": "tracking past garden toward the porch"},
+    {"act": "arrive",  "src": "v02", "start": 3.3, "dur": 3.0, "why": "layout shot: living, dining, kitchen and stairs in one move"},
+    {"act": "arrive",  "src": "v18", "start": 1.4, "dur": 1.8, "why": "dining table into living room, same rightward drift"},
+    {"act": "arrive",  "src": "v05", "start": 4.0, "dur": 1.8, "why": "kitchen opens up"},
+
+    {"act": "reasons", "src": "v03", "start": 0.9, "dur": 3.6, "why": "hero: big sofa + throw, pans to stairs - 'Malam ni, lepak sini je.'"},
+    {"act": "reasons", "src": "v23", "start": 1.6, "dur": 1.2, "why": "detail: trailing plant on lit TV shelf"},
+    {"act": "reasons", "src": "v04", "start": 0.6, "dur": 1.8, "why": "detail: rattan tudung saji on dining table"},
+    {"act": "reasons", "src": "v11", "start": 1.4, "dur": 1.8, "why": "kitchen: granite top, sink and hob"},
+    {"act": "reasons", "src": "v09", "start": 3.6, "dur": 1.2, "why": "detail: water dispenser, hand soap"},
+    {"act": "reasons", "src": "v29", "start": 2.4, "dur": 3.6, "why": "hero: master bed push-in with warm lamp"},
+    {"act": "reasons", "src": "v27", "start": 0.0, "dur": 1.2, "why": "detail: rolled towels on bed"},
+    {"act": "reasons", "src": "v33", "start": 2.6, "dur": 1.8, "why": "colourful rug, lamp and plant"},
+    {"act": "reasons", "src": "v28", "start": 0.0, "dur": 1.2, "why": "detail: lamp and pillows"},
+    {"act": "reasons", "src": "v31", "start": 1.4, "dur": 1.8, "why": "bed with towels, lamps either side"},
+
+    {"act": "close",   "src": "v30", "start": 2.6, "src_dur": 2.7, "dur": 3.6, "why": "slowed: warm lamp on nightstand"},
+    {"act": "close",   "src": "v32", "start": 0.57, "dur": 8.4, "why": "long pan to curtains, window light and towels; CTA sits on this"}
+  ]
+}

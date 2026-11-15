@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait" data-composition-variables='[
+  {"id":"brand","type":"string","label":"Nama homestay","default":"Kitastay"},
+  {"id":"place","type":"string","label":"Lokasi","default":"Forest Heights"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: block; src: url("assets/fonts/fraunces.woff2") format("woff2"); }
+      @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 100 900; font-display: block; src: url("assets/fonts/fraunces-italic.woff2") format("woff2"); }
+      @font-face { font-family: "Jakarta"; font-style: normal; font-weight: 200 800; font-display: block; src: url("assets/fonts/jakarta.woff2") format("woff2"); }
+
+      /* Palette sampled from the house itself */
+      :root {
+        --oak: #d6ae74;      /* TV wall veneer, dining table, rattan tudung saji */
+        --oak-deep: #b98a4e;
+        --sage: #a7bd94;     /* indoor plants */
+        --sofa: #9fb2c4;     /* living-room sofa */
+        --cream: #fff8ee;    /* linen, walls */
+        --ink: #2a2119;
+        --font-display: "Fraunces", Georgia, serif;
+        --font-ui: "Jakarta", "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-ui); color: var(--cream); }
+      .clip { position: absolute; inset: 0; }
+      #film { width: 1080px; height: 1920px; object-fit: cover; }
+
+      .scrim-top { background: linear-gradient(180deg, rgba(34,24,15,.72) 0%, rgba(34,24,15,.5) 30%, rgba(34,24,15,0) 56%); opacity: 0; }
+      .scrim-bot { background: linear-gradient(0deg, rgba(34,24,15,.55) 0%, rgba(34,24,15,.25) 38%, rgba(34,24,15,0) 60%); opacity: 0; }
+
+      .shadow { text-shadow: 0 2px 4px rgba(20,14,8,.5), 0 6px 30px rgba(20,14,8,.6); }
+
+      /* HOOK */
+      #hook { pointer-events: none; }
+      .hook-a { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 96px; letter-spacing: -0.01em; }
+      .hook-a .w { display: inline-block; }
+      .hook-b { position: absolute; left: 130px; right: 150px; top: 520px; text-align: center; font-weight: 800; font-size: 82px; line-height: 1.04; letter-spacing: -0.025em; }
+      .hook-b .line { display: block; }
+      .hl { position: relative; display: inline-block; padding: 0 14px; }
+      .hl::before { content: ""; position: absolute; left: 0; right: 0; top: 14%; bottom: 6%; background: var(--oak); border-radius: 14px; z-index: -1; transform: scaleX(var(--hl, 0)); transform-origin: left center; }
+      .hl span { color: var(--ink); text-shadow: none; }
+
+      /* LOCATION LABEL */
+      .loc { position: absolute; left: 90px; top: 1150px; display: flex; align-items: center; gap: 22px; }
+      .pin { width: 92px; height: 92px; border-radius: 50%; background: var(--oak); display: grid; place-items: center; box-shadow: 0 8px 26px rgba(20,14,8,.35); }
+      .pin svg { width: 46px; height: 46px; }
+      .loc-text { overflow: hidden; }
+      .loc-brand { font-weight: 800; font-size: 36px; letter-spacing: .32em; text-transform: uppercase; color: var(--cream); opacity: .95; }
+      .loc-place { font-family: var(--font-display); font-weight: 600; font-size: 80px; line-height: 1.05; letter-spacing: -0.01em; }
+      .loc-rule { height: 5px; width: 220px; background: var(--sage); border-radius: 3px; margin-top: 10px; transform-origin: left; }
+
+      /* LEPAK */
+      .lepak { position: absolute; left: 100px; right: 150px; top: 360px; text-align: center; }
+      .lepak-1 { font-weight: 700; font-size: 66px; letter-spacing: -0.015em; }
+      .lepak-2 { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 124px; line-height: 1.02; letter-spacing: -0.02em; color: var(--cream); }
+      .lepak-2 em { font-style: italic; color: var(--oak); }
+
+      /* CTA */
+      .cta { position: absolute; left: 90px; right: 150px; top: 860px; padding: 46px 48px 44px; border-radius: 40px; background: rgba(38,28,19,.78); box-shadow: 0 24px 70px rgba(20,14,8,.4); }
+      .cta-1 { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 92px; line-height: 1; letter-spacing: -0.02em; }
+      .cta-2 { margin-top: 26px; display: flex; align-items: center; gap: 22px; }
+      .dm { flex: none; width: 92px; height: 92px; border-radius: 26px; background: var(--oak); display: grid; place-items: center; }
+      .dm svg { width: 50px; height: 50px; }
+      .cta-2 p { font-weight: 700; font-size: 46px; line-height: 1.16; letter-spacing: -0.01em; }
+      .cta-2 p b { color: var(--oak); font-weight: 800; }
+      .cta-3 { margin-top: 30px; padding-top: 24px; border-top: 2px solid rgba(255,248,238,.18); font-weight: 700; font-size: 28px; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,248,238,.82); }
+      .cta-3 i { font-style: normal; color: var(--sage); padding: 0 .4em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45" data-width="1080" data-height="1920">
+
+      <video id="film" class="clip" src="assets/base.mp4" data-start="0" data-duration="45" data-track-index="0" muted playsinline></video>
+      <audio id="music" src="assets/music.wav" data-start="0" data-duration="45" data-track-index="1" data-volume="1.18"></audio>
+
+      <div id="scrimTop" class="clip scrim-top" data-start="0" data-duration="45" data-track-index="2"></div>
+      <div id="scrimBot" class="clip scrim-bot" data-start="0" data-duration="45" data-track-index="3"></div>
+
+      <!-- 0-3.6 HOOK -->
+      <div id="hook" class="clip" data-start="0" data-duration="3.6" data-track-index="4">
+        <div class="hook-a shadow"><span class="w">Baru</span> <span class="w">sampai…</span></div>
+        <div class="hook-b shadow">
+          <span class="line l1">dah rasa nak</span>
+          <span class="line l2"><span class="hl"><span>tambah semalam.</span></span></span>
+        </div>
+      </div>
+
+      <!-- 3.6-7.2 LOCATION -->
+      <div id="loc" class="clip" data-start="3.6" data-duration="3.6" data-track-index="5">
+        <div class="loc">
+          <div class="pin"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="#2a2119"/><circle cx="12" cy="10" r="2.6" fill="#d6ae74"/></svg></div>
+          <div class="loc-text shadow">
+            <div class="loc-brand" data-var="brand">Kitastay</div>
+            <div class="loc-place" data-var="place">Forest Heights</div>
+            <div class="loc-rule"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13.8-17.4 LEPAK -->
+      <div id="lepak" class="clip" data-start="13.8" data-duration="3.6" data-track-index="6">
+        <div class="lepak shadow">
+          <div class="lepak-1">Malam ni,</div>
+          <div class="lepak-2">lepak sini <em>je.</em></div>
+        </div>
+      </div>
+
+      <!-- 40.2-45 CTA -->
+      <div id="ctaWrap" class="clip" data-start="40.2" data-duration="4.8" data-track-index="7">
+        <div class="cta">
+          <div class="cta-1">Nak stay sini?</div>
+          <div class="cta-2">
+            <div class="dm"><svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" fill="#2a2119"/><path d="M8 12.2l3 2.4 5-5.6" stroke="#d6ae74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <p><b>DM</b> untuk semak<br />tarikh kosong.</p>
+          </div>
+          <div class="cta-3"><span data-var="brand">Kitastay</span><i>·</i><span data-var="place">Forest Heights</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+      document.querySelectorAll("[data-var]").forEach((el) => {
+        const v = vars[el.dataset.var];
+        if (typeof v === "string" && v.length) el.textContent = v;
+      });
+
+      const B = 0.6, T0 = 1.8;                    // 100 BPM grid, first downbeat
+      const tl = gsap.timeline({ paused: true });
+
+      // ---- scrims: only while text is up
+      tl.fromTo("#scrimTop", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 0)
+        .to("#scrimTop", { opacity: 0, duration: 0.3, ease: "none" }, 3.3)
+        .to("#scrimTop", { opacity: 1, duration: 0.3, ease: "none" }, 13.8)
+        .to("#scrimTop", { opacity: 0, duration: 0.35, ease: "none" }, 17.05)
+        .fromTo("#scrimBot", { opacity: 0 }, { opacity: 0.85, duration: 0.3, ease: "none" }, 3.7)
+        .to("#scrimBot", { opacity: 0, duration: 0.3, ease: "none" }, 6.9)
+        .to("#scrimBot", { opacity: 1, duration: 0.4, ease: "none" }, 40.0);
+
+      // ---- HOOK: "Baru sampai…" on frame 1, punchline lands on the reveal downbeat
+      tl.fromTo(".hook-a .w", { y: 46, opacity: 0, filter: "blur(10px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: 0.22 }, 0.06)
+        .to(".hook-a", { y: -36, scale: 0.86, opacity: 0.92, duration: 0.35, ease: "power2.inOut" }, T0 - 0.2)
+        .fromTo(".hook-b .l1", { y: 60, opacity: 0, scale: 1.12 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)" }, T0 - 0.05)
+        .fromTo(".hook-b .l2", { y: 60, opacity: 0, scale: 1.12 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)" }, T0 + 0.1)
+        .fromTo(".hook-b .hl", { "--hl": 0 }, { "--hl": 1, duration: 0.42, ease: "power3.inOut" }, T0 + 0.2)
+        .to("#hook", { opacity: 0, y: -40, duration: 0.28, ease: "power2.in" }, 3.32);
+
+      // ---- LOCATION label: on the gate opening
+      tl.fromTo(".pin", { scale: 0, y: -40 }, { scale: 1, y: 0, duration: 0.45, ease: "back.out(2.5)" }, 3.75)
+        .fromTo(".loc-brand", { x: -40, opacity: 0 }, { x: 0, opacity: 0.95, duration: 0.4, ease: "power3.out" }, 3.9)
+        .fromTo(".loc-place", { x: -60, opacity: 0, clipPath: "inset(0 100% 0 0)" },
+                { x: 0, opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power3.out" }, 4.0)
+        .fromTo(".loc-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 4.2)
+        .to(".loc", { opacity: 0, x: -30, duration: 0.3, ease: "power2.in" }, 6.85);
+
+      // ---- LEPAK line on the lounge hero shot
+      tl.fromTo(".lepak-1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 14.1)
+        .fromTo(".lepak-2", { y: 50, opacity: 0, filter: "blur(8px)" },
+                { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 14.7)
+        .to(".lepak", { opacity: 0, y: -30, duration: 0.35, ease: "power2.in" }, 17.0);
+
+      // ---- CTA: rises on the downbeat, held to the end (4.8 s)
+      tl.fromTo(".cta", { y: 120, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 40.2)
+        .fromTo(".cta-1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 40.4)
+        .fromTo(".cta-2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 40.75)
+        .fromTo(".cta-3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 41.2)
+        .fromTo(".dm", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 42.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -3,3 +3,5 @@ work/
 *.mov
 *.zip
 __pycache__/
+reels/kitastay_hyperframes/assets/*.wav
+reels/kitastay_hyperframes/.hyperframes/
