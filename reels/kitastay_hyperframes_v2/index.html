@@ -71,7 +71,7 @@
       #mg > * { position: absolute; }
 
       /* HOOK */
-      .hook-a { left: 0; right: 0; top: 380px; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 96px; letter-spacing: -0.01em; }
+      .hook-a { left: 0; right: 0; top: 370px; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 112px; letter-spacing: -0.01em; }
       .w { display: inline-block; opacity: 0; }
       .hook-b { left: 130px; right: 170px; top: 520px; text-align: center; font-weight: 800; font-size: 76px; line-height: 1.04; letter-spacing: -0.025em; }
       .hook-b .line { display: block; opacity: 0; }
@@ -79,11 +79,38 @@
       .hl i { position: absolute; left: 0; right: 0; top: 14%; bottom: 6%; background: var(--oak); border-radius: 14px; z-index: -1; transform: scaleX(0); transform-origin: left center; }
       .hl span { color: var(--ink); text-shadow: none; }
       .dot { display: inline-block; opacity: 0; }
-      .sticker { left: 150px; top: 740px; width: 200px; height: 200px; border-radius: 50%; background: var(--cream); color: var(--ink);
-        display: grid; place-items: center; text-align: center; box-shadow: 0 14px 36px rgba(20,14,8,.4); opacity: 0; border: 6px dashed var(--oak); }
-      .sticker svg { width: 56px; height: 56px; display: block; margin: 0 auto 2px; }
-      .sticker b { display: block; font-weight: 800; font-size: 38px; line-height: 1; }
-      .sticker small { display: block; font-weight: 700; font-size: 30px; line-height: 1.1; color: #6d5434; }
+
+      /* night counter (hook + callback) */
+      .nights { left: 150px; top: 770px; display: flex; align-items: center; gap: 16px; padding: 18px 30px 18px 22px; border-radius: 34px; background: var(--cream); color: var(--ink);
+        box-shadow: 0 16px 40px rgba(20,14,8,.4); opacity: 0; border: 5px solid var(--oak); }
+      .nights svg { width: 62px; height: 62px; }
+      .flip { position: relative; width: 70px; height: 100px; perspective: 400px; }
+      .num { position: absolute; inset: 0; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 96px; line-height: 100px; }
+      .nl { font-weight: 800; font-size: 44px; letter-spacing: -0.01em; }
+      .twk { width: 46px; height: 46px; opacity: 0; }
+      .twk svg { width: 100%; height: 100%; }
+      .doodle { left: 250px; top: 600px; width: 600px; height: 70px; overflow: visible; }
+      .callout { width: 380px; height: 380px; margin: -190px 0 0 -190px; opacity: 0; overflow: visible; }
+      .glow { width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle, rgba(255,226,170,.75) 0%, rgba(255,214,150,.35) 40%, rgba(255,214,150,0) 70%); mix-blend-mode: screen; }
+      .say { left: 100px; right: 150px; top: 380px; text-align: center; }
+      .say-1 { font-weight: 700; font-size: 66px; letter-spacing: -0.015em; opacity: 0; }
+      .say-2 { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 86px; line-height: 1.04; letter-spacing: -0.02em; opacity: 0; }
+      .say-2 em { font-style: italic; color: var(--oak-lit); }
+      .zz { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 150px; color: var(--oak-lit); opacity: 0; }
+      .row { left: 0; right: 60px; top: 1120px; display: flex; justify-content: center; gap: 26px; }
+      .ri { width: 120px; height: 120px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(20,14,8,.35); opacity: 0; border: 5px solid var(--oak); }
+      .ri svg { width: 60px; height: 60px; }
+      .cal { left: 735px; top: 300px; width: 150px; height: 160px; border-radius: 26px; background: var(--cream); color: var(--ink); overflow: hidden; opacity: 0;
+        box-shadow: 0 14px 34px rgba(20,14,8,.4); }
+      .cal-top { height: 46px; background: var(--oak); text-align: center; font-weight: 800; font-size: 30px; line-height: 48px; letter-spacing: .06em; }
+      .cal-day { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 84px; line-height: 100px; }
+      .ripple { left: 184px; top: 596px; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 26px; border: 5px solid var(--oak-lit); opacity: 0; }
+      #bgstar { position: absolute; right: -120px; top: 120px; width: 520px; height: 520px; opacity: .22; }
+      .card { overflow: visible !important; }
+      .card-in { position: absolute; inset: 0; border-radius: 32px; overflow: hidden; }
+      .tape { position: absolute; left: 50%; top: -30px; width: 190px; height: 56px; margin-left: -95px; background: rgba(214,174,116,.82); transform: rotate(-5deg);
+        box-shadow: 0 4px 10px rgba(70,45,20,.2); }
 
       /* RAIL (tour progress) */
       #rail { left: 40px; top: 700px; width: 72px; height: 600px; opacity: 0; }
@@ -130,7 +157,7 @@
       .cta-2 p b { color: var(--oak-lit); font-weight: 800; }
       .cta-3 { margin-top: 30px; padding-top: 24px; border-top: 2px solid rgba(255,248,238,.18); font-weight: 700; font-size: 30px; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,248,238,.85); opacity: 0; }
       .cta-3 i { font-style: normal; color: var(--sage); padding: 0 .4em; }
-      .burst { left: 191px; top: 676px; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid var(--oak-lit); opacity: 0; }
+      .burst { left: 184px; top: 596px; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 6px solid var(--oak-lit); opacity: 0; }
       .spark { width: 34px; height: 34px; opacity: 0; }
       .spark svg { width: 100%; height: 100%; }
       .mark { left: 50%; top: 1010px; padding: 10px 52px 22px; border-radius: 999px; background: rgba(38,28,19,.8); white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: 104px; letter-spacing: -0.02em; opacity: 0; box-shadow: 0 18px 50px rgba(20,14,8,.4); }
@@ -144,6 +171,7 @@
         <!-- collage world (behind the cards) -->
         <div id="collage" class="clip" data-start="16.9" data-duration="5.0" data-track-index="1">
           <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+          <div id="bgstar"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#d6ae74"/></svg></div>
           <div class="ghost" data-layout-allow-occlusion data-layout-allow-safe-zone data-layout-allow-overflow>rasa rumah</div>
           <div class="grain"></div>
         </div>
@@ -158,9 +186,9 @@
         <div class="shot" id="w07"><video id="vs07" src="assets/shots/s07_kitchen.mp4" data-start="11.35" data-duration="2.45" muted playsinline></video></div>
         <div class="shot" id="w08"><video id="vs08" src="assets/shots/s08_sofa.mp4" data-start="13.5" data-duration="4.3" muted playsinline></video></div>
 
-        <div class="card" id="c1"><video id="vs09" src="assets/shots/s09_card1.mp4" data-start="17.3" data-duration="4.4" muted playsinline></video><div class="card-tag" data-layout-allow-safe-zone>Sudut hijau</div></div>
-        <div class="card" id="c2"><video id="vs10" src="assets/shots/s10_card2.mp4" data-start="18.3" data-duration="3.4" muted playsinline></video><div class="card-tag" data-layout-allow-safe-zone>Penapis air</div></div>
-        <div class="card" id="c3"><video id="vs11" src="assets/shots/s11_card3.mp4" data-start="19.3" data-duration="2.4" muted playsinline></video><div class="card-tag" data-layout-allow-safe-zone>Sudut dapur</div></div>
+        <div class="card" id="c1"><div class="card-in"><video id="vs09" src="assets/shots/s09_card1.mp4" data-start="17.3" data-duration="4.4" muted playsinline></video></div><i class="tape"></i><div class="card-tag" data-layout-allow-safe-zone>Sudut hijau</div></div>
+        <div class="card" id="c2"><div class="card-in"><video id="vs10" src="assets/shots/s10_card2.mp4" data-start="18.3" data-duration="3.4" muted playsinline></video></div><i class="tape"></i><div class="card-tag" data-layout-allow-safe-zone>Penapis air</div></div>
+        <div class="card" id="c3"><div class="card-in"><video id="vs11" src="assets/shots/s11_card3.mp4" data-start="19.3" data-duration="2.4" muted playsinline></video></div><i class="tape"></i><div class="card-tag" data-layout-allow-safe-zone>Sudut dapur</div></div>
 
         <div class="shot" id="w12"><video id="vs12" src="assets/shots/s12_bed.mp4" data-start="20.3" data-duration="3.9" muted playsinline></video></div>
         <div class="shot" id="w13"><video id="vs13" src="assets/shots/s13_towel.mp4" data-start="24.0" data-duration="1.2" muted playsinline></video></div>
@@ -190,7 +218,11 @@
           <span class="line l1">dah rasa nak</span>
           <span class="line l2"><span class="hl"><i></i><span>tambah semalam</span></span><span class="dot">.</span></span>
         </div>
-        <div class="sticker"><div><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="#d6ae74"/></svg><b>+1</b><small>malam</small></div></div>
+        <div class="nights"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="#d6ae74"/></svg><div class="flip"><span class="num n1">1</span><span class="num n2">2</span><span class="num n3">3</span></div><div class="nl">malam</div></div>
+        <div class="twk" id="hs1"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#ecc995"/></svg></div>
+        <div class="twk" id="hs2"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff8ee"/></svg></div>
+        <div class="twk" id="hs3"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#ecc995"/></svg></div>
+
 
         <!-- tour rail -->
         <div id="rail">
@@ -222,6 +254,22 @@
           <div class="lepak-2">lepak sini <em>je.</em></div>
         </div>
 
+        <div class="tag" id="tg5"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/></svg></div><span>Spot lepak</span></div>
+        <div class="tag" id="tg6"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14"/></svg></div><span>Tuala</span></div>
+        <div class="tag" id="tg7"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3h8l3 8H5z"/><path d="M12 11v7M8 21h8"/></svg></div><span>Lampu tidur</span></div>
+        <div class="tag" id="tg8"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><path d="M8 21h8M12 17v4"/></svg></div><span>Sudut bersiap</span></div>
+        <svg class="doodle" viewBox="0 0 600 70"><path id="dpath" d="M12 46 C 140 14, 300 64, 588 22" stroke="#ecc995" stroke-width="11" fill="none" stroke-linecap="round"/></svg>
+        <svg class="callout" id="co1" style="left:560px;top:1300px" viewBox="0 0 380 380"><circle cx="190" cy="190" r="170" stroke="#fff8ee" stroke-width="8" stroke-dasharray="26 18" fill="none"/></svg>
+        <div class="glow" id="gl1" style="left:540px;top:1060px"></div>
+        <svg class="callout" id="co2" style="left:540px;top:1060px" viewBox="0 0 380 380"><circle cx="190" cy="190" r="150" stroke="#ecc995" stroke-width="7" stroke-dasharray="20 16" fill="none"/></svg>
+        <div class="say shadow" id="say1"><div class="say-1">Lepas penat jalan,</div><div class="say-2">tidur <em>puas-puas.</em></div></div>
+        <div class="say shadow" id="say2"><div class="say-1">Dah nak balik?</div><div class="say-2">Tambah semalam <em>lagi la!</em></div></div>
+        <div class="zz shadow" id="z1" style="left:560px;top:1180px">z</div>
+        <div class="zz shadow" id="z2" style="left:640px;top:1120px">z</div>
+        <div class="zz shadow" id="z3" style="left:500px;top:1060px">z</div>
+        <div class="zz shadow" id="z4" style="left:600px;top:1180px">z</div>
+        <div class="zz shadow" id="z5" style="left:680px;top:1100px">z</div>
+        <div class="row"><div class="ri" id="ri1"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></div><div class="ri" id="ri2"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/></svg></div><div class="ri" id="ri3"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 10h20"/></svg></div><div class="ri" id="ri4"><svg viewBox="0 0 24 24" fill="none" stroke="#2a2119" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/></svg></div></div>
         <!-- warm dust in the bedrooms -->
         <div id="dust"></div>
 
@@ -234,6 +282,8 @@
           </div>
           <div class="cta-3"><span data-var="brand">Kitastay</span><i>·</i><span data-var="place">Forest Heights</span></div>
         </div>
+        <div class="cal"><div class="cal-top">TARIKH</div><div class="cal-day" id="cd1">14</div><div class="cal-day" id="cd2">15</div><div class="cal-day" id="cd3">16</div></div>
+        <div class="ripple" id="rp1"></div><div class="ripple" id="rp2"></div><div class="ripple" id="rp3"></div>
         <div class="burst"></div>
         <div class="spark" id="sp1"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#ecc995"/></svg></div>
         <div class="spark" id="sp2"><svg viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff8ee"/></svg></div>
@@ -290,7 +340,9 @@
       // ============ 0 – 3.5  HOOK ============
       tl.fromTo("#scrimTop", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0);
       tl.fromTo("#w01 video", { scale: 1.06 }, { scale: 1, duration: 3.9, ease: "sine.out" }, 0);
-      document.querySelectorAll(".hook-a .w").forEach((w, i) => textIn(w, 0.04 + i * 0.26, { dur: 0.5 }));
+      // frame 1 already carries text: "Baru" slams in, "sampai…" drops on the next half-beat
+      tl.fromTo(".hook-a .w:nth-child(1)", { opacity: 1, scale: 1.7 }, { scale: 1, duration: 0.32, ease: "back.out(2.2)", immediateRender: true }, 0);
+      textIn(".hook-a .w:nth-child(2)", 0.28, { dur: 0.42, y: 90 });
       tl.to(".hook-a", { y: -36, scale: 0.86, duration: 0.35, ease: "power2.inOut" }, 1.3);
       // reveal on the first downbeat (1.5)
       tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "none" }, 1.47).to("#flash", { opacity: 0, duration: 0.45, ease: "power2.out" }, 1.53);
@@ -299,9 +351,7 @@
       textIn(".hook-b .l2", 1.6, { dur: 0.42, y: 70 });
       tl.fromTo(".hl i", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.inOut", immediateRender: false }, 1.7);
       tl.fromTo(".hook-b .dot", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 2.0);
-      pop(".sticker", 2.05, { from: 0.2, rot: -40, dur: 0.6 });
-      tl.to(".sticker", { rotation: 10, duration: 0.28, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.62);
-      textOut(".hook-a", 3.2); textOut(".hook-b", 3.22); tl.to(".sticker", { scale: 0, rotation: 60, duration: 0.3, ease: "back.in(2)" }, 3.2);
+      textOut(".hook-a", 3.2); textOut(".hook-b", 3.22);
       tl.to("#scrimTop", { opacity: 0, duration: 0.3, ease: "none" }, 3.3);
 
       // ============ 3.3 – 13.5  ARRIVAL ============
@@ -392,7 +442,6 @@
       node("n4", 21.6);
       tl.to("#scrimBot", { opacity: 1, duration: 0.3 }, 21.4);
       tag("#tg4", 21.65, 23.8);
-      tl.to("#scrimBot", { opacity: 0, duration: 0.3 }, 23.8);
 
       // ============ 21.5 – 33.5  BEDROOMS, fast beat cuts ============
       // warm dust rising (deterministic)
@@ -415,7 +464,7 @@
       tl.to("#w15", { rotationY: -80, x: -300, transformOrigin: "0% 50%", opacity: 0.4, duration: 0.45, ease: "power2.inOut" }, 27.25);
       tl.fromTo("#w16", { rotationY: 80, x: 300, transformOrigin: "100% 50%" }, { rotationY: 0, x: 0, duration: 0.45, ease: "power2.inOut", immediateRender: false }, 27.25);
       tl.fromTo("#w17", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 29.5);
-      tl.to("#rail", { opacity: 0, x: -60, duration: 0.35, ease: "power2.in" }, 30.6);
+      tl.to("#rail", { opacity: 0, x: -60, duration: 0.35, ease: "power2.in" }, 32.5);
       tl.fromTo("#w18 video", { scale: 1 }, { scale: 1.08, duration: 2.9, ease: "sine.inOut", immediateRender: false }, 31.0);
 
       // T: through the round mirror (signature)
@@ -441,7 +490,7 @@
       // final stinger 43.5: card bump, ring burst from DM, sparks, wordmark
       tl.fromTo(".cta", { scale: 1 }, { scale: 1.04, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 43.5);
       pulse(43.5);
-      tl.fromTo(".burst", { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 4, duration: 0.8, ease: "power2.out", immediateRender: false }, 43.5);
+      tl.fromTo(".burst", { opacity: 1, scale: 0.9 }, { opacity: 0, scale: 4, duration: 0.8, ease: "power2.out", immediateRender: false }, 43.5);
       [["#sp1", 120, 560, -120, -90], ["#sp2", 330, 620, 80, -130], ["#sp3", 150, 740, -110, 90], ["#sp4", 280, 760, 120, 110]].forEach(([id, l, t, dx, dy], i) => {
         gsap.set(id, { left: l, top: t });
         tl.fromTo(id, { opacity: 1, scale: 0, x: 0, y: 0, rotation: 0 }, { scale: 1.4, x: dx, y: dy, rotation: 90, duration: 0.6, ease: "power3.out", immediateRender: false }, 43.5 + i * 0.03);
@@ -450,6 +499,84 @@
       tl.fromTo(".mark", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, 41.5);
       dirBlur(".mark", 41.5, 28, 0, 0.5, "y");
       tl.fromTo(".mark", { scale: 1 }, { scale: 1.08, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 43.5);
+
+
+      // ================= motion graphics pass 2 =================
+      const twinkle = (id, at, x, y) => { tl.set(id, { left: x, top: y }, at);
+        tl.fromTo(id, { opacity: 1, scale: 0, rotation: -60 }, { scale: 1.2, rotation: 30, duration: 0.3, ease: "back.out(3)", immediateRender: false }, at);
+        tl.to(id, { scale: 0, rotation: 90, opacity: 0, duration: 0.3, ease: "power2.in" }, at + 0.45); };
+      // hook: beat bumps on the footage + night counter that flips 1 -> 2 on the reveal
+      [2.0, 2.5, 3.0].forEach((t) => tl.fromTo("#w01", { scale: 1.05 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, t));
+      gsap.set([".nights .n2", ".nights .n3"], { opacity: 0 });
+      const flip = (a, b, at) => {
+        tl.to(a, { rotationX: -90, y: -30, opacity: 0, duration: 0.2, ease: "power2.in" }, at);
+        tl.fromTo(b, { rotationX: 90, y: 30, opacity: 0 }, { rotationX: 0, y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)", immediateRender: false }, at + 0.16);
+      };
+      tl.fromTo(".nights", { opacity: 0, scale: 0.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2.4)", immediateRender: false }, 1.8);
+      flip(".nights .n1", ".nights .n2", 2.25);
+      tl.fromTo(".nights", { scale: 1 }, { scale: 1.1, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.5);
+      tl.to(".nights", { scale: 0, rotation: 30, opacity: 0, duration: 0.28, ease: "back.in(2)" }, 3.2);
+      twinkle("#hs1", 1.85, 160, 600); twinkle("#hs2", 2.05, 880, 560); twinkle("#hs3", 2.3, 860, 700);
+
+      // lounge: hand-drawn underline + "Spot lepak" tag
+      const dp = document.getElementById("dpath"); const dl = dp.getTotalLength();
+      gsap.set(dp, { strokeDasharray: dl, strokeDashoffset: dl });
+      tl.to(dp, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 14.95);
+      tl.to(".doodle", { opacity: 0, duration: 0.3 }, 17.0);
+      tl.to("#scrimBot", { opacity: 1, duration: 0.3 }, 15.4);
+      tag("#tg5", 15.55, 17.05);
+      tl.to("#scrimBot", { opacity: 0, duration: 0.3 }, 17.1);
+      twinkle("#hs3", 15.0, 860, 470);
+
+      // collage: big slow star + tape already on cards
+      tl.fromTo("#bgstar", { rotation: 0, scale: 0.8 }, { rotation: 120, scale: 1.05, duration: 5, ease: "none", immediateRender: false }, 16.9);
+
+      // bedrooms: callouts and chips on each beat cut
+      tl.fromTo("#co1", { opacity: 0, scale: 0.3, rotation: -120 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)", immediateRender: false }, 24.05);
+      tl.to("#co1", { rotation: 40, duration: 0.6, ease: "none" }, 24.5);
+      tl.to("#co1", { opacity: 0, scale: 1.4, duration: 0.2 }, 24.85);
+      tag("#tg6", 24.1, 24.85);
+      tl.fromTo("#w14 video", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, 25.5);
+      tl.fromTo("#w14 video", { scale: 1.06 }, { scale: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, 26.0);
+      tl.fromTo("#gl1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.2, duration: 0.35, ease: "power2.out", immediateRender: false }, 26.55);
+      tl.to("#gl1", { opacity: 0, duration: 0.3 }, 27.05);
+      tl.fromTo("#co2", { opacity: 0, scale: 0.4, rotation: 90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 26.6);
+      tl.to("#co2", { opacity: 0, scale: 1.3, duration: 0.2 }, 27.05);
+      tag("#tg7", 26.6, 27.1);
+      tl.to("#scrimBot", { opacity: 0, duration: 0.25 }, 27.15);
+      tl.to("#scrimTop", { opacity: 1, duration: 0.3 }, 27.4);
+      textIn("#say1 .say-1", 27.55, { x: -60, y: 0, axis: "x", dur: 0.45 });
+      textIn("#say1 .say-2", 28.0, { y: 70, dur: 0.55 });
+      textOut("#say1", 30.9);
+      tl.to("#scrimTop", { opacity: 0, duration: 0.3 }, 31.0);
+      [["#z1", 28.2], ["#z2", 28.6], ["#z3", 29.0], ["#z4", 29.7], ["#z5", 30.1]].forEach(([id, at], i) => {
+        tl.fromTo(id, { y: 0, x: 0, scale: 0.5, rotation: -10 }, { y: -260, x: (i % 2 ? 50 : -40), scale: 1.1, rotation: 12, duration: 1.1, ease: "power1.out", immediateRender: false }, at);
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none", immediateRender: false }, at);
+        tl.to(id, { opacity: 0, duration: 0.3 }, at + 0.8);
+      });
+      [30.0, 30.5].forEach((t) => tl.fromTo("#w17", { scale: 1.05 }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, t));
+      tl.to("#scrimBot", { opacity: 1, duration: 0.3 }, 31.1);
+      tag("#tg8", 31.25, 32.6);
+      tl.to("#scrimBot", { opacity: 0, duration: 0.3 }, 32.6);
+
+      // closing callback: the counter comes back and flips 2 -> 3
+      tl.to("#scrimTop", { opacity: 1, duration: 0.3 }, 33.8);
+      textIn("#say2 .say-1", 34.0, { x: -60, y: 0, axis: "x", dur: 0.45 });
+      textIn("#say2 .say-2", 34.5, { y: 70, dur: 0.55 });
+      tl.fromTo(".nights", { opacity: 0, scale: 0.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2.4)", immediateRender: false }, 35.0);
+      flip(".nights .n2", ".nights .n3", 35.5);
+      tl.fromTo(".nights", { scale: 1 }, { scale: 1.1, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 35.8);
+      twinkle("#hs1", 35.55, 160, 740); twinkle("#hs2", 35.75, 470, 700);
+      textOut("#say2", 36.9); tl.to(".nights", { scale: 0, opacity: 0, duration: 0.28, ease: "back.in(2)" }, 36.9);
+      tl.to("#scrimTop", { opacity: 0, duration: 0.3 }, 37.1);
+      // tour recap: the four room icons pop on the beats, then lift into the CTA
+      [37.5, 38.0, 38.5, 39.0].forEach((t, i) => tl.fromTo(`#ri${i + 1}`, { opacity: 0, scale: 0.3, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.6)", immediateRender: false }, t));
+      tl.to(".ri", { y: -600, scale: 0.4, opacity: 0, duration: 0.45, ease: "power3.in", stagger: 0.04 }, 39.3);
+      // CTA extras: calendar flips on the beats, ripples from the DM button
+      gsap.set(["#cd2", "#cd3"], { opacity: 0 });
+      tl.fromTo(".cal", { opacity: 0, scale: 0.3, rotation: 20 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.5, ease: "back.out(2.4)", immediateRender: false }, 40.0);
+      flip("#cd1", "#cd2", 41.5); flip("#cd2", "#cd3", 42.5);
+      [40.5, 41.5, 42.5].forEach((t, i) => tl.fromTo(`#rp${i + 1}`, { opacity: 0.85, scale: 1 }, { opacity: 0, scale: 2.4, duration: 0.8, ease: "power2.out", immediateRender: false }, t));
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

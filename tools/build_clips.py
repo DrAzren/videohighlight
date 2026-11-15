@@ -2,7 +2,8 @@
 
 Usage: python3 build_clips.py SHOTS.json SRC_DIR OUT_DIR
 
-Shot: {"id", "src", "at", "dur", "start", "reverse": bool, "rate": float}
+Shot: {"id", "src", "at", "dur", "start", "reverse": bool, "rate": float,
+       "zoom": float, "cx": 0..1, "cy": 0..1}   (zoom/cx/cy reframe away from empty wall)
 Each clip is exactly round(dur*30) frames, silent H.264, GOP 15 (fast seeking).
 """
 import json
@@ -32,7 +33,14 @@ def build(s):
         chain = [f"trim=start={s['start']}:duration={media + 0.2}", "setpts=PTS-STARTPTS"]
     if abs(rate - 1) > 1e-3:
         chain += [f"setpts=PTS/{rate}", f"minterpolate=fps={FPS}:mi_mode=blend"]
-    chain += [f"fps={FPS}", "scale=1080:1920:flags=lanczos", "setsar=1", GRADE,
+    z = s.get("zoom", 1.0)
+    if z > 1.001:   # reframe toward the subject: crop window of 1/z, positioned by cx/cy (0..1)
+        cx, cy = s.get("cx", 0.5), s.get("cy", 0.5)
+        chain += [f"crop=w=iw/{z}:h=ih/{z}:x=(iw-iw/{z})*{cx}:y=(ih-ih/{z})*{cy}"]
+    chain += [f"fps={FPS}", "scale=1080:1920:flags=lanczos", "setsar=1"]
+    if z > 1.001:
+        chain += ["unsharp=5:5:0.35"]
+    chain += [GRADE,
               f"trim=end_frame={n}", "format=yuv420p"]
     dst = out / f"{s['id']}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src_dir / f"{s['src']}.mp4"), "-an",
