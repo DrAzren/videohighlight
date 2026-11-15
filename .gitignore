@@ -5,3 +5,6 @@ work/
 __pycache__/
 reels/kitastay_hyperframes/assets/*.wav
 reels/kitastay_hyperframes/.hyperframes/
+reels/kitastay_hyperframes_v2/assets/*.wav
+reels/kitastay_hyperframes_v2/assets/*.mp3
+reels/kitastay_hyperframes_v2/.hyperframes/
