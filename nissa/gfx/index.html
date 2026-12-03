@@ -1,0 +1,707 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>KLINIK NISSA - THE FINAL SHOWDOWN 2026 - title graphics</title>
+<!--
+  Every title, lower third, countdown and end card of the film, as one 1080x1920 page driven by a
+  single paused GSAP timeline. nissa/gfx/render.js seeks it frame by frame (window.seek(t)) and saves
+  transparent PNGs that nissa/compose.py lays over the footage.
+  Fonts (all SIL OFL) and GSAP are loaded from work/nissa/node_modules - see nissa/README.md.
+-->
+<style>
+@font-face{font-family:"Anton";src:url("../../work/nissa/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2")}
+@font-face{font-family:"Bebas Neue";src:url("../../work/nissa/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url("../../work/nissa/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-500-normal.woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("../../work/nissa/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:italic;src:url("../../work/nissa/node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-italic.woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;src:url("../../work/nissa/node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;src:url("../../work/nissa/node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2")}
+
+:root{--red:#E3132F;--blue:#1E9BFF;--gold:#F2C55C;--ink:#07070A;--gx:5px}
+html,body{margin:0;background:transparent;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;
+  font-family:"Barlow Condensed",sans-serif;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;visibility:hidden}
+.ch{display:inline-block;white-space:pre}
+.abs{position:absolute}
+.gold{background:linear-gradient(180deg,#FFF6CF 0%,#F6D577 28%,#C9912B 54%,#F9E29A 70%,#A46F1B 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  text-shadow:none !important;filter:drop-shadow(0 5px 10px rgba(0,0,0,.6))}
+.x3d .gold{filter:none}
+.sh{text-shadow:0 6px 28px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.55)}
+.scrim{position:absolute;inset:0;background:radial-gradient(ellipse 85% 46% at 50% 47%,rgba(0,0,0,.62),rgba(0,0,0,.34) 62%,rgba(0,0,0,.16))}
+#fxc{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- presents ---------- */
+#presents .box{position:absolute;left:0;right:0;top:810px;text-align:center}
+#presents .kn{font-family:"Bebas Neue";font-size:104px;letter-spacing:.3em;margin-right:-.3em;line-height:1}
+#presents .ln{height:3px;width:420px;margin:26px auto 26px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#presents .pr{font-family:"Montserrat";font-weight:600;font-size:30px;letter-spacing:.9em;margin-right:-.9em;color:var(--gold)}
+
+/* ---------- 3D main title ---------- */
+#title .dark{position:absolute;inset:0;background:radial-gradient(ellipse 90% 50% at 50% 46%,rgba(0,0,0,.66),rgba(0,0,0,.42) 60%,rgba(0,0,0,.3))}
+.persp{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 46%}
+.lock{position:absolute;left:0;right:0;top:560px;text-align:center;transform-style:preserve-3d}
+.lock .tf{font-family:"Anton";font-size:150px;letter-spacing:.1em;margin-right:-.1em;line-height:1.05;
+  text-shadow:0 8px 30px rgba(0,0,0,.7);transform:translateZ(46px)}
+.x3d{position:relative;display:inline-block;transform-style:preserve-3d;font-family:"Anton";line-height:1.12;letter-spacing:.012em}
+.x3d span{display:block;white-space:nowrap}
+.x3d .lay{position:absolute;left:0;top:0}
+.x3d .front{position:relative}
+.x3d .shine{position:absolute;left:0;top:0;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%);background-size:260% 100%;
+  background-position:120% 0;-webkit-background-clip:text;background-clip:text;transform:translateZ(1px)}
+.lock .yr{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:6px;transform:translateZ(70px)}
+.lock .yr span{font-family:"Anton";font-size:132px;letter-spacing:.2em;margin-right:-.2em;line-height:1.1;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+.lock .yr i{display:block;height:10px;width:210px;border-radius:2px}
+.lock .yr .l{background:linear-gradient(90deg,transparent,var(--red));box-shadow:0 0 26px var(--red)}
+.lock .yr .r{background:linear-gradient(90deg,var(--blue),transparent);box-shadow:0 0 26px var(--blue)}
+.lock .off{font-weight:700;font-size:35px;letter-spacing:.3em;margin:30px -.3em 0 0;color:rgba(255,255,255,.92);
+  text-shadow:0 3px 14px rgba(0,0,0,.8);transform:translateZ(20px)}
+.streak{position:absolute;left:-20%;width:140%;height:5px;border-radius:50%;filter:blur(2.5px);opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,225,150,.95) 35%,#fff 50%,rgba(255,225,150,.95) 65%,transparent)}
+.streak.b{background:linear-gradient(90deg,transparent,rgba(110,190,255,.95) 35%,#fff 50%,rgba(110,190,255,.95) 65%,transparent)}
+.streak.r{background:linear-gradient(90deg,transparent,rgba(255,90,110,.95) 35%,#fff 50%,rgba(255,90,110,.95) 65%,transparent)}
+
+/* ---------- tagline ---------- */
+#tagline .band{position:absolute;left:0;right:0;top:960px;height:620px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.5) 30%,rgba(0,0,0,.5) 70%,transparent)}
+#tagline .box{position:absolute;left:0;right:0;top:1070px;text-align:center;font-family:"Playfair Display";font-style:italic;font-weight:700;font-size:100px;line-height:1.3}
+#tagline .l{display:block}
+
+/* ---------- lower third ---------- */
+#lower .bar{position:absolute;left:60px;top:1316px;width:12px;height:148px;background:var(--red);box-shadow:0 0 22px rgba(227,19,47,.8);transform-origin:50% 100%}
+#lower .n{position:absolute;left:88px;top:1316px;padding:6px 30px 8px 22px;background:rgba(7,7,10,.86);font-family:"Anton";font-size:70px;line-height:1.15;letter-spacing:.03em}
+#lower .r{position:absolute;left:88px;top:1412px;padding:6px 26px 8px 22px;background:rgba(7,7,10,.72);font-weight:700;font-size:34px;letter-spacing:.2em;color:var(--gold)}
+
+/* ---------- teams ---------- */
+.slab{position:absolute;left:50%;font-family:"Anton";line-height:1.1;white-space:nowrap;padding:8px 44px 12px;transform:translate(-50%,-50%) skewX(-8deg)}
+.slab>b{display:block;font-weight:400;transform:skewX(8deg)}
+#teams .two{top:640px;font-size:112px;background:var(--ink);box-shadow:10px 10px 0 var(--gold)}
+#teams .one{top:1280px;font-size:112px;background:var(--red);box-shadow:10px 10px 0 var(--ink)}
+#teams .chip{position:absolute;top:1300px;width:400px;height:124px;font-family:"Anton";font-size:86px;line-height:124px;text-align:center;letter-spacing:.04em;transform:skewX(-8deg)}
+#teams .chip b{display:block;font-weight:400;transform:skewX(8deg)}
+#teams .a{left:64px;background:var(--red);box-shadow:0 0 40px rgba(227,19,47,.7)}
+#teams .b{right:64px;background:var(--blue);box-shadow:0 0 40px rgba(30,155,255,.7)}
+#teams .vs{position:absolute;left:50%;top:1362px;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:var(--ink);border:5px solid var(--gold);
+  box-sizing:border-box;font-family:"Anton";font-size:58px;line-height:112px;text-align:center;color:var(--gold)}
+#teams .div{position:absolute;left:0;right:0;height:8px;margin-top:-4px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.9)}
+
+/* ---------- countdown ---------- */
+#count .dark{position:absolute;inset:0;background:radial-gradient(ellipse 70% 34% at 50% 40%,rgba(0,0,0,.5),transparent 75%),linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45) 68%,rgba(0,0,0,.45) 80%,transparent)}
+#count svg{position:absolute;left:240px;top:470px;width:600px;height:600px}
+#count .num{position:absolute;left:0;right:0;top:500px;text-align:center;font-family:"Anton";font-size:440px;line-height:540px;opacity:0;
+  text-shadow:-12px 0 0 var(--red),12px 0 0 var(--blue),0 10px 40px rgba(0,0,0,.6)}
+#count .txt{position:absolute;left:0;right:0;top:1180px;text-align:center;font-family:"Anton";line-height:1.08}
+#count .t1{font-size:124px;letter-spacing:.03em}
+#count .t2{font-size:228px;letter-spacing:.03em}
+
+/* ---------- game title cards ---------- */
+.card .scrim{background:radial-gradient(ellipse 100% 44% at 50% 49%,rgba(0,0,0,.7),rgba(0,0,0,.42) 60%,rgba(0,0,0,.2))}
+.card .box{position:absolute;left:60px;right:60px;top:50%;transform:translateY(-52%);text-align:center}
+.card .chip{display:inline-block;padding:8px 34px 4px 44px;background:var(--acc);font-family:"Bebas Neue";font-size:62px;letter-spacing:.34em;line-height:1.1;transform:skewX(-10deg);
+  box-shadow:0 0 36px var(--accg)}
+.card .chip b{display:block;font-weight:400;transform:skewX(10deg)}
+.card .big{font-family:"Anton";line-height:1.08;white-space:nowrap;margin-top:10px;
+  text-shadow:var(--gx) 0 0 rgba(227,19,47,.92),calc(-1*var(--gx)) 0 0 rgba(30,155,255,.92),0 10px 40px rgba(0,0,0,.65)}
+.card .big+.big{margin-top:-6px}
+.card .rule{height:8px;width:560px;margin:26px auto 26px;background:linear-gradient(90deg,transparent,var(--acc) 20%,#fff 50%,var(--acc) 80%,transparent);box-shadow:0 0 24px var(--accg)}
+.card .sub{font-style:italic;font-weight:600;font-size:60px;letter-spacing:.1em;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.85)}
+.card .deco{position:absolute;left:50%;top:50%}
+#g3 .big{text-shadow:0 0 34px rgba(120,180,255,.55),0 10px 40px rgba(0,0,0,.7)}
+#g3 .scrim{background:radial-gradient(ellipse 100% 50% at 50% 46%,rgba(2,6,20,.72),rgba(2,6,20,.5) 60%,rgba(2,6,20,.3))}
+
+/* ---------- trial cards ---------- */
+.trial .panel{position:absolute;left:-60px;top:1070px;width:1010px;height:440px;background:linear-gradient(90deg,rgba(7,7,10,.92),rgba(7,7,10,.82) 70%,rgba(7,7,10,.0));transform:skewX(-8deg);transform-origin:0 100%}
+.trial .edge{position:absolute;left:40px;top:1070px;width:12px;height:440px;background:var(--gold);box-shadow:0 0 24px rgba(242,197,92,.8);transform:skewX(-8deg);transform-origin:0 100%}
+.trial .chip{position:absolute;left:96px;top:1094px;font-family:"Bebas Neue";font-size:54px;letter-spacing:.3em;color:var(--ink);background:linear-gradient(180deg,#FFE9A6,#D9A63C);padding:4px 16px 0 26px;line-height:1.15}
+.trial .tt{position:absolute;left:92px;top:1170px;font-family:"Anton";font-size:132px;line-height:1.08;white-space:nowrap;
+  text-shadow:var(--gx) 0 0 rgba(227,19,47,.9),calc(-1*var(--gx)) 0 0 rgba(30,155,255,.9)}
+.trial .q{position:absolute;left:96px;top:1432px;font-style:italic;font-weight:600;font-size:54px;letter-spacing:.05em;color:#FFE9A6}
+
+/* ---------- chapter tag + timer ---------- */
+.tag{position:absolute;left:52px;top:256px;height:62px;display:flex;align-items:center;background:rgba(7,7,10,.72);padding:0 22px 0 0;font-weight:700;font-size:37px;letter-spacing:.12em;white-space:nowrap}
+.tag i{display:block;width:12px;height:62px;margin-right:18px;background:var(--acc)}
+.tag em{font-style:normal;color:var(--gold);margin-right:14px}
+#timer{position:absolute;right:52px;top:330px;height:70px;padding:0 22px;display:flex;align-items:center;gap:14px;background:rgba(7,7,10,.78);border-bottom:5px solid var(--red)}
+#timer u{display:block;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+#timer span{font-weight:700;font-size:52px;letter-spacing:.06em;font-variant-numeric:tabular-nums;width:218px}
+#timeup{top:900px;font-size:170px;background:var(--red);box-shadow:12px 12px 0 var(--ink)}
+
+/* ---------- freeze-frame sticker ---------- */
+#freeze .frame{position:absolute;inset:0;border:16px solid #fff;box-sizing:border-box}
+#freeze .st{position:absolute;left:70px;top:1250px;transform:rotate(-4deg);transform-origin:0 50%}
+#freeze .st b{display:inline-block;font-family:"Anton";font-weight:400;font-size:100px;line-height:1.15;padding:2px 26px 8px;background:#FFD23F;color:var(--ink);box-shadow:10px 10px 0 var(--ink)}
+#freeze .pb{margin-top:26px;width:520px;height:34px;border:6px solid var(--ink);background:#fff;box-shadow:8px 8px 0 rgba(7,7,10,.55)}
+#freeze .pb i{display:block;height:100%;width:0;background:var(--red)}
+#freeze .pc{position:absolute;left:560px;top:150px;font-family:"Anton";font-size:54px;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+
+/* ---------- betrayal split ---------- */
+#split .div{position:absolute;left:0;right:0;top:956px;height:8px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.9)}
+#split .who{top:960px;font-size:84px;background:var(--ink);box-shadow:8px 8px 0 var(--red)}
+#ring{position:absolute;left:0;top:0;width:0;height:0}
+#ring .c{position:absolute;left:-95px;top:-95px;width:190px;height:190px;border-radius:50%;border:7px solid #fff;box-sizing:border-box;box-shadow:0 0 22px rgba(255,255,255,.8),inset 0 0 22px rgba(255,255,255,.35)}
+#ring .d{position:absolute;left:-118px;top:-118px;width:236px;height:236px;border-radius:50%;border:4px dashed var(--gold);box-sizing:border-box}
+#ring .q{position:absolute;left:104px;top:-150px;width:96px;height:96px;border-radius:50%;background:var(--red);font-family:"Anton";font-size:70px;line-height:94px;text-align:center;box-shadow:0 0 24px rgba(227,19,47,.8)}
+
+/* ---------- big statements ---------- */
+.say .band{position:absolute;left:0;right:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.5) 28%,rgba(0,0,0,.5) 72%,transparent)}
+.say .box{position:absolute;left:0;right:0;text-align:center}
+.say .it{font-family:"Playfair Display";font-style:italic;font-weight:700;line-height:1.2;display:block}
+.say .an{font-family:"Anton";line-height:1.1;display:block;white-space:nowrap}
+.say .ul{height:8px;width:0;margin:18px auto 0;background:linear-gradient(90deg,var(--red),var(--gold),var(--blue))}
+
+/* ---------- end card ---------- */
+#end .box{position:absolute;left:0;right:0;top:640px;text-align:center}
+#end .kn{font-family:"Anton";font-size:166px;letter-spacing:.07em;margin-right:-.07em;line-height:1.1;display:inline-block}
+#end .ln{height:5px;width:640px;margin:26px auto 34px;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--gold) 50%,var(--blue) 82%,transparent)}
+#end .fs{font-family:"Bebas Neue";font-size:92px;letter-spacing:.16em;margin-right:-.16em;line-height:1.1}
+#end .tg{font-family:"Playfair Display";font-style:italic;font-weight:700;font-size:62px;margin-top:40px}
+#end svg{position:absolute;left:90px;top:912px;width:900px;height:160px;overflow:visible}
+#end .sm{position:absolute;left:0;right:0;top:1128px;text-align:center;font-weight:700;font-size:36px;letter-spacing:.42em;margin-right:-.42em;color:var(--gold);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="scene" id="presents">
+    <div class="scrim"></div>
+    <div class="box">
+      <div class="kn sh">KLINIK NISSA</div>
+      <div class="ln"></div>
+      <div class="pr sh">PRESENTS</div>
+    </div>
+  </div>
+
+  <div class="scene" id="title">
+    <div class="dark"></div>
+    <div class="streak" style="top:742px"></div>
+    <div class="streak r" style="top:560px"></div>
+    <div class="streak b" style="top:1210px"></div>
+    <div class="persp">
+      <div class="lock" id="lock">
+        <div class="tf">THE FINAL</div>
+        <div class="x3d" id="showdown" data-text="SHOWDOWN"></div>
+        <div class="yr"><i class="l"></i><span class="gold">2026</span><i class="r"></i></div>
+        <div class="off">OFFICIAL STAFF RETREAT HIGHLIGHT FILM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene" id="tagline">
+    <div class="band"></div>
+    <div class="box sh"><span class="l">One Team.</span><span class="l">One Journey.</span><span class="l"><span class="gold" style="padding:0 .12em">Countless Memories.</span></span></div>
+  </div>
+
+  <div class="scene" id="lower">
+    <div class="bar"></div>
+    <div class="n">THE GAME MASTER</div>
+    <div class="r">MISSION BRIEFING</div>
+  </div>
+
+  <div class="scene" id="teams">
+    <div class="div d1" style="top:640px"></div>
+    <div class="div d2" style="top:1280px"></div>
+    <div class="slab two"><b>TWO TEAMS.</b></div>
+    <div class="slab one"><b>ONE MISSION.</b></div>
+    <div class="chip a"><b>TEAM A</b></div>
+    <div class="chip b"><b>TEAM B</b></div>
+    <div class="vs">VS</div>
+  </div>
+
+  <div class="scene" id="count">
+    <div class="dark"></div>
+    <svg viewBox="0 0 600 600">
+      <circle cx="300" cy="300" r="270" fill="rgba(7,7,10,.35)" stroke="rgba(255,255,255,.28)" stroke-width="6"/>
+      <circle id="cring" cx="300" cy="300" r="270" fill="none" stroke="#F2C55C" stroke-width="16" stroke-linecap="round" transform="rotate(-90 300 300)" stroke-dasharray="1697" stroke-dashoffset="1697"/>
+    </svg>
+    <div class="num n3">3</div><div class="num n2">2</div><div class="num n1">1</div>
+    <div class="txt sh"><div class="t1">LET THE GAMES</div><div class="t2"><span class="gold" style="padding:0 .06em">BEGIN.</span></div></div>
+  </div>
+
+  <div class="scene card" id="g1" style="--acc:#E3132F;--accg:rgba(227,19,47,.75)">
+    <div class="scrim"></div>
+    <div class="box">
+      <div class="chip"><b>GAME 01</b></div>
+      <div class="big" data-fit="930,236">OPERATION</div>
+      <div class="big" data-fit="930,236">BLACKOUT</div>
+      <div class="rule"></div>
+      <div class="sub">THINK FAST. WORK TOGETHER.</div>
+    </div>
+  </div>
+
+  <div class="scene card" id="g2" style="--acc:#1E9BFF;--accg:rgba(30,155,255,.75)">
+    <div class="scrim"></div>
+    <svg class="deco" width="900" height="900" viewBox="-450 -450 900 900" style="margin:-470px 0 0 -450px">
+      <g id="reticle" fill="none" stroke="rgba(30,155,255,.55)">
+        <circle r="400" stroke-width="3" stroke-dasharray="40 26"/>
+        <circle r="430" stroke-width="2"/>
+        <path d="M-450 0h80M370 0h80M0-450v80M0 370v80" stroke-width="6" stroke="rgba(255,255,255,.7)"/>
+      </g>
+    </svg>
+    <div class="box">
+      <div class="chip"><b>GAME 02</b></div>
+      <div class="big" data-fit="930,250">PROJECT</div>
+      <div class="big" data-fit="930,250">NEMESIS</div>
+      <div class="rule"></div>
+    </div>
+  </div>
+
+  <div class="scene card" id="g25" style="--acc:#E3132F;--accg:rgba(227,19,47,.75)">
+    <div class="scrim"></div>
+    <div class="box">
+      <div class="chip"><b>GAME 02.5</b></div>
+      <div class="big" data-fit="930,230">PSYCHOLOGY</div>
+      <div class="big" data-fit="930,230">BETRAYAL</div>
+      <div class="rule"></div>
+      <div class="sub">TRUST NO ONE.</div>
+    </div>
+  </div>
+
+  <div class="scene card" id="g3" style="--acc:#2B6FFF;--accg:rgba(80,140,255,.75)">
+    <div class="scrim"></div>
+    <svg class="deco" width="260" height="260" viewBox="-130 -130 260 260" style="margin:-640px 0 0 -130px">
+      <defs><mask id="mm"><rect x="-130" y="-130" width="260" height="260" fill="#fff"/><circle cx="44" cy="-26" r="96" fill="#000"/></mask>
+      <filter id="mg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+      <circle r="104" fill="rgba(170,205,255,.55)" mask="url(#mm)" filter="url(#mg)"/>
+      <circle r="100" fill="#EAF2FF" mask="url(#mm)"/>
+    </svg>
+    <div class="box">
+      <div class="chip"><b>GAME 03</b></div>
+      <div class="big" data-fit="930,190">THE NIGHTFALL</div>
+      <div class="big" data-fit="930,190">PROTOCOL</div>
+      <div class="rule"></div>
+      <div class="sub" style="font-size:54px">WHEN DARKNESS FALLS,<br>NO ONE IS INNOCENT.</div>
+    </div>
+  </div>
+
+  <div class="scene trial" id="t1">
+    <div class="panel"></div><div class="edge"></div>
+    <div class="chip">TRIAL 01</div>
+    <div class="tt">THE RECALL<br>PROTOCOL</div>
+    <div class="q">How Good Is Your Memory?</div>
+  </div>
+  <div class="scene trial" id="t2">
+    <div class="panel"></div><div class="edge"></div>
+    <div class="chip">TRIAL 02</div>
+    <div class="tt">PROJECT<br>ENIGMA</div>
+    <div class="q">Trust Your Instincts.</div>
+  </div>
+  <div class="scene trial" id="t3">
+    <div class="panel"></div><div class="edge"></div>
+    <div class="chip">TRIAL 03</div>
+    <div class="tt">THE FINAL<br>PIECE</div>
+    <div class="q">Speed Meets Precision.</div>
+  </div>
+
+  <div class="scene" id="tags">
+    <div class="tag" data-t="29.15,43.85" style="--acc:#E3132F"><i></i><em>GAME 01</em>OPERATION BLACKOUT</div>
+    <div class="tag" data-t="48.15,55.85" style="--acc:#1E9BFF"><i></i><em>TRIAL 01</em>THE RECALL PROTOCOL</div>
+    <div class="tag" data-t="58.15,65.85" style="--acc:#1E9BFF"><i></i><em>TRIAL 02</em>PROJECT ENIGMA</div>
+    <div class="tag" data-t="68.15,75.85" style="--acc:#1E9BFF"><i></i><em>TRIAL 03</em>THE FINAL PIECE</div>
+    <div class="tag" data-t="79.15,84.75" style="--acc:#E3132F"><i></i><em>GAME 02.5</em>PSYCHOLOGY BETRAYAL</div>
+    <div class="tag" data-t="88.1,91.85" style="--acc:#E3132F"><i></i><em>GAME 02.5</em>PSYCHOLOGY BETRAYAL</div>
+    <div class="tag" data-t="95.15,103.85" style="--acc:#2B6FFF"><i></i><em>GAME 03</em>THE NIGHTFALL PROTOCOL</div>
+  </div>
+
+  <div class="scene" id="hud">
+    <div id="timer"><u></u><span id="tval">00:11.00</span></div>
+    <div class="slab" id="timeup"><b>TIME'S UP!</b></div>
+  </div>
+
+  <div class="scene" id="freeze">
+    <div class="frame"></div>
+    <div class="st"><b>BRAIN LOADING…</b><div class="pb"><i></i></div><div class="pc" id="pct">0%</div></div>
+  </div>
+
+  <div class="scene" id="split">
+    <div class="div"></div>
+    <div id="ring"><div class="d"></div><div class="c"></div><div class="q">?</div></div>
+    <div class="slab who"><b>WHO'S BLUFFING?</b></div>
+  </div>
+
+  <div class="scene say" id="beyond">
+    <div class="band" style="top:560px;height:720px"></div>
+    <div class="box sh" style="top:690px">
+      <span class="an" style="font-size:270px;letter-spacing:.03em">BEYOND</span>
+      <span class="an" style="font-size:166px;letter-spacing:.03em;margin-top:-18px"><span class="gold" style="padding:0 .06em">THE GAMES.</span></span>
+      <div class="ul"></div>
+    </div>
+  </div>
+
+  <div class="scene say" id="created">
+    <div class="band" style="top:1080px;height:560px"></div>
+    <div class="box sh" style="top:1196px">
+      <span class="it" style="font-size:98px">We created</span>
+      <span class="an" style="font-size:192px;letter-spacing:.03em"><span class="gold" style="padding:0 .06em">MEMORIES.</span></span>
+    </div>
+  </div>
+
+  <div class="scene say" id="came">
+    <div class="band" style="top:1040px;height:580px"></div>
+    <div class="box sh" style="top:1150px">
+      <span class="it" style="font-size:104px">We came as</span>
+      <span class="an" style="font-size:176px;letter-spacing:.03em">COLLEAGUES.</span>
+    </div>
+  </div>
+
+  <div class="scene say" id="left">
+    <div class="band" style="top:200px;height:640px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 28%,rgba(0,0,0,.55) 70%,transparent)"></div>
+    <div class="box sh" style="top:300px">
+      <span class="it" style="font-size:100px">We left with</span>
+      <span class="an" style="font-size:134px;letter-spacing:.03em;margin-top:6px"><span class="gold" style="padding:0 .06em">MORE MEMORIES.</span></span>
+    </div>
+  </div>
+
+  <div class="scene" id="end">
+    <div class="streak" style="top:938px"></div>
+    <div class="box">
+      <div class="kn">KLINIK NISSA</div>
+      <div class="ln"></div>
+      <div class="fs"><span class="gold" style="padding:0 .1em">THE FINAL SHOWDOWN 2026</span></div>
+      <div class="tg">One Team. Countless Memories.</div>
+    </div>
+    <svg viewBox="0 0 900 160"><path id="ecg" d="M0 80 H300 L330 80 L352 30 L380 136 L408 6 L436 110 L456 80 H900" fill="none" stroke="#E3132F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="sm">ONE TEAM. COUNTLESS MEMORIES.</div>
+  </div>
+
+  <canvas id="fxc" width="1080" height="1920"></canvas>
+</div>
+
+<script src="../../work/nissa/node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const tl = gsap.timeline({paused: true});
+const RANGES = [];
+const FX = [];                                         // particle systems: {t0, t1, draw(ctx, t)}
+
+function scene(id, t0, t1) {
+  const e = $(id);
+  tl.set(e, {autoAlpha: 1}, t0).set(e, {autoAlpha: 0}, t1);
+  RANGES.push([t0, t1]);
+  return e;
+}
+function split(e) {
+  const txt = e.textContent;
+  e.textContent = "";
+  return [...txt].map(c => {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.textContent = c;
+    e.appendChild(s);
+    return s;
+  });
+}
+function fit(e, w, max) {
+  e.style.display = "inline-block";
+  e.style.fontSize = max + "px";
+  const r = e.getBoundingClientRect().width;
+  if (r > w) e.style.fontSize = (max * w / r).toFixed(1) + "px";
+  e.style.display = "";
+}
+function rnd(seed) {                                    // tiny deterministic PRNG
+  let a = seed >>> 0;
+  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+
+function build() {
+  // ------------------------------------------------------------------ 0.5-3.7  KLINIK NISSA PRESENTS
+  {
+    const s = scene("#presents", 0.5, 3.75), kn = split($(".kn", s)), pr = split($(".pr", s));
+    tl.fromTo(kn, {opacity: 0, y: 26, filter: "blur(10px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, stagger: 0.05, ease: "power2.out"}, 0.6)
+      .fromTo($(".ln", s), {scaleX: 0}, {scaleX: 1, duration: 0.8, ease: "power3.out"}, 1.3)
+      .fromTo(pr, {opacity: 0}, {opacity: 1, duration: 0.4, stagger: 0.05}, 1.6)
+      .fromTo($(".box", s), {scale: 0.96}, {scale: 1.04, duration: 3.2, ease: "none"}, 0.55)
+      .fromTo($(".scrim", s), {opacity: 0}, {opacity: 1, duration: 0.4}, 1.9)
+      .to($(".box", s), {opacity: 0, filter: "blur(8px)", duration: 0.45, ease: "power2.in"}, 3.28)
+      .to($(".scrim", s), {opacity: 0, duration: 0.4}, 3.3);
+  }
+  // ------------------------------------------------------------------ 6-9  THE FINAL SHOWDOWN 2026 (3D)
+  {
+    const s = scene("#title", 6.0, 9.02), x = $("#showdown"), txt = x.dataset.text, N = 16;
+    for (let k = N; k >= 1; k--) {
+      const l = document.createElement("span");
+      l.className = "lay";
+      l.textContent = txt;
+      const u = k / N, c = [Math.round(150 - 96 * u), Math.round(96 - 66 * u), Math.round(22 - 14 * u)];
+      l.style.color = `rgb(${c})`;
+      l.style.transform = `translateZ(${-k * 3.2}px)`;
+      x.appendChild(l);
+    }
+    const f = document.createElement("span");
+    f.className = "front gold";
+    f.textContent = txt;
+    x.appendChild(f);
+    const sh = document.createElement("span");
+    sh.className = "shine";
+    sh.textContent = txt;
+    x.appendChild(sh);
+    fit(x, 850, 300);
+    const lock = $("#lock"), st = $$(".streak", s);
+    tl.fromTo($(".dark", s), {opacity: 0}, {opacity: 1, duration: 0.25}, 6.0)
+      .fromTo($(".persp", s), {opacity: 0}, {opacity: 1, duration: 0.1}, 6.0)
+      .fromTo(lock, {scale: 3.4, rotationX: 55, rotationY: -20, z: 300}, {scale: 1, rotationX: 8, rotationY: -9, z: 0, duration: 0.5, ease: "expo.out"}, 6.0)
+      .to(lock, {rotationY: 8, rotationX: -4, scale: 1.05, duration: 2.35, ease: "sine.inOut"}, 6.5)
+      .fromTo($(".tf", s), {letterSpacing: "0.5em", marginRight: "-0.5em"}, {letterSpacing: "0.1em", marginRight: "-0.1em", duration: 0.7, ease: "power3.out"}, 6.0)
+      .fromTo($$(".yr i", s), {scaleX: 0}, {scaleX: 1, duration: 0.6, ease: "power3.out"}, 6.35)
+      .fromTo($(".off", s), {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.5, ease: "power2.out"}, 6.6)
+      .fromTo(sh, {backgroundPosition: "120% 0"}, {backgroundPosition: "-20% 0", duration: 0.9, ease: "power1.inOut"}, 6.9)
+      .fromTo(sh, {backgroundPosition: "120% 0"}, {backgroundPosition: "-20% 0", duration: 0.8, ease: "power1.inOut", immediateRender: false}, 8.0)
+      .fromTo(st[0], {opacity: 0, scaleX: 0.1}, {opacity: 1, scaleX: 1, duration: 0.25, ease: "power2.out"}, 6.0)
+      .to(st[0], {opacity: 0.28, scaleY: 0.6, duration: 1.2}, 6.25)
+      .fromTo(st[1], {opacity: 0, xPercent: -40}, {opacity: 0.85, xPercent: 0, duration: 0.5, ease: "power2.out"}, 6.1)
+      .to(st[1], {opacity: 0, xPercent: 30, duration: 1.4}, 6.6)
+      .fromTo(st[2], {opacity: 0, xPercent: 40}, {opacity: 0.85, xPercent: 0, duration: 0.5, ease: "power2.out"}, 6.2)
+      .to(st[2], {opacity: 0, xPercent: -30, duration: 1.4}, 6.7)
+      .to(lock, {scale: 2.2, z: 500, duration: 0.24, ease: "power3.in"}, 8.78)
+      .to($(".persp", s), {opacity: 0, duration: 0.2, ease: "power2.in"}, 8.82)
+      .to([$(".dark", s), st[0]], {opacity: 0, duration: 0.22}, 8.8);
+  }
+  // ------------------------------------------------------------------ 9.1-11.9  tagline
+  {
+    const s = scene("#tagline", 9.1, 11.95), L = $$(".l", s);
+    tl.fromTo($(".band", s), {opacity: 0}, {opacity: 1, duration: 0.3}, 9.1);
+    [9.2, 9.95, 10.7].forEach((t, i) => tl.fromTo(L[i], {opacity: 0, y: 50, clipPath: "inset(0% 0% 100% 0%)"},
+      {opacity: 1, y: 0, clipPath: "inset(-10% -5% -20% -5%)", duration: 0.55, ease: "power3.out"}, t));
+    tl.to($(".box", s), {opacity: 0, y: -40, duration: 0.3, ease: "power2.in"}, 11.62)
+      .to($(".band", s), {opacity: 0, duration: 0.3}, 11.62);
+  }
+  // ------------------------------------------------------------------ 12.3-14  lower third
+  {
+    const s = scene("#lower", 12.3, 14.0);
+    tl.fromTo($(".bar", s), {scaleY: 0}, {scaleY: 1, duration: 0.25, ease: "power3.out"}, 12.3)
+      .fromTo($(".n", s), {clipPath: "inset(0% 100% 0% 0%)", x: -30}, {clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.4, ease: "power3.out"}, 12.4)
+      .fromTo($(".r", s), {clipPath: "inset(0% 100% 0% 0%)", x: -30}, {clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.4, ease: "power3.out"}, 12.55)
+      .to([$(".n", s), $(".r", s)], {clipPath: "inset(0% 100% 0% 0%)", duration: 0.25, ease: "power2.in", stagger: 0.05}, 13.68)
+      .to($(".bar", s), {scaleY: 0, duration: 0.2}, 13.8);
+  }
+  // ------------------------------------------------------------------ 20-24  two teams, one mission
+  {
+    const s = scene("#teams", 20.0, 24.0), two = $(".two", s), one = $(".one", s), a = $(".a", s), b = $(".b", s), vs = $(".vs", s);
+    const sk = "translate(-50%,-50%) skewX(-8deg)";
+    tl.fromTo(two, {transform: sk + " scale(2.2)", opacity: 0}, {transform: sk + " scale(1)", opacity: 1, duration: 0.3, ease: "expo.out"}, 20.0)
+      .fromTo(a, {x: -520}, {x: 0, duration: 0.35, ease: "back.out(1.4)"}, 20.5)
+      .fromTo(b, {x: 520}, {x: 0, duration: 0.35, ease: "back.out(1.4)"}, 20.5)
+      .fromTo(vs, {scale: 0, rotation: -90}, {scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.2)"}, 21.0)
+      .to(vs, {scale: 1.12, duration: 0.12, yoyo: true, repeat: 1}, 21.5)
+      .to(a, {x: -520, duration: 0.18, ease: "power2.in"}, 21.82)
+      .to(b, {x: 520, duration: 0.18, ease: "power2.in"}, 21.82)
+      .to(vs, {scale: 0, duration: 0.15}, 21.84)
+      .fromTo($$(".div", s), {scaleX: 0}, {scaleX: 1, duration: 0.3, ease: "power3.out"}, 22.0)
+      .fromTo(one, {transform: sk + " scale(2.2)", opacity: 0}, {transform: sk + " scale(1)", opacity: 1, duration: 0.3, ease: "expo.out"}, 22.5)
+      .to([two, one], {opacity: 0, duration: 0.15}, 23.85)
+      .to($$(".div", s), {opacity: 0, duration: 0.12}, 23.88);
+    tl.set([a, b, vs], {autoAlpha: 0}, 20.0).set([a, b], {autoAlpha: 1}, 20.5).set(vs, {autoAlpha: 1}, 21.0).set($$(".div", s), {autoAlpha: 0}, 20.0).set($$(".div", s), {autoAlpha: 1}, 22.0);
+  }
+  // ------------------------------------------------------------------ 24-26  let the games begin + 3-2-1
+  {
+    const s = scene("#count", 24.0, 26.0), t1 = split($(".t1", s)), ring = $("#cring"), svg = $("svg", s);
+    tl.fromTo($(".dark", s), {opacity: 0}, {opacity: 1, duration: 0.2}, 24.0)
+      .fromTo(t1, {opacity: 0, y: 70, rotationX: -80}, {opacity: 1, y: 0, rotationX: 0, duration: 0.3, stagger: 0.018, ease: "back.out(1.6)"}, 24.0)
+      .fromTo($(".t2", s), {opacity: 0, scale: 2.4}, {opacity: 1, scale: 1, duration: 0.3, ease: "expo.out"}, 24.25)
+      .fromTo(svg, {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.8)", transformOrigin: "50% 50%"}, 24.3);
+    [[".n3", 24.5], [".n2", 25.0], [".n1", 25.5]].forEach(([c, t]) => {
+      tl.fromTo($(c, s), {opacity: 0, scale: 1.9}, {opacity: 1, scale: 1, duration: 0.2, ease: "expo.out"}, t)
+        .to($(c, s), {opacity: 0, scale: 0.8, duration: 0.12, ease: "power2.in"}, t + 0.38)
+        .fromTo(ring, {strokeDashoffset: 1697}, {strokeDashoffset: 0, duration: 0.5, ease: "none", immediateRender: false}, t)
+        .fromTo($(".t2", s), {scale: 1.08}, {scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false}, t);
+    });
+    tl.to([$(".txt", s), svg], {opacity: 0, scale: 1.3, duration: 0.1, ease: "power2.in"}, 25.9);
+  }
+  // ------------------------------------------------------------------ game title cards
+  function card(id, t0, t1, opt = {}) {
+    const s = scene(id, t0, t1 + 0.02), box = $(".box", s), big = $$(".big", s);
+    big.forEach(b => { const [w, m] = b.dataset.fit.split(",").map(Number); fit(b, w, m); });
+    const chars = big.map(split), sub = $(".sub", s), rule = $(".rule", s);
+    tl.fromTo($(".scrim", s), {opacity: 0}, {opacity: 1, duration: 0.3}, t0)
+      .fromTo($(".chip", s), {clipPath: "inset(0% 100% 0% 0%)"}, {clipPath: "inset(-20% -20% -20% -20%)", duration: 0.3, ease: "power3.out"}, t0 + 0.05)
+      .fromTo(box, {"--gx": "30px"}, {"--gx": opt.nosplit ? "0px" : "6px", duration: 0.7, ease: "power3.out"}, t0)
+      .fromTo(box, {scale: 0.94}, {scale: 1.04, duration: t1 - t0, ease: "none"}, t0)
+      .fromTo(rule, {scaleX: 0}, {scaleX: 1, duration: 0.5, ease: "power3.out"}, t0 + 0.5);
+    chars.forEach((cs, i) => tl.fromTo(cs, {opacity: 0, y: 120, scaleY: 1.6}, {opacity: 1, y: 0, scaleY: 1, duration: 0.42, stagger: 0.022, ease: "expo.out"}, t0 + 0.1 + i * 0.16));
+    if (sub) tl.fromTo(sub, {opacity: 0, y: 26, letterSpacing: "0.3em"}, {opacity: 1, y: 0, letterSpacing: "0.1em", duration: 0.5, ease: "power2.out"}, t0 + 0.75);
+    if (opt.flicker) {                                   // lights flickering before the blackout
+      const r = rnd(7), all = chars.flat();
+      for (let i = 0; i < 16; i++) {
+        const c = all[Math.floor(r() * all.length)], t = t0 + 0.75 + r() * (t1 - t0 - 1.4);
+        tl.set(c, {opacity: 0.12}, t).set(c, {opacity: 1}, t + 0.05 + r() * 0.06);
+      }
+    }
+    if (opt.slice) {                                     // BETRAYAL splits apart for a moment
+      const b = big[1];
+      tl.to(b, {x: 26, skewX: -14, duration: 0.07, ease: "power4.out"}, t0 + 1.5).to(b, {x: -18, skewX: 10, duration: 0.07}, t0 + 1.57).to(b, {x: 0, skewX: 0, duration: 0.1}, t0 + 1.64)
+        .to(box, {"--gx": "24px", duration: 0.08}, t0 + 1.5).to(box, {"--gx": "6px", duration: 0.25}, t0 + 1.62);
+    }
+    if (opt.out === "off") {                             // power cut
+      tl.to(box, {scaleY: 0.02, scaleX: 1.2, opacity: 0.9, duration: 0.14, ease: "power3.in"}, t1 - 0.22).to(box, {scaleX: 0, opacity: 0, duration: 0.08}, t1 - 0.08);
+    } else {
+      chars.forEach((cs, i) => tl.to(cs, {opacity: 0, y: -90, duration: 0.2, stagger: 0.01, ease: "power2.in"}, t1 - 0.34 + i * 0.03));
+      tl.to([$(".chip", s), rule, sub].filter(Boolean), {opacity: 0, duration: 0.2}, t1 - 0.28);
+    }
+    tl.to($(".scrim", s), {opacity: 0, duration: 0.25}, t1 - 0.25);
+    return s;
+  }
+  card("#g1", 26.0, 29.0, {flicker: true, out: "off"});
+  {
+    const s = card("#g2", 44.0, 46.0);
+    tl.fromTo("#reticle", {rotation: -40, scale: 1.5, opacity: 0}, {rotation: 0, scale: 1, opacity: 1, duration: 0.5, ease: "expo.out", svgOrigin: "0 0"}, 44.0)
+      .to("#reticle", {rotation: 50, duration: 1.5, ease: "none", svgOrigin: "0 0"}, 44.5)
+      .to($(".deco", s), {opacity: 0, duration: 0.2}, 45.75);
+  }
+  card("#g25", 76.0, 79.0, {slice: true});
+  {
+    const s = card("#g3", 92.0, 95.0, {nosplit: true});
+    tl.fromTo($(".deco", s), {opacity: 0, y: 60}, {opacity: 1, y: 0, duration: 1.0, ease: "power2.out"}, 92.1).to($(".deco", s), {opacity: 0, duration: 0.25}, 94.7);
+  }
+  // ------------------------------------------------------------------ trial cards
+  [["#t1", 46.0], ["#t2", 56.0], ["#t3", 66.0]].forEach(([id, t0]) => {
+    const s = scene(id, t0, t0 + 2.0), tt = $(".tt", s), kids = [$(".chip", s), tt, $(".q", s)];
+    tl.fromTo($(".panel", s), {x: -1100}, {x: 0, duration: 0.32, ease: "expo.out"}, t0 + 0.02)
+      .fromTo($(".edge", s), {scaleY: 0}, {scaleY: 1, duration: 0.3, ease: "power3.out"}, t0 + 0.1)
+      .fromTo(kids, {opacity: 0, x: -90}, {opacity: 1, x: 0, duration: 0.34, stagger: 0.09, ease: "expo.out"}, t0 + 0.14)
+      .fromTo(s, {"--gx": "26px"}, {"--gx": "5px", duration: 0.6, ease: "power3.out"}, t0 + 0.14)
+      .to(kids, {opacity: 0, x: -60, duration: 0.16, stagger: 0.03, ease: "power2.in"}, t0 + 1.72)
+      .to([$(".panel", s), $(".edge", s)], {x: -1100, duration: 0.2, ease: "power2.in"}, t0 + 1.8);
+  });
+  // ------------------------------------------------------------------ chapter tags
+  {
+    const all = $$("#tags .tag");
+    let a = 1e9, b = 0;
+    all.forEach(e => {
+      const [t0, t1] = e.dataset.t.split(",").map(Number);
+      a = Math.min(a, t0); b = Math.max(b, t1);
+      RANGES.push([t0, t1]);
+      tl.set(e, {autoAlpha: 0}, 0).set(e, {autoAlpha: 1}, t0).set(e, {autoAlpha: 0}, t1)
+        .fromTo(e, {clipPath: "inset(0% 100% 0% 0%)"}, {clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.out"}, t0)
+        .to(e, {clipPath: "inset(0% 100% 0% 0%)", duration: 0.2, ease: "power2.in"}, t1 - 0.2);
+    });
+    tl.set("#tags", {autoAlpha: 1}, a).set("#tags", {autoAlpha: 0}, b);
+  }
+  // ------------------------------------------------------------------ 29-40.9  blackout clock
+  {
+    const s = scene("#hud", 29.15, 40.9), tm = $("#timer"), val = $("#tval"), o = {v: 11};
+    const show = () => { const v = Math.max(0, o.v), c = Math.round(v * 100); val.textContent = "00:" + String(Math.floor(c / 100)).padStart(2, "0") + "." + String(c % 100).padStart(2, "0"); };
+    tl.fromTo(tm, {x: 420}, {x: 0, duration: 0.35, ease: "expo.out"}, 29.15)
+      .fromTo(o, {v: 11}, {v: 0, duration: 11, ease: "none", onUpdate: show}, 29.0);
+    for (let t = 37.0; t < 40.0; t += 0.5) tl.fromTo(tm, {backgroundColor: "rgba(227,19,47,.95)", scale: 1.08}, {backgroundColor: "rgba(7,7,10,.78)", scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false, transformOrigin: "100% 50%"}, t);
+    const sk = "translate(-50%,-50%) skewX(-8deg)";
+    tl.set(tm, {backgroundColor: "rgba(227,19,47,.95)"}, 40.0)
+      .set("#timeup", {autoAlpha: 0}, 0).set("#timeup", {autoAlpha: 1}, 40.0)
+      .fromTo("#timeup", {transform: sk + " scale(2.6) rotate(-6deg)"}, {transform: sk + " scale(1) rotate(-4deg)", duration: 0.28, ease: "expo.out"}, 40.0)
+      .to("#timeup", {opacity: 0, y: -60, duration: 0.2, ease: "power2.in"}, 40.7)
+      .to(tm, {x: 420, duration: 0.2, ease: "power2.in"}, 40.7);
+  }
+  // ------------------------------------------------------------------ 37.2-38.5  freeze frame
+  {
+    const s = scene("#freeze", 37.2, 38.5), o = {v: 0}, pc = $("#pct");
+    tl.fromTo($(".frame", s), {opacity: 0, scale: 1.06}, {opacity: 1, scale: 1, duration: 0.14, ease: "power2.out"}, 37.2)
+      .fromTo($(".st", s), {scale: 0, rotation: -18}, {scale: 1, rotation: -4, duration: 0.3, ease: "back.out(2)"}, 37.3)
+      .fromTo($(".pb i", s), {width: "0%"}, {width: "99%", duration: 0.85, ease: "power1.out"}, 37.45)
+      .fromTo(o, {v: 0}, {v: 99, duration: 0.85, ease: "power1.out", onUpdate: () => { pc.textContent = Math.round(o.v) + "%"; }}, 37.45)
+      .to($(".st", s), {scale: 0, duration: 0.12, ease: "power2.in"}, 38.38);
+  }
+  // ------------------------------------------------------------------ 84.75-86  who's bluffing (tracked ring)
+  {
+    const s = scene("#split", 84.75, 86.0), ring = $("#ring"), sk = "translate(-50%,-50%) skewX(-8deg)";
+    tl.fromTo($(".div", s), {scaleX: 0}, {scaleX: 1, duration: 0.2, ease: "power3.out"}, 84.75)
+      .fromTo($(".who", s), {transform: sk + " scale(2)", opacity: 0}, {transform: sk + " scale(1)", opacity: 1, duration: 0.25, ease: "expo.out"}, 84.8)
+      .fromTo($(".c", ring), {scale: 2.4, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "expo.out"}, 84.9)
+      .fromTo($(".d", ring), {rotation: 0, opacity: 0}, {rotation: 120, opacity: 1, duration: 1.1, ease: "none"}, 84.9)
+      .fromTo($(".q", ring), {scale: 0}, {scale: 1, duration: 0.25, ease: "back.out(2.5)"}, 85.05)
+      .to($(".q", ring), {scale: 1.18, duration: 0.12, yoyo: true, repeat: 3}, 85.4);
+  }
+  // ------------------------------------------------------------------ statements
+  function say(id, t0, t1, beat) {
+    const s = scene(id, t0, t1), box = $(".box", s), it = $(".it", s), an = $$(".an", s), ul = $(".ul", s);
+    tl.fromTo($(".band", s), {opacity: 0}, {opacity: 1, duration: 0.35}, t0)
+      .fromTo(box, {scale: 0.96}, {scale: 1.03, duration: t1 - t0, ease: "none"}, t0);
+    if (it) tl.fromTo(it, {opacity: 0, y: 40, clipPath: "inset(0% 0% 100% 0%)"}, {opacity: 1, y: 0, clipPath: "inset(-10% -5% -25% -5%)", duration: 0.6, ease: "power3.out"}, t0 + 0.05);
+    an.forEach((a, i) => tl.fromTo(a, {opacity: 0, scale: 1.7, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "expo.out"}, beat + i * 0.5));
+    if (ul) tl.fromTo(ul, {width: 0}, {width: 620, duration: 0.6, ease: "power3.out"}, beat + 1.0);
+    tl.to(box, {opacity: 0, y: -30, duration: 0.3, ease: "power2.in"}, t1 - 0.32).to($(".band", s), {opacity: 0, duration: 0.3}, t1 - 0.3);
+  }
+  say("#beyond", 104.4, 107.7, 104.5);
+  say("#created", 121.0, 125.7, 122.0);
+  say("#came", 127.0, 130.4, 128.0);
+  say("#left", 140.7, 143.9, 141.5);
+  // ------------------------------------------------------------------ 146-152  end card
+  {
+    const s = scene("#end", 146.0, 152.0), kn = $(".kn", s), ks = split(kn), ecg = $("#ecg"), L = ecg.getTotalLength();
+    ecg.style.strokeDasharray = L;
+    tl.fromTo(ks, {opacity: 0, y: 60, scale: 1.3}, {opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.035, ease: "expo.out"}, 146.4)
+      .fromTo($(".ln", s), {scaleX: 0}, {scaleX: 1, duration: 0.7, ease: "power3.out"}, 146.55)
+      .fromTo($(".fs", s), {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.5, ease: "power2.out"}, 146.8)
+      .fromTo($(".tg", s), {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power2.out"}, 147.3)
+      .fromTo($(".streak", s), {opacity: 0, scaleX: 0.1}, {opacity: 0.9, scaleX: 1, duration: 0.3, ease: "power2.out"}, 146.0)
+      .to($(".streak", s), {opacity: 0, duration: 0.9}, 146.3)
+      // -> wordmark lock-up
+      .to([$(".fs", s), $(".tg", s), $(".ln", s)], {opacity: 0, y: -20, duration: 0.35, ease: "power2.in", stagger: 0.04}, 149.0)
+      .to(kn, {y: 60, scale: 1.08, duration: 0.7, ease: "power2.inOut"}, 149.15)
+      .fromTo(ecg, {strokeDashoffset: L, opacity: 1}, {strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut"}, 149.45)
+      .fromTo($(".sm", s), {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power2.out"}, 150.0);
+    tl.set(ecg, {opacity: 0}, 146.0).set(ecg, {opacity: 1}, 149.45);
+  }
+
+  // ------------------------------------------------------------------ particles
+  const dust = (t0, t1, seed, n, box, col) => {
+    const r = rnd(seed), P = [...Array(n)].map(() => ({x: r(), y: r(), s: 1.2 + r() * 3.6, v: 0.02 + r() * 0.06, p: r() * 6.28, w: 0.6 + r() * 1.6, d: r() * 0.08 - 0.04}));
+    FX.push({t0, t1, draw(c, t) {
+      const k = Math.min(1, (t - t0) / 0.5, (t1 - t) / 0.4);
+      for (const p of P) {
+        const y = ((p.y - p.v * (t - t0)) % 1 + 1) % 1, x = p.x + p.d * (t - t0) + 0.012 * Math.sin(p.p + t * p.w);
+        const a = k * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(p.p + t * 3 * p.w)));
+        c.globalAlpha = a * 0.85;
+        c.fillStyle = col;
+        c.shadowColor = col;
+        c.shadowBlur = p.s * 4;
+        c.beginPath();
+        c.arc(box[0] + x * box[2], box[1] + y * box[3], p.s, 0, 6.2832);
+        c.fill();
+      }
+    }});
+  };
+  const burst = (t0, seed, n, cx, cy, col) => {
+    const r = rnd(seed), P = [...Array(n)].map(() => ({a: r() * 6.2832, R: 260 + r() * 620, s: 1.5 + r() * 3.5}));
+    FX.push({t0, t1: t0 + 1.6, draw(c, t) {
+      const u = t - t0, e = 1 - Math.exp(-3.4 * u);
+      for (const p of P) {
+        c.globalAlpha = Math.max(0, 1 - u / 1.5);
+        c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 14;
+        c.beginPath();
+        c.arc(cx + Math.cos(p.a) * p.R * e, cy + Math.sin(p.a) * p.R * e * 0.75 + 90 * u * u, p.s, 0, 6.2832);
+        c.fill();
+      }
+    }});
+  };
+  dust(6.0, 9.0, 3, 70, [40, 300, 1000, 1200], "#FFD98A");
+  burst(6.0, 5, 80, 540, 800, "#FFE6A8");
+  dust(92.0, 95.0, 9, 60, [20, 250, 1040, 900], "#DCE9FF");
+  dust(146.0, 152.0, 4, 80, [20, 260, 1040, 1300], "#FFD98A");
+  burst(146.05, 6, 60, 540, 760, "#FFE6A8");
+  FX.forEach(f => RANGES.push([f.t0, f.t1]));
+}
+
+const TRACK = window.TRACK || null;                    // {f0, pts:[[x,y],...]} fist position per frame, from nissa/track.py
+const ctx = $("#fxc").getContext("2d");
+window.seek = function (t) {
+  tl.seek(t, false);
+  ctx.clearRect(0, 0, 1080, 1920);
+  for (const f of FX) if (t >= f.t0 && t < f.t1) { ctx.save(); f.draw(ctx, t); ctx.restore(); }
+  if (TRACK) {
+    const i = Math.max(0, Math.min(TRACK.pts.length - 1, Math.round(t * 30) - TRACK.f0)), p = TRACK.pts[i];
+    $("#ring").style.transform = `translate(${p[0]}px,${p[1]}px)`;
+  } else $("#ring").style.transform = "translate(320px,470px)";
+  return RANGES.some(([a, b]) => t >= a - 1e-6 && t < b - 1e-6);
+};
+window.ready = (async () => {
+  await Promise.all(["400 80px Anton", "400 80px 'Bebas Neue'", "500 40px 'Barlow Condensed'", "700 40px 'Barlow Condensed'",
+    "italic 600 40px 'Barlow Condensed'", "italic 700 40px 'Playfair Display'", "600 30px Montserrat"].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  build();
+  window.RANGES = RANGES;
+  window.seek(0);
+  return true;
+})();
+</script>
+</body>
+</html>
