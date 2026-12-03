@@ -82,12 +82,15 @@ def noise(n):
     return rng.normal(0, 0.5, n)
 
 
+OFF = 0.0                                              # time offset applied to everything written to a bus
+
+
 class Bus:
     def __init__(self):
         self.b = np.zeros((N, 2), np.float32)
 
     def add(self, sig, t, gain=1.0, pan=0.0):
-        i = int(round(t * SR))
+        i = int(round((t + OFF) * SR))
         if i >= N or i < 0:
             return
         sig = sig[: N - i]
@@ -407,7 +410,7 @@ ACS = (37, [57, 61, 64])
 
 def K(t, g=1.0, hard=1.0):
     drums.add(kick(hard), t, 0.85 * g)
-    kicks.append(t)
+    kicks.append(t + OFF)
 
 
 def pad(ch, t, dur, g=0.11, soft=1, send=0.5):
@@ -683,7 +686,51 @@ verb_l.add(hw, 99.8, 0.14)
 fx.add(riser(2.0, 8000), 102.0, 0.28)
 fx.add(revcym(1.5), 102.5, 0.25)
 
-# ---- 104-126 beyond the competition --------------------------------------------------
+# ---- 104-120 day 02: the mini games --------------------------------------------------
+hit(104.0, 0.8)
+EM, CMAJ = (28, [59, 64, 67]), (36, [60, 64, 67])
+MINI = [G, EM, CMAJ, DMAJ]
+MGM = [[(0, 79, 0.25), (2, 83, 0.25), (4, 86, 0.5), (8, 83, 0.25), (10, 79, 0.25), (12, 81, 0.5)],
+       [(0, 79, 0.25), (2, 76, 0.25), (4, 79, 0.5), (8, 83, 0.25), (10, 79, 0.25), (12, 76, 0.5)],
+       [(0, 76, 0.25), (2, 79, 0.25), (4, 84, 0.5), (8, 83, 0.25), (10, 79, 0.25), (12, 76, 0.5)],
+       [(0, 78, 0.25), (2, 81, 0.25), (4, 86, 0.5), (8, 81, 0.25), (10, 84, 0.25), (12, 86, 0.25), (14, 90, 0.25)]]
+for b in range(8):
+    t = 104.0 + b * BAR
+    root, ch = MINI[b % 4]
+    last = b == 7
+    for h in (0, 6, 8, 14) if not last else (0, 8):               # bouncy, game-show two-step
+        K(t + h * 0.125, 0.9)
+    for q in (1, 3):
+        drums.add(clap(), t + q * BEAT, 0.4)
+        drums.add(snap(), t + q * BEAT, 0.3, pan=-0.3)
+        verb_s.add(clap(), t + q * BEAT, 0.1)
+    for h in range(16):
+        drums.add(shaker(), t + h * 0.125, (0.1, 0.04, 0.07, 0.05)[h % 4], pan=-0.35)
+        if h % 4 == 2:
+            drums.add(hat(1), t + h * 0.125, 0.12, pan=0.3)
+    for h in (3, 7, 11):
+        drums.add(tick(h % 2), t + h * 0.125 + 0.0625, 0.12, pan=0.5)
+    for pos, o in [(0, 0), (3, 12), (4, 0), (6, 7), (8, 0), (11, 12), (12, 7), (14, 12)]:
+        bassb.add(bass(root + 12 + o, 0.2, 1.2), t + pos * 0.125, 0.4)
+    for h in (2, 6, 10, 14):                                    # off-beat pizzicato stabs
+        for i, m in enumerate(ch):
+            s = pizz(m + 12)
+            music.add(s, t + h * 0.125 + i * 0.006, 0.12, pan=(-0.5, 0.0, 0.5)[i])
+            verb_s.add(s, t + h * 0.125, 0.04)
+    if b >= 1 and not last:
+        for pos, m, d in MGM[b % 4]:
+            for s, g_ in ((bell(m, d + 0.3), 0.12), (pluck(m, d), 0.08)):
+                music.add(s, t + pos * 0.125, g_, pan=0.15)
+                verb_s.add(s, t + pos * 0.125, g_ * 0.6)
+    if b >= 4 and not last:
+        pad(ch, t, BAR, 0.05, soft=1)
+    if b % 4 == 3:
+        for k_, f0 in enumerate((140, 115, 95)):
+            drums.add(tom(f0), t + 1.5 + k_ * 0.125, 0.3, pan=(-0.4, 0.0, 0.4)[k_])
+fill(119.0, 1.0)
+
+# ---- 120-142 beyond the competition  (written at 104-126, shifted by OFF) --------------
+OFF = 16.0
 hit(104.0, 0.8)
 FUNK = [DMAJ, BM, G, AMAJ]
 BL = [(0, 0), (1.5, 0), (2, 12), (3, 0), (5, 7), (6, 12), (7, 0), (8, 0), (10, 12), (11, 10), (12, 7), (14, 0), (15, 12)]
@@ -728,7 +775,7 @@ for b in range(11):
 fill(125.0, 1.0)
 fx.add(downlifter(1.2), 125.4, 0.2)
 
-# ---- 126-152 one team, one family ----------------------------------------------------
+# ---- 142-168 one team, one family  (written at 126-152, shifted by OFF) -----------------
 hit(126.0, 0.7)
 FAM = [DMAJ, ACS, BM, G, DMAJ, AMAJ, BM, G, DMAJ, G, DMAJ, G, DMAJ]
 for b, (root, ch) in enumerate(FAM):
@@ -778,6 +825,8 @@ for m in (38, 50, 57, 62, 66, 69, 74, 78):                     # the last chord,
     music.add(s, 146.0, 0.05)
     verb_l.add(s, 146.0, 0.06)
 
+OFF = 0.0
+
 # ---- cut-driven sound design ---------------------------------------------------------
 for s in TL.SHOTS:
     t = s["t"]
@@ -812,7 +861,7 @@ mix = mix + 0.25 * hp(mix, 3500)                               # a little air
 # section levelling: the games are the loudest part, the night scene and the ending sit back.
 # (measured above 150 Hz, which is what a phone actually reproduces)
 SECT = [(0, 12, -3.0), (12, 26, 0.0), (26, 40, -2.0), (40, 76, 0.0), (76, 88, -4.0), (88, 92, -1.0),
-        (92, 104, -5.5), (104, 126, -0.5), (126, 146, -2.5), (146, TOTAL + 2, -4.0)]
+        (92, 104, -5.5), (104, 120, -0.5), (120, 142, -0.5), (142, 162, -2.5), (162, TOTAL + 2, -4.0)]
 mid = hp(mix, 150)
 lev = lambda a_, b_: 20 * np.log10(np.sqrt((mid[int(a_ * SR):int(b_ * SR)] ** 2).mean()) + 1e-9)
 ref = lev(46, 76)
@@ -828,6 +877,6 @@ mix /= max(1e-9, np.abs(mix).max()) / 0.94
 wavfile.write(OUT, SR, (mix * 32767).astype(np.int16))
 print("wrote", OUT, f"{len(mix) / SR:.1f}s")
 for a, b_, name in ((0, 12, "open"), (12, 26, "team"), (26, 44, "blackout"), (44, 76, "nemesis"), (76, 92, "betrayal"),
-                    (92, 104, "night"), (104, 126, "beyond"), (126, 146, "family"), (146, 152, "end")):
+                    (92, 104, "night"), (104, 120, "minigames"), (120, 142, "beyond"), (142, 162, "family"), (162, 168, "end")):
     seg = mix[int(a * SR):int(b_ * SR)]
     print(f"  {name:9s} rms {20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9):6.1f} dB  peak {np.abs(seg).max():.2f}")

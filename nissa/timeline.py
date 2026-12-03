@@ -24,17 +24,18 @@ Shot fields
 FPS = 30
 W, H = 1080, 1920
 BEAT = 0.5
-TOTAL = 152.0
+TOTAL = 168.0
 
 # chapter boundaries (s) - all on bar lines
 CH = dict(open=0, team=12, blackout=26, nemesis=44, recall=46, enigma=56, piece=66,
-          betrayal=76, nightfall=92, beyond=104, family=126, endcard=146, end=152)
+          betrayal=76, nightfall=92, minigames=104, beyond=120, family=142, endcard=162, end=168)
 
 SHOTS = []
+_OFF = 0.0
 
 
 def S(t, d, src=None, tin=0.0, **kw):
-    s = dict(t=float(t), d=float(d), src=src, tin=float(tin), speed=1.0, z=(1.0, 1.06),
+    s = dict(t=float(t) + _OFF, d=float(d), src=src, tin=float(tin), speed=1.0, z=(1.0, 1.06),
              focus=(0.5, 0.5), grade="punch", tr="cut", fade=0.0, amp=0.0, freeze=None,
              rect=None, card=False)
     s.update(kw)
@@ -95,48 +96,52 @@ S(42.5, 0.75, V(34), 10.4, z=(1.05, 1.15), focus=(0.6, 0.5), amp=0.9)           
 S(43.25, 0.75, V(35), 11.4, z=(1.0, 1.1), focus=(0.4, 0.45), amp=0.7)                     # victory dance
 
 # ---------------------------------------------------------------- 04 PROJECT NEMESIS 44-76
-S(44.0, 2.0, V(93), 1.0, tr="glitch", grade="tense", z=(1.0, 1.15))                       # title bed: fast hands
+# (day-1 footage only: the day-2 games in blue jerseys are a separate chapter)
+S(44.0, 2.0, V(38), 19.5, tr="glitch", grade="tense", z=(1.0, 1.15))                      # title bed: the rules
 # Trial 01 - The Recall Protocol
 S(46.0, 2.0, V(38), 15.2, tr="flash", z=(1.15, 1.3), focus=(0.3, 0.42))                   # memory grid + countdown
-S(48.0, 1.0, V(94), 30.3, z=(1.0, 1.08))                                                  # memorising the pattern
-S(49.0, 1.0, V(94), 5.2, z=(1.0, 1.1))                                                    # studying
+S(48.0, 1.0, V(44), 0.3, z=(1.0, 1.08))                                                   # contestants called up
+S(49.0, 1.0, V(42), 1.5, z=(1.2, 1.3), focus=(0.6, 0.42))                                 # facing the screen
 S(50.0, 1.5, V(44), 15.6, speed=0.5, z=(1.0, 1.1), focus=(0.6, 0.4))                      # thinking hard
 S(51.5, 1.0, V(42), 4.8, z=(1.25, 1.4), focus=(0.6, 0.4))                                 # recalling
-S(52.5, 1.5, V(94), 42.5, speed=1.3, tr="whip", z=(1.0, 1.06))                            # the dash
-S(54.0, 2.0, V(94), 56.6, z=(1.0, 1.12))                                                  # rebuilding from memory
-# Trial 02 - Project Enigma
-S(56.0, 2.0, P(83), tr="flash", z=(1.25, 1.0), focus=(0.5, 0.5))                          # jelly beans
-S(58.0, 1.0, V(84), 20.8, z=(1.0, 1.1), focus=(0.5, 0.5))                                 # studying the jar
-S(59.0, 1.5, V(87), 0.3, z=(1.0, 1.1), focus=(0.5, 0.35))                                 # jar + little one
-S(60.5, 1.5, V(85), 37.2, z=(1.0, 1.1))                                                   # group around the jar
-S(62.0, 0.5, V(87), 5.1, z=(1.05, 1.15))                                                  # hands up
-S(62.5, 1.5, V(86), 12.3, z=(1.0, 1.08), amp=1.0)                                         # reveal reaction
-S(64.0, 1.0, V(87), 15.6, z=(1.0, 1.1), focus=(0.4, 0.45), amp=0.9)                       # hands on head
-S(65.0, 1.0, V(87), 13.8, z=(1.0, 1.1), focus=(0.6, 0.4), amp=0.8)                        # applause
+S(52.5, 1.5, V(44), 18.6, z=(1.05, 1.18), focus=(0.55, 0.4))                              # hand on chin
+S(54.0, 1.0, V(40), 1.0, z=(1.0, 1.1))                                                    # next pair
+S(55.0, 1.0, V(44), 31.3, z=(1.0, 1.1), focus=(0.5, 0.4))                                 # still thinking
+# Trial 02 - Project Enigma (the paper-slip game on the lawn, 17:28-17:37)
+S(56.0, 2.0, V(43), 16.2, tr="flash", z=(1.0, 1.15), focus=(0.5, 0.45))                   # the slips
+S(58.0, 1.0, V(43), 1.4, z=(1.0, 1.1))                                                    # around the table
+S(59.0, 1.5, V(45), 12.4, z=(1.0, 1.12), focus=(0.45, 0.4))                               # slip in hand
+S(60.5, 1.0, V(45), 14.5, z=(1.0, 1.1))                                                   # open palm
+S(61.5, 1.0, V(45), 15.7, z=(1.0, 1.1))                                                   # choosing a slip
+S(62.5, 1.5, V(45), 8.6, z=(1.0, 1.1), focus=(0.55, 0.4), amp=0.8)                        # thumbs up
+S(64.0, 1.0, V(45), 4.5, z=(1.0, 1.1), focus=(0.5, 0.4), amp=0.8)                         # applause
+S(65.0, 1.0, V(45), 6.0, z=(1.0, 1.08), amp=0.7)                                          # a little hop
 # Trial 03 - The Final Piece
 S(66.0, 2.0, V(49), 3.4, speed=0.75, tr="flash", z=(1.0, 1.12))                           # puzzle, top down
 S(68.0, 1.0, V(48), 0.3, z=(1.0, 1.1))                                                    # placing pieces
 S(69.0, 1.0, V(46), 22.6, speed=1.8, z=(1.0, 1.1), focus=(0.5, 0.6))                      # fast hands
 S(70.0, 1.5, V(46), 13.9, z=(1.0, 1.12), focus=(0.6, 0.3))                                # frustration
-S(71.5, 1.0, V(80), 2.0, z=(1.0, 1.08))                                                   # three heads down
-S(72.5, 0.5, V(81), 1.2, z=(1.05, 1.12), focus=(0.5, 0.35))                               # thinking
-S(73.0, 0.5, V(82), 3.0, z=(1.05, 1.12))                                                  # thinking 2
-S(73.5, 1.0, V(81), 3.4, z=(1.0, 1.1))                                                    # assembling
+S(71.5, 1.0, V(49), 7.0, z=(1.08, 1.0))                                                   # nearly there
+S(72.5, 0.5, V(48), 2.4, z=(1.05, 1.12))                                                  # one more piece
+S(73.0, 0.5, V(46), 27.5, speed=1.5, z=(1.05, 1.12), focus=(0.5, 0.6))                    # racing
+S(73.5, 1.0, V(46), 29.4, z=(1.0, 1.1), focus=(0.5, 0.55))                                # last pieces
 S(74.5, 1.5, V(46), 0.8, z=(1.0, 1.1), focus=(0.55, 0.3), amp=0.4)                        # smiles
 
 # ---------------------------------------------------------------- 05 PSYCHOLOGY BETRAYAL 76-92
-S(76.0, 3.0, V(90), 0.0, speed=0.5, tr="dip", fade=0.25, grade="noir", z=(1.0, 1.12))     # title bed: closed fist
-S(79.0, 1.5, V(92), 0.9, grade="noir", z=(1.0, 1.1), focus=(0.5, 0.4))                    # the read
-S(80.5, 1.5, V(92), 15.2, grade="noir", z=(1.0, 1.18), focus=(0.55, 0.4))                 # the bluff
-S(82.0, 1.5, V(89), 4.4, grade="noir", z=(1.0, 1.1), focus=(0.5, 0.4))                    # the guess
-S(83.5, 1.25, V(90), 7.0, grade="noir", z=(1.0, 1.1), focus=(0.5, 0.5))                   # the accusation
-S(84.75, 1.25, V(90), 9.3, grade="noir", rect=(0, 0, 1, 0.5), z=(1.0, 1.1), focus=(0.5, 0.4))    # split: bluffer
-S(84.75, 1.25, V(92), 2.2, grade="noir", rect=(0, 0.5, 1, 0.5), z=(1.0, 1.1), focus=(0.5, 0.45))  # split: readers
-S(86.0, 2.0, V(90), 10.45, speed=0.5, grade="noir", tr="dip", fade=0.2, z=(1.0, 1.25),
-  focus=(0.42, 0.5))                                                                       # the reveal
-S(88.0, 1.5, V(92), 18.7, tr="flash", z=(1.0, 1.1), focus=(0.6, 0.35), amp=1.0)           # big laugh
-S(89.5, 1.0, V(91), 17.0, z=(1.0, 1.1), focus=(0.55, 0.42), amp=0.9)                      # can't keep a straight face
-S(90.5, 1.5, V(90), 14.9, z=(1.0, 1.1), focus=(0.5, 0.45), amp=0.9)                       # laughter
+# the midnight pool game: is there a bean in the hand, or not?
+S(76.0, 3.0, V(74), 1.0, speed=0.5, tr="dip", fade=0.25, grade="pool", z=(1.0, 1.12),
+  focus=(0.55, 0.5))                                                                       # title bed: the closed fist
+S(79.0, 1.5, V(73), 7.4, grade="pool", z=(1.28, 1.38), focus=(0.6, 0.68))                   # fist over the bowl
+S(80.5, 1.5, V(72), 8.6, grade="pool", z=(1.4, 1.55), focus=(0.72, 0.66))                   # holding her nerve
+S(82.0, 1.5, V(75), 144.0, grade="pool", z=(1.15, 1.3), focus=(0.3, 0.5))                 # the read
+S(83.5, 1.25, V(75), 44.6, grade="pool", z=(1.15, 1.25), focus=(0.3, 0.5))                # talking it through
+S(84.75, 1.25, V(74), 20.3, grade="pool", rect=(0, 0, 1, 0.5), z=(1.3, 1.4), focus=(0.55, 0.55))   # split: the fist
+S(84.75, 1.25, V(75), 145.3, grade="pool", rect=(0, 0.5, 1, 0.5), z=(1.2, 1.3), focus=(0.3, 0.5))  # split: the guesser
+S(86.0, 2.0, V(74), 23.2, speed=0.5, grade="pool", tr="dip", fade=0.2, z=(1.15, 1.35),
+  focus=(0.6, 0.55))                                                                       # the reveal
+S(88.0, 1.5, V(74), 24.3, tr="flash", grade="poolwarm", z=(1.1, 1.2), focus=(0.45, 0.55), amp=1.0)   # the cheer
+S(89.5, 1.5, V(75), 147.1, grade="poolwarm", z=(1.0, 1.1), amp=1.0)                       # got it right!
+S(91.0, 1.0, V(75), 148.9, grade="poolwarm", z=(1.0, 1.08), focus=(0.9, 0.3), amp=0.9)    # on her feet
 
 # ---------------------------------------------------------------- 06 THE NIGHTFALL PROTOCOL 92-104
 S(92.0, 3.0, V(70), 22.0, grade="night", tr="dip", fade=0.5, z=(1.0, 1.1))                # title bed: the circle
@@ -146,7 +151,26 @@ S(99.0, 2.0, V(70), 46.0, grade="night", z=(1.0, 1.15), focus=(0.5, 0.4))       
 S(101.0, 1.5, V(70), 10.0, grade="night", z=(1.0, 1.08))                                  # walking the circle
 S(102.5, 1.5, V(70), 63.6, grade="night", z=(1.1, 1.0))                                   # wide
 
-# ---------------------------------------------------------------- 07 BEYOND THE COMPETITION 104-126
+# ---------------------------------------------------------------- 07 DAY 02 - THE MINI GAMES 104-120
+# the game master's own bean games on the second morning (everyone in the blue jerseys)
+S(104.0, 2.0, V(93), 1.0, tr="flash", z=(1.0, 1.15))                                      # title bed: sorting beans
+S(106.0, 1.0, P(83), z=(1.25, 1.05), focus=(0.5, 0.5))                                    # jelly beans
+S(107.0, 1.0, V(84), 20.8, z=(1.0, 1.1), focus=(0.5, 0.5))                                # how many in the jar?
+S(108.0, 1.0, V(87), 0.3, z=(1.0, 1.1), focus=(0.5, 0.35))                                # jar + little one
+S(109.0, 1.0, V(85), 37.2, z=(1.0, 1.1))                                                  # group around the jar
+S(110.0, 1.5, V(86), 12.3, z=(1.0, 1.08), amp=1.0)                                        # he got it!
+S(111.5, 1.0, V(92), 15.2, tr="whip", z=(1.0, 1.15), focus=(0.55, 0.4))                   # which colour? the bluff
+S(112.5, 1.0, V(89), 4.4, z=(1.0, 1.1), focus=(0.5, 0.4))                                 # the guess
+S(113.5, 1.0, V(90), 10.6, z=(1.05, 1.2), focus=(0.42, 0.5))                              # open hand
+S(114.5, 1.5, V(92), 18.7, z=(1.0, 1.1), focus=(0.6, 0.35), amp=1.0)                      # big laugh
+S(116.0, 1.0, V(94), 5.2, tr="whip", z=(1.0, 1.1))                                        # memory beans
+S(117.0, 1.0, V(94), 42.5, speed=1.3, z=(1.0, 1.06))                                      # the dash
+S(118.0, 1.0, V(94), 56.6, z=(1.0, 1.12))                                                 # rebuilding from memory
+S(119.0, 1.0, V(87), 15.6, z=(1.0, 1.1), focus=(0.4, 0.45), amp=0.9)                      # cheers
+
+_OFF = 16.0     # the chapters below were laid out before the mini-games chapter was added
+
+# ---------------------------------------------------------------- 08 BEYOND THE COMPETITION 120-142 (times below + 16 s)
 S(104.0, 2.0, V(7), 0.2, grade="warm", tr="flash", z=(1.0, 1.08))                         # football, villa
 S(106.0, 1.0, V(12), 1.6, speed=0.5, grade="warm", z=(1.0, 1.08))                         # the kick
 S(107.0, 1.0, V(9), 4.9, grade="warm", z=(1.0, 1.1))                                      # little one + ball
@@ -168,10 +192,10 @@ S(120.5, 1.0, V(55), 22.9, grade="warm", z=(1.0, 1.08))                         
 S(121.5, 1.0, V(66), 17.8, grade="warm", z=(1.0, 1.1), focus=(0.5, 0.4))                  # pointing at camera
 S(122.5, 1.0, V(57), 3.3, grade="warm", z=(1.0, 1.08))                                    # peace, little one
 S(123.5, 0.5, V(53), 1.0, grade="warm", z=(1.0, 1.1))                                     # pool table
-S(124.0, 1.0, V(73), 9.2, grade="warm", z=(1.0, 1.1), amp=0.4)                            # midnight pool
+S(124.0, 1.0, V(67), 3.2, grade="warm", z=(1.0, 1.1))                                     # selfie at the barbecue
 S(125.0, 1.0, P(78), grade="warm", z=(1.0, 1.1), focus=(0.45, 0.6))                       # breakfast together
 
-# ---------------------------------------------------------------- 08 ONE TEAM, ONE FAMILY 126-146
+# ---------------------------------------------------------------- 09 ONE TEAM, ONE FAMILY 142-162 (times below + 16 s)
 S(126.0, 3.0, V(118), 18.0, speed=0.5, grade="gold", tr="flash", z=(1.0, 1.1), amp=0.7)   # everyone, arms up
 S(129.0, 1.5, V(98), 6.4, speed=0.6, grade="gold", tr="dissolve", fade=0.4, z=(1.0, 1.08))  # a gift
 S(130.5, 0.75, P(149), grade="gold", card=True, tr="flash")

@@ -1,6 +1,6 @@
 # KLINIK NISSA — THE FINAL SHOWDOWN 2026
 
-Source for the staff-retreat highlight film (9:16, 1080×1920, 30 fps, 2:32).
+Source for the staff-retreat highlight film (9:16, 1080×1920, 30 fps, 2:48).
 The film is built entirely in code from the original album footage; nothing here needs a paid
 service or an account. See [PRODUCTION_REPORT.md](PRODUCTION_REPORT.md) for what is in the film and why.
 
@@ -26,7 +26,7 @@ Media, caches and the rendered MP4s live under `work/` and `output/`, which are 
 | `music.py` | The original soundtrack and sound effects, synthesised from scratch (no samples). |
 | `gfx/index.html` | All titles, lower thirds, countdowns and the end card as one GSAP timeline. |
 | `gfx/render.js` | Renders that page to transparent PNG frames with Playwright. |
-| `track.py` | Optical-flow tracking of the closed fist for the "Who's bluffing?" ring. |
+| `track.py` | Optical-flow tracking of the closed fist for the "Bean or no bean?" ring. |
 | `render_parallel.sh` | Renders the picture in four parallel segments. |
 | `qc_sheet.py`, `strip.py` | Contact sheets used for review and quality control. |
 

@@ -1,4 +1,4 @@
-"""Motion-tracks the closed fist in the 'Who's bluffing?' split screen (84.75-86 s) so the
+"""Motion-tracks the closed fist in the 'Bean or no bean?' split screen (84.75-86 s) so the
 question-mark ring in the title graphics can follow it.
 
 Renders that stretch of the picture without graphics, follows the fist with Lucas-Kanade optical
@@ -16,7 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work/nissa"
 T0, T1, FPS = 84.75, 86.0, 30
-SEED_T, SEED = 85.5, (345.0, 460.0)          # where the fist is (1080x1920 px) at SEED_T
+SEED_T, SEED = 85.0, (335.0, 480.0)
 BOX = 95
 
 

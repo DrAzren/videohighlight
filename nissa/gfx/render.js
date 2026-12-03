@@ -9,7 +9,7 @@ const args = process.argv.slice(2);
 const flag = n => args.includes(n);
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const nums = args.filter((a, i) => /^[0-9.]+$/.test(a) && !["--out", "--bg", "--workers"].includes(args[i - 1])).map(Number);
-const DRAFT = flag("--draft"), STILLS = flag("--stills"), FPS = 30, TOTAL = 152;
+const DRAFT = flag("--draft"), STILLS = flag("--stills"), FPS = 30, TOTAL = 168;
 const ROOT = path.resolve(__dirname, "../..");
 const OUT = opt("--out") || path.join(ROOT, "work/nissa", DRAFT ? "gfx_draft" : "gfx_full");
 const WORKERS = Number(opt("--workers") || 3);

@@ -65,9 +65,13 @@ def src_len(s):
 def shot_fps(s):
     if DRAFT:
         return 15
-    it = MAN[s["src"][1]]
-    num, den = it["fps"].split("/")
-    return 60 if float(num) / float(den) > 45 else 30
+    # slow motion needs 60 fps: native where the phone shot it, frame-blended otherwise
+    return 60 if (src_fps(s) > 45 or s["speed"] <= 0.75) else 30
+
+
+def src_fps(s):
+    num, den = MAN[s["src"][1]]["fps"].split("/")
+    return float(num) / float(den)
 
 
 def cache_path(s, ext="mp4"):
@@ -92,6 +96,8 @@ def prep():
                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-g", "15", str(out)]
             else:
                 vf = f"fps={shot_fps(s)}"
+                if shot_fps(s) == 60 and src_fps(s) <= 45:
+                    vf = "minterpolate=fps=60:mi_mode=blend"
                 if it.get("trc") == "arib-std-b67":
                     vf = TONEMAP + "," + vf
                 else:
@@ -151,6 +157,8 @@ GRADES = {
     "tense": (dict(contrast=1.14, gamma=1.08, lift=(0, 0.006, 0.018), gain=(0.98, 1.0, 1.03)), 0.85, 0.24),
     "open":  (dict(contrast=1.18, gamma=1.3, lift=(0, 0.008, 0.02), gain=(0.9, 0.97, 1.04)), 0.5, 0.45),
     "noir":  (dict(contrast=1.14, gamma=1.14, lift=(0.014, 0, 0.022), gain=(1.0, 0.96, 1.0)), 0.62, 0.34),
+    "pool":  (dict(contrast=1.12, gamma=1.16, lift=(0, 0.004, 0.02), gain=(0.95, 0.98, 1.05)), 0.85, 0.36),
+    "poolwarm": (dict(contrast=1.08, gamma=1.04, lift=(0.004, 0.003, 0.006), gain=(1.02, 1.0, 0.99)), 1.1, 0.2),
     "night": (dict(contrast=1.12, gamma=1.45, lift=(0, 0.004, 0.02), gain=(0.82, 0.93, 1.08)), 0.7, 0.5),
     "gold":  (dict(contrast=1.04, gamma=1.02, lift=(0.014, 0.008, 0), gain=(1.04, 1.01, 0.94)), 1.08, 0.16),
 }
@@ -231,7 +239,7 @@ def fit(img, rw, rh, zoom, focus, dx=0.0, dy=0.0, interp=cv2.INTER_CUBIC):
 def punch(T):
     """Beat-synced zoom pulse for the energetic chapters."""
     c = TL.CH
-    if (c["team"] <= T < c["blackout"]) or (c["blackout"] + 3 <= T < c["betrayal"]) or (c["beyond"] <= T < c["family"]):
+    if (c["team"] <= T < c["blackout"]) or (c["blackout"] + 3 <= T < c["betrayal"]) or (c["minigames"] <= T < c["family"]):
         ph = (T % TL.BEAT)
         amt = 0.03 if int(T / TL.BEAT) % 2 == 0 else 0.016
         return 1 + amt * math.exp(-ph * 11)
@@ -402,7 +410,7 @@ def render_shot(s, T, f, readers):
     if s["tr"] == "flash" and k < 5:
         a = [0.92, 0.66, 0.4, 0.2, 0.08][k]
         img = cv2.addWeighted(img, 1 - a, np.full_like(img, 255), a, 0)
-    if s["grade"] in ("night", "open", "noir"):
+    if s["grade"] in ("night", "open", "noir", "pool"):
         img = grain(img, 5.0 if s["grade"] != "noir" else 3.0, f) if not s["rect"] else img
     return img
 
