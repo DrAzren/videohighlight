@@ -10,7 +10,7 @@ service or an account. See [PRODUCTION_REPORT.md](PRODUCTION_REPORT.md) for what
 pip install numpy scipy opencv-python-headless pillow
 npm install --prefix work/nissa gsap @fontsource/anton @fontsource/bebas-neue \
     @fontsource/barlow-condensed @fontsource/playfair-display @fontsource/montserrat
-nissa/build.sh https://photos.app.goo.gl/uHVc7dANstgXJp3u8
+nissa/build.sh https://photos.app.goo.gl/XXXXXXXX      # the shared album link
 ```
 
 Needs `ffmpeg` (with zscale/tonemap), Node with Playwright + Chromium, and about 6 GB of disk.
