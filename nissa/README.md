@@ -1,6 +1,6 @@
 # KLINIK NISSA — THE FINAL SHOWDOWN 2026
 
-Source for the staff-retreat highlight film (9:16, 1080×1920, 30 fps, 2:48).
+Source for the staff-retreat highlight film (9:16, 1080×1920, 30 fps, 2:52).
 The film is built entirely in code from the original album footage; nothing here needs a paid
 service or an account. See [PRODUCTION_REPORT.md](PRODUCTION_REPORT.md) for what is in the film and why.
 

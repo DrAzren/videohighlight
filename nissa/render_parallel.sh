@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 W=work/nissa
-B=(0 44 88 128 168)
+B=(0 44 88 130 172)
 for i in 0 1 2 3; do
   python3 nissa/compose.py render ${B[$i]} ${B[$((i+1))]} $W/seg_$i.mp4 > $W/seg_$i.log 2>&1 &
 done

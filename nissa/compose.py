@@ -76,6 +76,8 @@ def src_fps(s):
 
 def cache_path(s, ext="mp4"):
     key = f"{s['src']}|{s['tin']:.3f}|{src_len(s):.3f}|{shot_fps(s)}|{TAG}|v3"
+    if ext == "wav" and s["alen"]:
+        key += f"|a{s['alen']:.3f}"
     return CACHE / f"{s['src'][1]:03d}_{hashlib.md5(key.encode()).hexdigest()[:10]}.{ext}"
 
 
@@ -109,7 +111,7 @@ def prep():
         if s["amp"] > 0:
             wav = cache_path(s, "wav")
             if not wav.exists():
-                jobs.append((["ffmpeg", "-v", "error", "-y", "-ss", f"{s['tin']:.3f}", "-t", f"{s['d'] + 0.1:.3f}",
+                jobs.append((["ffmpeg", "-v", "error", "-y", "-ss", f"{s['tin']:.3f}", "-t", f"{(s['alen'] or s['d']) + 0.1:.3f}",
                               "-i", str(WORK / "media" / f"{n:03d}.mp4"), "-vn", "-ac", "2", "-ar", "48000",
                               "-c:a", "pcm_s16le", str(wav)], wav))
     print(f"{len(jobs)} prep jobs")
@@ -236,16 +238,6 @@ def fit(img, rw, rh, zoom, focus, dx=0.0, dy=0.0, interp=cv2.INTER_CUBIC):
     return cv2.warpAffine(img, M, (rw, rh), flags=interp, borderMode=cv2.BORDER_REFLECT_101)
 
 
-def punch(T):
-    """Beat-synced zoom pulse for the energetic chapters."""
-    c = TL.CH
-    if (c["team"] <= T < c["blackout"]) or (c["blackout"] + 3 <= T < c["betrayal"]) or (c["minigames"] <= T < c["family"]):
-        ph = (T % TL.BEAT)
-        amt = 0.03 if int(T / TL.BEAT) % 2 == 0 else 0.016
-        return 1 + amt * math.exp(-ph * 11)
-    return 1.0
-
-
 def make_card(rd, s, k, n):
     """Photo as a framed print over its own blurred, darkened backdrop."""
     img = rd.frame
@@ -321,10 +313,10 @@ def glitch(img, k, f):
     if sh:
         out[:, :, 2] = np.roll(img[:, :, 2], sh, axis=1)
         out[:, :, 0] = np.roll(img[:, :, 0], -sh, axis=1)
-    for _ in range(5):
+    for _ in range(2):
         y0 = int(r.integers(0, H - 40))
-        hh = int(r.integers(H // 60, H // 14))
-        out[y0:y0 + hh] = np.roll(out[y0:y0 + hh], int(r.integers(-W // 7, W // 7)), axis=1)
+        hh = int(r.integers(H // 90, H // 40))
+        out[y0:y0 + hh] = np.roll(out[y0:y0 + hh], int(r.integers(-W // 16, W // 16)), axis=1)
     return out
 
 
@@ -366,7 +358,7 @@ def render_shot(s, T, f, readers):
     if fr is None:
         return np.zeros((rh, rw, 3), np.uint8)
     u = min(max(tau / s["d"], 0), 1.15)
-    z = (s["z"][0] + (s["z"][1] - s["z"][0]) * u) * punch(T)
+    z = s["z"][0] + (s["z"][1] - s["z"][0]) * u
     dx = 0.0
     frozen = s["freeze"] and tau >= s["freeze"][0]
     if frozen:
@@ -405,8 +397,8 @@ def render_shot(s, T, f, readers):
         if kf < 4:
             a = [0.9, 0.6, 0.3, 0.12][kf]
             img = cv2.addWeighted(img, 1 - a, np.full_like(img, 255), a, 0)
-    if s["tr"] == "glitch" and k < 6:
-        img = glitch(img, k, f)
+    if s["tr"] == "glitch" and k < 4:
+        img = glitch(img, k * 1.5, f)
     if s["tr"] == "flash" and k < 5:
         a = [0.92, 0.66, 0.4, 0.2, 0.08][k]
         img = cv2.addWeighted(img, 1 - a, np.full_like(img, 255), a, 0)
@@ -513,6 +505,8 @@ def mux():
     music = np.pad(music, ((0, max(0, n - len(music))), (0, 0)))[:n]
     nat = np.zeros((n, 2), np.float32)
     duck = np.ones(n, np.float32)
+    from scipy.signal import butter, sosfilt
+    hp_sos = butter(2, 110, "hp", fs=sr, output="sos")
     for s in SHOTS:
         if s["amp"] <= 0 or not s["src"] or s["src"][0] != "v":
             continue
@@ -522,18 +516,22 @@ def mux():
             continue
         _, x = wavfile.read(p)
         x = x.astype(np.float32) / 32768.0
-        m = int(s["d"] * sr)
-        x = x[:m]
+        m = int((s["alen"] or s["d"]) * sr)
+        x = sosfilt(hp_sos, x[:m], axis=0).astype(np.float32)     # no wind rumble / handling noise
+        if s["comp"] > 0:                                         # lift quiet speech towards the loud moments
+            e = np.sqrt(np.convolve((x ** 2).mean(axis=1), np.ones(2400, np.float32) / 2400, mode="same")) + 1e-4
+            x = x * np.clip((np.percentile(e, 95) / e) ** s["comp"], 1.0, 10.0)[:, None]
         # level each clip to a common RMS so quiet phones and loud cheers sit together
         rms = float(np.sqrt((x ** 2).mean()) + 1e-6)
         x = x * min(0.11 / rms, 6.0) * s["amp"]
         fade = int(0.06 * sr)
         env = np.ones(len(x), np.float32)
         env[:fade] = np.linspace(0, 1, fade)
-        env[-fade:] = np.linspace(1, 0, fade)
+        tail = max(fade, min(len(x) - int(s["d"] * sr), int(0.8 * sr)))   # sound running on past the cut: longer fade-out
+        env[-tail:] = np.linspace(1, 0, tail)
         a = int(s["t"] * sr)
         nat[a:a + len(x)] += x * env[:, None]
-        d = 1 - 0.3 * min(s["amp"], 1.0)
+        d = 1 - (s["duck"] if s["duck"] is not None else 0.3 * min(s["amp"], 1.0))
         duck[a:a + len(x)] = np.minimum(duck[a:a + len(x)], d)
     # smooth the ducking curve (120 ms)
     k = int(0.12 * sr)

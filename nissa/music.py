@@ -643,22 +643,24 @@ for m in (62, 68, 74):                                         # D + tritone - n
     music.add(trem, 84.4, 0.1)
 fx.add(revcym(1.0), 85.0, 0.18)
 fx.add(tom(60), 86.0, 0.7)                                     # dead stop
-fx.add(heartbeat(), 86.3, 0.75)
-fx.add(heartbeat(), 87.15, 0.85)
+# 86-90: no music at all - the players' own voices carry the reveal ("betul tak?" ... "tak adaaa!")
+fx.add(heartbeat(), 86.3, 0.5)
+fx.add(heartbeat(), 87.15, 0.55)
 n = int(2.0 * SR)
-music.add(np.sin(2 * np.pi * hz(98) * tt(n)) * env(n, 0.6, 0.1) * 0.5 + strs(86, 2.0, 1) * 0.5, 86.0, 0.035)
-fx.add(revcym(0.5), 87.5, 0.2)
-# 88: ta-da - D major, the tension breaks into laughter
-hit(88.0, 0.8)
+music.add(np.sin(2 * np.pi * hz(98) * tt(n)) * env(n, 0.6, 0.1) * 0.5 + strs(86, 2.0, 1) * 0.5, 86.0, 0.03)
+fill(89.5, 0.5, rise=False)
+fx.add(revcym(0.5), 89.5, 0.2)
+# 90: ta-da - D major, the tension breaks into laughter
+hit(90.0, 0.8)
 for m in (50, 57, 62, 66, 69, 74):
     s = brass(m, 0.9)
-    music.add(s, 88.0, 0.11)
-    verb_s.add(s, 88.0, 0.06)
-groove(88.0, 2, [DMAJ, G], energy=0.9)
-for t, ch in ((89.5, DMAJ[1]), (90.0, G[1]), (91.0, AMAJ[1])):
+    music.add(s, 90.0, 0.11)
+    verb_s.add(s, 90.0, 0.06)
+groove(90.0, 1, [DMAJ], energy=0.9)
+for t, ch in ((90.75, DMAJ[1]), (91.0, AMAJ[1])):
     for m in ch:
         music.add(brass(m, 0.4), t, 0.09)
-fx.add(downlifter(1.5), 91.0, 0.3)
+fx.add(downlifter(1.2), 91.0, 0.3)
 
 # ---- 92-104 the nightfall protocol ---------------------------------------------------
 hit(92.0, 1.3, cr=False)
@@ -729,19 +731,19 @@ for b in range(8):
             drums.add(tom(f0), t + 1.5 + k_ * 0.125, 0.3, pan=(-0.4, 0.0, 0.4)[k_])
 fill(119.0, 1.0)
 
-# ---- 120-142 beyond the competition  (written at 104-126, shifted by OFF) --------------
-OFF = 16.0
-hit(104.0, 0.8)
+# ---- 120-146 beyond the competition ---------------------------------------------------
+# the band drops out at 124 and comes back at 130: the staff's own sing-along fills the gap
+hit(120.0, 0.8)
 FUNK = [DMAJ, BM, G, AMAJ]
 BL = [(0, 0), (1.5, 0), (2, 12), (3, 0), (5, 7), (6, 12), (7, 0), (8, 0), (10, 12), (11, 10), (12, 7), (14, 0), (15, 12)]
 MEL = [[(0, 78, 0.5), (4, 81, 0.25), (6, 78, 0.25), (8, 76, 0.5), (12, 74, 0.5)],
        [(0, 74, 0.25), (2, 76, 0.25), (4, 78, 0.5), (8, 74, 0.25), (10, 71, 0.5)],
        [(0, 79, 0.5), (4, 78, 0.25), (6, 76, 0.25), (8, 74, 0.5), (12, 71, 0.25), (14, 74, 0.25)],
        [(0, 76, 0.5), (4, 73, 0.25), (6, 76, 0.25), (8, 81, 0.75), (14, 81, 0.25)]]
-for b in range(11):
-    t = 104.0 + b * BAR
+BEY = [120.0, 122.0] + [130.0 + BAR * k for k in range(8)]
+for b, t in enumerate(BEY):
     root, ch = FUNK[b % 4]
-    last = b == 10
+    last = b == len(BEY) - 1
     for h in (0, 3, 6, 8, 11) if not last else (0, 4, 8):
         K(t + h * 0.125)
     for q in (1, 3):
@@ -772,10 +774,15 @@ for b in range(11):
         for pos in (1.5, 1.75):
             for m in ch:
                 music.add(brass(m + 12, 0.2), t + pos, 0.07)
-fill(125.0, 1.0)
-fx.add(downlifter(1.2), 125.4, 0.2)
+drums.add(crash(), 124.0, 0.16)                                # the last hit rings out into the singing
+fx.add(downlifter(1.0), 124.0, 0.16)
+fill(129.0, 1.0)
+hit(130.0, 0.8)
+fill(145.0, 1.0)
+fx.add(downlifter(1.2), 145.4, 0.2)
 
-# ---- 142-168 one team, one family  (written at 126-152, shifted by OFF) -----------------
+# ---- 146-172 one team, one family  (written at 126-152, shifted by OFF) -----------------
+OFF = 20.0
 hit(126.0, 0.7)
 FAM = [DMAJ, ACS, BM, G, DMAJ, AMAJ, BM, G, DMAJ, G, DMAJ, G, DMAJ]
 for b, (root, ch) in enumerate(FAM):
@@ -860,13 +867,16 @@ mix = hp(mix, 32)
 mix = mix + 0.25 * hp(mix, 3500)                               # a little air
 # section levelling: the games are the loudest part, the night scene and the ending sit back.
 # (measured above 150 Hz, which is what a phone actually reproduces)
-SECT = [(0, 12, -3.0), (12, 26, 0.0), (26, 40, -2.0), (40, 76, 0.0), (76, 88, -4.0), (88, 92, -1.0),
-        (92, 104, -5.5), (104, 120, -0.5), (120, 142, -0.5), (142, 162, -2.5), (162, TOTAL + 2, -4.0)]
+SECT = [(0, 12, -3.0), (12, 26, 0.0), (26, 40, -2.0), (40, 76, 0.0), (76, 86, -4.0), (86, 90, None), (90, 92, -1.0),
+        (92, 104, -5.5), (104, 120, -0.5), (120, 124, -0.5), (124, 130, None),
+        (130, 146, -0.5), (146, 166, -2.5), (166, TOTAL + 2, -4.0)]
 mid = hp(mix, 150)
 lev = lambda a_, b_: 20 * np.log10(np.sqrt((mid[int(a_ * SR):int(b_ * SR)] ** 2).mean()) + 1e-9)
 ref = lev(46, 76)
 g = np.ones(N, np.float32)
 for a_, b_, tgt in SECT:
+    if tgt is None:                                            # the music is (almost) silent here: leave it alone
+        continue
     g[int(a_ * SR):int(b_ * SR)] = np.clip(10 ** ((ref + tgt - lev(a_, min(b_, TOTAL))) / 20), 0.45, 1.8)
 k = int(0.08 * SR)
 g = np.convolve(np.pad(g, k, mode="edge"), np.ones(2 * k + 1, np.float32) / (2 * k + 1), mode="valid")
@@ -877,6 +887,6 @@ mix /= max(1e-9, np.abs(mix).max()) / 0.94
 wavfile.write(OUT, SR, (mix * 32767).astype(np.int16))
 print("wrote", OUT, f"{len(mix) / SR:.1f}s")
 for a, b_, name in ((0, 12, "open"), (12, 26, "team"), (26, 44, "blackout"), (44, 76, "nemesis"), (76, 92, "betrayal"),
-                    (92, 104, "night"), (104, 120, "minigames"), (120, 142, "beyond"), (142, 162, "family"), (162, 168, "end")):
+                    (92, 104, "night"), (104, 120, "minigames"), (120, 146, "beyond"), (146, 166, "family"), (166, 172, "end")):
     seg = mix[int(a * SR):int(b_ * SR)]
     print(f"  {name:9s} rms {20 * np.log10(np.sqrt((seg ** 2).mean()) + 1e-9):6.1f} dB  peak {np.abs(seg).max():.2f}")
