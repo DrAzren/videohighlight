@@ -1,0 +1,27 @@
+# Source-media shortlist: 2026 Year Recap
+
+Reference list: Google Sheet "Jemputan Ceramah Kesihatan Mental", tab 2026.
+Media: shared Google Photos album (284 items, 229 videos, 55 photos), the user's own Instagram reel of the
+royal forum, and two Drive folders. `NNN` is the album index; files live in `work/src/gp/NNN_YYYYMMDD.*` (not in git).
+Dates below are for matching only. None appear as titles in the film.
+
+| Act | Event in the sheet | Selected media | Why |
+|---|---|---|---|
+| 1 | Forum Intelektual Diraja, UTM | IG reel 0.4-5.2 s (walking into the hall), 157, 158, IG 28.0-30.4, 33.7, 230 (4K memento presentation); 088, 190 for "thousands of conversations" | On stage, audience, royal encounter, close-up |
+| 2 | Meet and Greet PBAKL | 047 (his voice), 048, 052, 053, photo 046 (publisher's PBAKL Top 10, ranked no. 1) | Signing, readers, bestseller proof |
+| 2 | Malaysia Airports / USIM Book Fair | 223 (pen on page), 236 (reader holding the book) | Close signing, reader |
+| 3 | UniKL MICET, Astro Gempak x Mekdi | 246, 247, 249, 251, 256, 258 | Stage, screen, applause, interview, handshake |
+| 4 | TV Al-Hijrah, 15 rows in the sheet | One clip per visit: 099, 104, 111, 119, 124, 126, 130, 175, 178, 187, 218, 238, 243, 272, 276 | The 15-tile wall is 15 real visits |
+| 4 | RESET RTM / Selamat Pagi Malaysia | 081, 084 / 091, 092 | Location shoot, studio cameras |
+| 4 | Astro Awani: Awani Pagi | 279, 281 | Studio |
+| 4 | Podcast Sirap Limau, Ruang Jiwa UKM, Fail Mahkamah 6.0 | 014, 070, 040 | Podcast table, filming |
+| 5 | Schools and colleges | 001, 003 KV Kajang; 004, 005 SMK Alam Megah; 031 SMIT; 190, 194 Kolej Tunku Kurshiah; 198 SK Semenyih | Movement, assembly, Q&A |
+| 5 | Higher education | 012 UIS; 151, 154 UTHM; 184 Kolej Komuniti Ledang; 205, 208 GMI; 264 UiTM; 228 KPT | Stage and audience |
+| 5 | Government, corporate, community | 037 POSCO; 268 PETRONAS; 221, 222 Malaysia Airports; 087, 088 MBPJ Warga Emas; 137 Pejabat Kadi Muar; 142 JAKIM | Variety of audiences |
+| 5 | BACC, PICCA, Lepak dan Luah | 062, 064, 067, 074, 019 | Crowds, selfie, small-group session |
+| Pivot, 6 | People first | 091 (thinking, backstage), 063 (handshake, hand on a young reader's shoulder), 266 (walking the floor), 154, 223 (signing and giving the book), 005, 004 (school assembly), 021 (looking to camera), 087 (audience) | Emotional finale |
+
+## Titles
+- The 15-tile wall is one clip for each of the 15 TV Al-Hijrah rows.
+- Bestseller line quotes the publisher's own list (photo 046).
+- "Jaga diri, bukan pentingkan diri" is the talk title on the stage screen; "Grateful for the honour" is from his own reel.

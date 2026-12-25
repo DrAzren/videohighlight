@@ -1,0 +1,115 @@
+"""Edit decision list for the 2026 recap. Edit this file, then run: prep.py -> titles -> render.py -> mix.py
+
+Timeline is on the score's grid: 90 BPM, bar = 8/3 s, beat = 2/3 s, first downbeat at 0.04 s.
+src: album index (int) -> work/src/gp/NNN_*, or a path under work/. inp: source seconds. sp: playback speed.
+cx, cy: crop centre in the source frame (0..1). zb: crop tightness (1 = full 9:16 cover). z: (start, end) push.
+tr: transition into the shot (name, seconds). g: exposure trim. mi: motion-interpolate a 30 fps source.
+"""
+BEAT = 2 / 3
+def b(bar, beat=0): return round(0.04 + bar * 8 / 3 + beat * BEAT, 4)
+
+FPS, W, H = 30, 1080, 1920
+DUR = 113.6
+IG = 'src/ig/DeyTX6xRkfR.mp4'
+S = []
+def s(id, src, t0, t1, inp, sp=1.0, cx=.5, cy=.5, zb=1.0, z=(1.0, 1.06), tr=('cut', 0), **k):
+    S.append(dict(id=id, src=src, t0=t0, t1=t1, inp=inp, sp=sp, cx=cx, cy=cy, zb=zb, z=z, tr=tr, **k))
+
+# ---------------------------------------------------------------- ACT 1  royal forum
+s('a1_f1', 158,  .20,  .42, 5.0, zb=1.25, cy=.6, z=(1.1, 1.0), pulse=1, g=.85)
+s('a1_f2', 157,  .62,  .80, 7.0, zb=1.15, cx=.62, cy=.55, z=(1.1, 1.0), pulse=1, g=.85)
+s('a1_f3', 158, 1.06, 1.26, 11.0, zb=1.2, cy=.62, z=(1.1, 1.0), pulse=1, g=.8)
+s('a1_f4', IG,  1.46, 1.72, 28.40, zb=1.1, cx=.66, cy=.4, z=(1.1, 1.0), pulse=1, g=.85)
+s('a1_f5', IG,  1.92, 2.24, 33.7, zb=1.1, cy=.4, z=(1.12, 1.0), pulse=1, g=.9)
+s('a1_walk', IG, 2.60, b(3), .55, sp=.845, z=(1.16, 1.02), cy=.42, tr=('dip', .9), mi=1, matte=1, decap=(.60, .82), g=.92)
+s('a1_hall', 158, b(3), b(3, 1.5), 17.0, sp=.8, zb=1.12, cy=.55, z=(1.0, 1.05), tr=('xf', .3), g=.95)
+s('a1_conv1', 88, b(3, 1.5), b(3, 2.75), 3.0, sp=.8, zb=1.2, cy=.55, tr=('xf', .25))
+s('a1_conv2', 190, b(3, 2.75), b(4), 6.4, sp=.8, zb=1.1, cy=.55, tr=('xf', .25))
+s('a1_forum', 157, b(4), b(5, 2), 17.0, sp=.5, zb=1.0, cy=.48, cx=.5, z=(1.0, 1.12), tr=('flash', .5), shake=1)
+s('a1_royal', IG, b(5, 2), b(5, 3.5), 28.06, sp=.88, zb=1.08, cx=.64, cy=.40, z=(1.02, 1.08), tr=('xf', .4))
+s('a1_him', IG, b(5, 3.5), b(6, 1), 29.03, sp=.9, zb=1.06, cx=.5, cy=.40, z=(1.0, 1.05))
+s('a1_award', 230, b(6, 1), b(7), 13.55, sp=.72, cx=.487, cy=.46, zb=1.12, z=(1.0, 1.08), tr=('xf', .4))
+
+# ---------------------------------------------------------------- ACT 2  the book
+s('a2_ask', 47, b(7), b(8), 7.12, sp=1.0, zb=1.25, cx=.62, cy=.5, z=(1.0, 1.06), tr=('dip', .7), g=.92)
+s('a2_pen', 223, b(8), b(9), 11.2, sp=.5, zb=1.05, z=(1.0, 1.1), tr=('page', .75))
+s('a2_book', 233, b(9), b(10), 13.0, sp=.5, zb=1.5, cx=.45, cy=.45, z=(1.1, 1.2), tr=('page', .75), blur=26, g=.5)
+s('a2_read', 236, b(10), b(10, 2), 2.6, sp=.7, zb=1.12, cy=.45, z=(1.0, 1.05), tr=('leak', .5))
+s('a2_sign', 53, b(10, 2), b(11), .5, sp=.6, zb=1.1, cy=.55, z=(1.0, 1.06), tr=('xf', .3))
+s('a2_smile', 52, b(11), b(11, 1.6), 7.3, sp=.75, zb=1.2, cx=.55, cy=.6, z=(1.0, 1.05), tr=('xf', .3))
+s('a2_top', 'src/gp/046_20260602.jpg', b(11, 1.6), b(12), 0, z=(1.0, 1.09), tr=('page', .6), card=(0.0, .60))
+
+# ---------------------------------------------------------------- ACT 3  next generation
+s('a3_screen', 249, b(12), b(13), .3, sp=2.0, ramp=(.7, 3.0, .7), zb=1.0, z=(1.0, 1.04), tr=('flash', .35))
+s('a3_stage', 247, b(13), b(13, 2), 4.6, sp=.8, zb=1.35, cx=.55, cy=.55, tr=('whip', .2))
+s('a3_shake', 246, b(13, 2), b(14), 5.3, sp=.8, zb=1.5, cx=.5, cy=.5, z=(1.0, 1.08))
+s('a3_clap', 251, b(14), b(14, 2), 1.6, sp=1.0, zb=1.25, cx=.5, cy=.68, tr=('punch', .2))
+s('a3_talk', 256, b(14, 2), b(15), .6, sp=.8, zb=1.25, cx=.4, cy=.5, z=(1.0, 1.06))
+s('a3_mic', 257, b(15), b(15, 1.5), .5, sp=1.0, zb=1.1, cy=.5, tr=('whip', .2))
+s('a3_hand', 258, b(15, 1.5), b(15, 3), 2.2, sp=.85, zb=1.45, cx=.40, cy=.58)
+s('a3_crowd', 251, b(15, 3), b(16), 7.4, sp=2.2, zb=1.15, cy=.62, z=(1.0, 1.05))
+
+# ---------------------------------------------------------------- ACT 4  media
+# wall: one tile per TV Al-Hijrah visit, in the order of the spreadsheet rows. (src, inp, cx, cy, zb)
+WALL = dict(t0=b(16), t1=b(17), step=1 / 6, tiles=[
+    (99, 9.0, .30, .53, 2.6), (104, 9.0, .66, .47, 2.0), (111, 8.0, .50, .50, 1.9),
+    (119, 3.0, .53, .43, 2.4), (124, 8.6, .50, .43, 1.8), (126, 8.8, .52, .44, 1.9),
+    (130, 9.2, .72, .44, 2.0), (175, 1.4, .55, .45, 1.6), (178, 2.4, .50, .46, 1.7),
+    (187, 9.4, .45, .46, 1.7), (218, 9.0, .55, .49, 2.1), (238, 9.6, .52, .44, 1.8),
+    (243, 13.0, .70, .52, 2.6), (272, 4.2, .42, .42, 1.3), (276, 5.0, .58, .47, 2.0)])
+s('a4_wall', None, b(16), b(17), 0, z=(1.0, 1.05), tr=('flash', .25), wall=1)
+s('a4_hero', 238, b(17), b(18), 1.2, sp=1.0, zb=1.15, cx=.55, cy=.5, z=(1.0, 1.1), tr=('flash', .3))
+s('a4_m1', 111, b(18), b(18, 1), 6.0, zb=1.5, cy=.52, z=(1.0, 1.1), tr=('punch', .2))
+s('a4_m2', 124, b(18, 1), b(18, 2), 2.9, sp=1.6, zb=1.1, tr=('whip', .16))
+s('a4_m3', 103, b(18, 2), b(18, 3), 6.6, sp=1.6, zb=1.1, tr=('punch', .2))
+s('a4_m4', 272, b(18, 3), b(19), 3.2, zb=1.35, cx=.42, cy=.42, tr=('whip', .16))
+SPLIT = [
+    dict(t0=b(19), t1=b(20), bands=[(84, 25.0, .45, .42, 1.0), (91, 1.8, .5, .52, 1.0), (279, 9.5, .46, .60, 1.0)]),
+    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (40, 4.4, .42, .55, 1.0)])]
+s('a4_sp1', None, b(19), b(20), 0, split=0)
+s('a4_sp2', None, b(20), b(21), 0, split=1)
+s('a4_walk', 81, b(21), b(22), 18.8, sp=1.9, zb=1.12, cx=.55, cy=.55, z=(1.0, 1.08), tr=('flash', .3))
+
+# ---------------------------------------------------------------- ACT 5  beyond the stage
+def beat5(id, src, n, inp, length=1, label=None, **k):
+    s('a5_' + id, src, b(22, n), b(22, n + length), inp, label=label, **k)
+P, WH, C = ('punch', .16), ('whip', .16), ('cut', 0)
+beat5('megah',   4,  0,  .15, 2, 'SMK ALAM MEGAH|Shah Alam', sp=1.35, z=(1.0, 1.0), tr=('flash', .3))
+beat5('smnyih', 198, 2, 6.6, 1, 'SK SEMENYIH|', zb=1.25, cx=.55, cy=.5, tr=P)
+beat5('kvk',     1,  3,  .7, 1, 'KOLEJ VOKASIONAL KAJANG|', sp=2.2, tr=WH)
+beat5('tkc',   194,  4, 3.3, 1, 'KOLEJ TUNKU KURSHIAH|', zb=1.25, cx=.5, cy=.42, tr=P)
+beat5('uis',    12,  5,  .2, 1, 'UNIVERSITI ISLAM SELANGOR|', zb=1.5, cy=.62, z=(1.12, 1.0))
+beat5('gmi',   208,  6, 7.4, 1, 'GERMAN-MALAYSIAN INSTITUTE|', zb=1.45, cx=.5, cy=.45, tr=WH)
+beat5('gmi2',  205,  7, 6.2, 1, 'GERMAN-MALAYSIAN INSTITUTE|', zb=1.2, cy=.6)
+beat5('kpt',   228,  8, 6.0, 2, 'KEMENTERIAN PENDIDIKAN TINGGI|', zb=1.3, cx=.52, cy=.42, z=(1.0, 1.1), tr=('flash', .4))
+beat5('posco',  37, 10, 9.0, 1, 'POSCO MALAYSIA|', zb=1.2, cy=.55, tr=P)
+beat5('petro', 268, 11, 13.8, 1, 'PETRONAS|Pengerang', zb=1.2, cx=.5, cy=.5, tr=WH)
+beat5('mahb',  221, 12, 6.2, 1, 'MALAYSIA AIRPORTS|', zb=1.5, cx=.5, cy=.42, tr=P)
+beat5('uthm',  151, 13, 14.2, 1, 'UTHM PAGOH|', zb=1.3, cx=.5, cy=.48)
+beat5('uitm',  264, 14, 5.8, 1, 'UiTM SHAH ALAM|', zb=1.6, cx=.52, cy=.52, tr=WH)
+beat5('mbpj',   87, 15, 8.9, 1, 'MBPJ WARGA EMAS|', zb=1.15, cy=.55, tr=P)
+beat5('jakim', 142, 16, 7.2, 2, 'JAKIM|', sp=1.0, zb=1.15, cx=.5, cy=.45, tr=('flash', .3))
+beat5('muar',  137, 18, 14.6, 1, 'PEJABAT KADI DAERAH MUAR|', zb=1.7, cx=.55, cy=.48, tr=P)
+beat5('ledang',184, 19, 6.8, 1, 'KOLEJ KOMUNITI LEDANG|', zb=1.5, cx=.6, cy=.52)
+beat5('lepak',  19, 20, 2.6, 1, 'LEPAK DAN LUAH|', zb=1.35, cx=.45, cy=.45, tr=WH)
+beat5('usim',  233, 21, 3.0, 1, 'USIM BOOK FAIR|', zb=1.7, cx=.42, cy=.5, tr=P)
+beat5('picca',  74, 22, 1.2, 1, 'PICCA|', z=(1.0, 1.05), tr=('flash', .25))
+beat5('bacc',   62, 23, 2.0, 1, 'BACC|', zb=1.2, cx=.6, cy=.45)
+beat5('smit',   31, 24, 21.5, 1, 'SMIT PUTRAJAYA|', zb=1.05, cy=.4, tr=P)
+beat5('crowd1', 64, 25, 7.6, 1, None, zb=1.35, cy=.4)
+beat5('crowd2', 67, 26, 2.6, 1, None, zb=1.15, cy=.62, tr=P)
+beat5('crowd3', 222, 27, 5.4, 1.5, None, sp=1.6, zb=1.7, cy=.62, tr=WH)
+beat5('cheer', 153, 28.5, 4.15, 3.5, None, sp=.95, zb=1.0, cy=.55, z=(1.0, 1.1), tr=('flash', .35))
+
+# ---------------------------------------------------------------- pivot + ACT 6  finale
+s('p_back', 91, b(30), b(31), 7.2, sp=.6, zb=1.12, cx=.55, cy=.5, z=(1.0, 1.05), tr=('dip', .8), g=.8)
+s('p_meet', 63, b(31), b(32), 21.7, sp=.5, zb=1.18, cx=.55, cy=.55, z=(1.0, 1.06), tr=('xf', .8))
+s('a6_step', 266, b(32), b(33), 24.3, sp=.6, zb=1.05, cx=.55, cy=.45, z=(1.0, 1.07), tr=('leak', .8))
+s('a6_reach', 63, b(33), b(34), 29.0, sp=.5, zb=1.0, cy=.45, z=(1.0, 1.07), tr=('xf', .6))
+s('a6_ask', 154, b(34), b(35), 12.55, sp=.42, zb=1.13, cx=.55, cy=.98, z=(1.0, 1.05), tr=('xf', .6))
+s('a6_sign', 223, b(35), b(36), 34.9, sp=.55, zb=1.12, cx=.52, cy=.5, z=(1.05, 1.0), tr=('xf', .6))
+s('a6_talk', 5, b(36), b(37), 27.0, sp=.6, zb=1.2, cx=.5, cy=.45, z=(1.0, 1.08), tr=('xf', .6))
+s('a6_go', 4, b(37), b(38), 2.75, sp=.75, zb=1.0, z=(1.0, 1.05), tr=('leak', .6))
+s('a6_look', 21, b(38), b(39), 14.5, sp=.6, zb=1.0, cy=.45, z=(1.0, 1.06), tr=('xf', .6))
+s('a6_wide', 87, b(39), b(40), 1.0, sp=.6, zb=1.1, cy=.5, z=(1.08, 1.0), tr=('xf', .7))
+s('end', 'black', b(40), DUR, 0, tr=('xf', 1.0))

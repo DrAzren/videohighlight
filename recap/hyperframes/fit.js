@@ -1,0 +1,6 @@
+// Measures title lines and writes fit.json (max font size that keeps each title within 875 px). Run: node fit.js, then titles.py again.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.goto('file://'+path.join(__dirname,'index.html'));await p.evaluate(()=>document.fonts.ready);
+const r=await p.evaluate(()=>{const o={},over=[];document.querySelectorAll('[data-fit]').forEach(e=>{let m=0;e.querySelectorAll('.ln').forEach(l=>{const g=document.createRange();g.selectNodeContents(l);l.style.display='inline-block';m=Math.max(m,l.offsetWidth);l.style.display='';});const s=parseFloat(getComputedStyle(e).fontSize);if(m>852)o[e.dataset.fit]=Math.floor(s*852/m)});
+document.querySelectorAll('.org .o,.label .t,.serif .ln').forEach(e=>{const s=e.style.display;e.style.display='inline-block';const w=e.offsetWidth;e.style.display=s;if(w>860)over.push([e.textContent,w])});return{o,over}});
+const f=path.join(__dirname,'fit.json');const old=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):{};fs.writeFileSync(f,JSON.stringify({...old,...r.o},null,1));console.log(r);await b.close()})()

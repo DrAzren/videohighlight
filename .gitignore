@@ -3,3 +3,6 @@ work/
 *.mov
 *.zip
 __pycache__/
+recap/audio/**/*.mp3
+recap/audio/*.mp3
+.hyperframes/

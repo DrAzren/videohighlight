@@ -1,0 +1,18 @@
+# Dr Azren: 2026 Year Recap (vertical film, 1080x1920, 30 fps, 113.6 s)
+
+Rebuild order (source media goes in `../work/src`, which is not in git):
+
+| Step | Command | Output |
+|---|---|---|
+| 1 | `python3 luts.py` | colour tables in `grade/` |
+| 2 | `python3 prep.py [shot ids]` | cut, reframed and graded shots in `../work/shots` |
+| 3 | `python3 matte.py --mask` | opening shot cleaned, cut-out for "2026." |
+| 4 | `python3 titles.py && ./rt.sh` | HyperFrames titles, transparent `../work/titles.mov` |
+| 5 | `python3 mix.py` | sound mix `../work/mix.wav` |
+| 6 | `python3 render.py --all && ./master.sh` | final MP4 |
+
+- `edl.py`: every shot, its in-point, speed, framing, transition and label. Change the edit here.
+- `titles.py`: all wording and title timing. Writes `hyperframes/index.html`. After changing words, run `node hyperframes/fit.js` and then `titles.py` again.
+- `mix.py`: music, his voice, applause and effects. The music and effect files are in the project zip, not in git.
+- `python3 render.py --stills 12.5 40` previews single frames; `qc.py` makes contact sheets of a finished film.
+- `SHORTLIST.md`: source media chosen for each act.
