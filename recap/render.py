@@ -7,6 +7,7 @@ import edl
 from edl import W,H,FPS,DUR
 cv2.setNumThreads(1)
 SH=os.path.join(HERE,'..','work','shots');TI=os.environ.get('TITLES') or os.path.join(HERE,'..','work','titles.mov')
+TF=float(os.environ.get('TITLES_FROM') or 0)          # film time at which that titles file starts, when only part of the titles was rendered
 S=edl.S;BY={s['id']:k for k,s in enumerate(S)}
 eo=lambda x:1-(1-min(max(x,0),1))**3
 ss=lambda x:(lambda v:v*v*(3-2*v))(min(max(x,0),1))
@@ -159,7 +160,7 @@ def finish(f,m,ov,n):
     return np.clip(f+g[...,None]*(.55+.45*(1-f.mean(2,keepdims=True)/255)),0,255).astype(np.uint8)
 def titles(f0,nf):
     if not os.path.exists(TI):return None
-    return subprocess.Popen(['ffmpeg','-v','error','-ss',f'{f0/FPS:.4f}','-i',TI,'-frames:v',str(nf),'-f','rawvideo','-pix_fmt','rgba','-'],stdout=subprocess.PIPE,bufsize=W*H*4)
+    return subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(f0/FPS-TF-.004,0):.4f}','-i',TI,'-frames:v',str(nf),'-f','rawvideo','-pix_fmt','rgba','-'],stdout=subprocess.PIPE,bufsize=W*H*4)
 def rd(p):
     if p is None:return None
     b=p.stdout.read(W*H*4);return np.frombuffer(b,np.uint8).reshape(H,W,4) if len(b)==W*H*4 else None

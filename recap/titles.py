@@ -13,6 +13,8 @@ def el(t0,t1,cls,inner,style='',tag='div'):
 def words(line,cls=''):return ' '.join(f'<span class="m"><span class="w {cls}">{html.escape(w)}</span></span>' for w in line.split(' '))
 def shade(t0,t1,y0=1000,op=.78,fi=.5,fo=.5):
     q=el(t0,t1,'shade','',f'top:{y0}px;height:{1920-y0}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
+def halo(t0,t1,yc,h=620,op=.92,fi=.4,fo=.15):
+    q=el(t0,t1,'halo','',f'top:{yc-h//2}px;height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
 def title(t0,t1,lines,size,y,cls='',st=.07,out=.35,align='left',lh=1.0,ls='-0.01em',track=True):
     size=min(size,FIT.get('|'.join(lines),size))
     inner=''.join(f'<div class="ln">{words(l)}</div>' for l in lines)
@@ -31,8 +33,8 @@ def rule(t0,t1,y,w=150,x=90):
 # ---- ACT 1
 q=el(b(2)-.02,b(3)-.02,'year','<span class="m"><span class="w">2026.</span></span>','');J.append(f"year('{q}',{b(2)-.02},{b(3)-.02});")
 title(b(2,1),b(3)-.05,['THE YEAR','OF IMPACT.'],112,1200,'gold',out=.25)
-shade(b(3),b(4),820,.92,.4,.15)
-serif(b(3)+.05,b(4)-.02,['From royal forums','to thousands of conversations','about mental health…'],78,1170,st=.075,out=.2)
+halo(b(3),b(4),876)          # line sits between the stage and the heads: nothing over his face or the audience
+serif(b(3)+.05,b(4)-.02,['From royal forums','to thousands of conversations','about mental health…'],78,750,st=.075,out=.2)
 shade(b(4),b(5)+.2,900,.92,.3,.4)
 label(b(4)+.25,b(5)-.03,'UNIVERSITI TEKNOLOGI MALAYSIA',1052)
 title(b(4)+.04,b(5)-.03,['FORUM','INTELEKTUAL','DIRAJA'],116,1104,'gold',st=.1)
@@ -115,6 +117,7 @@ CSS='''
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#F6EFE0;font-family:Arch;font-stretch:125%}
 .clip{position:absolute}
 .shade{left:0;width:1080px;background:linear-gradient(to bottom,rgba(5,4,3,0) 0%,rgba(5,4,3,.34) 16%,rgba(5,4,3,.72) 38%,rgba(5,4,3,.90) 68%,rgba(5,4,3,.95) 100%)}
+.halo{left:-330px;width:1600px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(5,4,3,.86) 0%,rgba(5,4,3,.74) 34%,rgba(5,4,3,.36) 66%,rgba(5,4,3,0) 100%)}
 .topshade{left:0;top:0;width:1080px;height:760px;background:linear-gradient(to top,rgba(5,4,3,0),rgba(5,4,3,.9))}
 .title{left:90px;width:900px;font-weight:800;text-transform:none;transform-origin:0 60%}
 .title.center{text-align:center;transform-origin:50% 60%}
