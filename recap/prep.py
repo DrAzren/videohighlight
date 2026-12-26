@@ -7,7 +7,7 @@ WK=os.path.join(HERE,'..','work');OUT=os.path.join(WK,'shots');os.makedirs(OUT,e
 G=os.path.join(HERE,'grade');TAIL=1.0
 P={}
 def path(src):
-    if isinstance(src,int):return [f for f in glob.glob(f'{WK}/src/gp/{src:03d}_*') if f.endswith('.mp4')][0]
+    if isinstance(src,int):return [f for f in glob.glob(f'{WK}/src/gp/{src:03d}_*') if f.endswith(('.mp4','.jpg'))][0]
     return os.path.join(WK,src)
 def probe(f):
     if f not in P:
@@ -32,8 +32,25 @@ def card(f,o,y0,y1):
     im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');bg=ImageOps.fit(im,(1080,1920)).filter(ImageFilter.GaussianBlur(60));bg=ImageEnhance.Brightness(bg).enhance(.28).resize((2160,3840))
     c=im.crop((0,int(im.height*y0),im.width,int(im.height*y1)));c=c.resize((1900,int(1900*c.height/c.width)),Image.LANCZOS);x,y=130,1330-c.height//2+185
     sh=Image.new('L',bg.size,0);sh.paste(190,(x,y+30,x+c.width,y+c.height+50));bg.paste((0,0,0),mask=sh.filter(ImageFilter.GaussianBlur(50)));bg.paste(ImageEnhance.Brightness(c).enhance(.93),(x,y));bg.save(o,quality=95)
+def layers(f,o,cx,sc):
+    # people cut out over their own backdrop, which is filled in behind them and thrown out of focus (the printing on it goes too, so no date shows)
+    import cv2
+    from PIL import Image
+    from rembg import new_session,remove
+    im=Image.open(f).convert('RGB');m=np.asarray(remove(im,session=new_session('u2net_human_seg'),only_mask=True,post_process_mask=True)).astype(np.float32)/255
+    a=np.asarray(im)[...,::-1].astype(np.float32);k=1-cv2.dilate(((m>.05)|(a.mean(2)<118)).astype(np.float32),np.ones((31,31)));B=lambda x,q:cv2.GaussianBlur(x,(0,0),q)
+    n_=lambda q:B(a*k[...,None],q)/np.maximum(B(k,q),1e-4)[...,None]
+    bg=n_(260)
+    for q in(110,45):w=np.clip(B(k,q)*1.6-.35,0,1)[...,None];bg=bg*(1-w)+n_(q)*w          # soft focus, filled in behind the people
+    H,W=a.shape[:2];q=2200/H;bg=cv2.resize(bg,None,fx=q,fy=q);x=int(cx*q-620);bg=bg[:,x:x+1240]
+    y_,x_=np.mgrid[0:2200,0:1240].astype(np.float32);r=np.sqrt(((x_-620)/820)**2+((y_-980)/1250)**2);v=np.clip(1.0-.60*r**1.8,.20,1)[...,None];bg=bg*v**np.float32([1.35,1.22,1.0])*np.float32([.80,.86,.93])
+    M=np.float32([[sc,0,540-cx*sc],[0,sc,1920-H*sc]]);fg=cv2.warpAffine(a,M,(1080,1920),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);al=cv2.warpAffine(cv2.GaussianBlur(cv2.erode(m,np.ones((7,7))),(0,0),1.3),M,(1080,1920),flags=cv2.INTER_LINEAR)
+    for n,i in(('bg',bg),('fg',fg)):
+        t=f'{o}_{n}.png';cv2.imwrite(t,np.clip(i,0,255).astype(np.uint8));subprocess.run(['ffmpeg','-v','error','-y','-i',t,'-vf',f'format=gbrp,lut3d={G}/look.cube:interp=tetrahedral,format=rgb24',f'{o}_{n}2.png'],check=True)
+    i=cv2.imread(f'{o}_fg2.png');cv2.imwrite(f'{o}_fg.png',np.dstack([i,(np.clip(al,0,1)*255).astype(np.uint8)]));os.replace(f'{o}_bg2.png',f'{o}_bg.png');os.remove(f'{o}_fg2.png')
 def make(s):
     f=path(s['src']);o=f"{OUT}/{s['out']}.mp4"
+    if s.get('layers'):layers(f,f"{OUT}/{s['out']}",*s['layers']);return s['id'],'layers'
     if s.get('card'):card(f,f"{OUT}/{s['out']}.jpg",*s['card']);return s['id'],'card'
     key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
     if os.path.exists(o) and os.path.exists(o+'.key') and open(o+'.key').read()==key:return s['id'],'cached'

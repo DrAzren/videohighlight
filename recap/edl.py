@@ -3,7 +3,8 @@
 Timeline is on the score's grid: 90 BPM, bar = 8/3 s, beat = 2/3 s, first downbeat at 0.04 s.
 src: album index (int) -> work/src/gp/NNN_*, or a path under work/. inp: source seconds. sp: playback speed.
 cx, cy: crop centre in the source frame (0..1). zb: crop tightness (1 = full 9:16 cover). z: (start, end) push.
-tr: transition into the shot (name, seconds). g: exposure trim. mi: motion-interpolate a 30 fps source.
+tr: transition into the shot (name, seconds). g: exposure trim. mi: motion-interpolate a 30 fps source. still: a photo, pushed in.
+layers: a photo split into people and a softened backdrop (people's centre x in the source, scale).
 """
 BEAT = 2 / 3
 def b(bar, beat=0): return round(0.04 + bar * 8 / 3 + beat * BEAT, 4)
@@ -16,16 +17,17 @@ def s(id, src, t0, t1, inp, sp=1.0, cx=.5, cy=.5, zb=1.0, z=(1.0, 1.06), tr=('cu
     S.append(dict(id=id, src=src, t0=t0, t1=t1, inp=inp, sp=sp, cx=cx, cy=cy, zb=zb, z=z, tr=tr, **k))
 
 # ---------------------------------------------------------------- ACT 1  royal forum
-s('a1_f1', 158,  .20,  .42, 5.0, zb=1.25, cy=.6, z=(1.1, 1.0), pulse=1, g=.85)
-s('a1_f2', 157,  .62,  .80, 7.0, zb=1.15, cx=.62, cy=.55, z=(1.1, 1.0), pulse=1, g=.85)
-s('a1_f3', 158, 1.06, 1.26, 11.0, zb=1.2, cy=.62, z=(1.1, 1.0), pulse=1, g=.8)
-s('a1_f4', IG,  1.46, 1.72, 28.40, zb=1.1, cx=.66, cy=.4, z=(1.1, 1.0), pulse=1, g=.85)
-s('a1_f5', IG,  1.92, 2.24, 33.7, zb=1.1, cy=.4, z=(1.12, 1.0), pulse=1, g=.9)
-s('a1_walk', IG, 2.60, b(3), .55, sp=.845, z=(1.16, 1.02), cy=.42, tr=('dip', .9), mi=1, matte=1, decap=(.60, .82), g=.92)
-s('a1_hall', 158, b(3), b(3, 1.5), 17.0, sp=.8, zb=1.12, cy=.55, z=(1.0, 1.05), tr=('xf', .3), g=.95)
-s('a1_conv1', 88, b(3, 1.5), b(3, 2.75), 3.0, sp=.8, zb=1.2, cy=.55, tr=('xf', .25))
-s('a1_conv2', 190, b(3, 2.75), b(4), 6.4, sp=.8, zb=1.1, cy=.55, tr=('xf', .25))
-s('a1_forum', 157, b(4), b(5, 2), 17.0, sp=.5, zb=1.0, cy=.48, cx=.5, z=(1.0, 1.12), tr=('flash', .5), shake=1)
+# hook: royal forum footage only, cut on the beat
+s('h_gift', 169, 0, b(0, 2), 0, cx=.548, cy=.5, z=(1.02, 1.12), tr=('punch', .24), still=1)          # receiving the memento
+s('h_wife', 162, b(0, 2), b(1, 1), 0, z=(1.0, 1.07), tr=('flash', .3), layers=(1130, 1.12))          # with his wife
+s('h_close', IG, b(1, 1), b(1, 2), 33.7, zb=1.12, cy=.4, z=(1.0, 1.08), tr=('punch', .2))
+s('h_royal', 171, b(1, 2), b(1, 3), 0, zb=1.25, cx=.54, cy=.42, z=(1.0, 1.07), tr=('punch', .2), still=1)
+s('h_hall', 159, b(1, 3), b(2), 7.6, zb=1.25, cx=.5, cy=.42, z=(1.0, 1.08), tr=('whip', .16))
+s('a1_walk', IG, b(2), b(3), .55, sp=.9, z=(1.14, 1.02), cy=.42, tr=('flash', .3), mi=1, matte=1, decap=(.60, .82), g=.92)
+s('a1_arch', 158, b(3), b(3, 2), 11.6, sp=.8, zb=1.12, cy=.5, z=(1.0, 1.06), tr=('xf', .25), g=.95)
+s('a1_hall', 158, b(3, 2), b(4), 22.4, sp=.8, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.08), tr=('xf', .25), g=.95)
+s('a1_forum', 157, b(4), b(5), 17.0, sp=.5, zb=1.0, cy=.48, cx=.5, z=(1.0, 1.09), tr=('flash', .5), shake=1)
+s('a1_panel', 157, b(5), b(5, 2), 6.4, sp=.7, zb=1.15, cx=.62, cy=.55, z=(1.0, 1.05), tr=('xf', .4))
 s('a1_royal', IG, b(5, 2), b(5, 3.5), 28.06, sp=.88, zb=1.08, cx=.64, cy=.40, z=(1.02, 1.08), tr=('xf', .4))
 s('a1_him', IG, b(5, 3.5), b(6, 1), 29.03, sp=.9, zb=1.06, cx=.5, cy=.40, z=(1.0, 1.05))
 s('a1_award', 230, b(6, 1), b(7), 13.55, sp=.72, cx=.487, cy=.46, zb=1.12, z=(1.0, 1.08), tr=('xf', .4))

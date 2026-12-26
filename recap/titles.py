@@ -29,18 +29,17 @@ def rule(t0,t1,y,w=150,x=90):
     q=el(t0,t1,'rule','',f'top:{y}px;left:{x}px;width:{w}px');J.append(f"tl.fromTo('{q}',{{scaleX:0}},{{scaleX:1,duration:.7,ease:'expo.out'}},{t0});tl.to('{q}',{{opacity:0,duration:.3}},{t1-.3:.3f});")
 
 # ---- ACT 1
-serif(.35,4.45,['“Ampun Tuanku, patik mohon','perkenan memulakan bicara.”'],62,1240,'Your Majesty, I humbly seek your consent to begin.')
-q=el(4.62,b(3)-.02,'year','<span class="m"><span class="w">2026.</span></span>','');J.append(f"year('{q}',4.62,{b(3)-.02});")
-title(5.92,b(3)-.05,['THE YEAR','OF IMPACT.'],112,1200,'gold')
+q=el(b(2)-.02,b(3)-.02,'year','<span class="m"><span class="w">2026.</span></span>','');J.append(f"year('{q}',{b(2)-.02},{b(3)-.02});")
+title(b(2,1),b(3)-.05,['THE YEAR','OF IMPACT.'],112,1200,'gold',out=.25)
 shade(b(3),b(4),820,.92,.4,.15)
 serif(b(3)+.05,b(4)-.02,['From royal forums','to thousands of conversations','about mental health…'],78,1170,st=.075,out=.2)
-shade(b(4),b(5,2)+.2,900,.92,.3,.5)
-label(b(4)+.25,b(5,2)-.05,'UNIVERSITI TEKNOLOGI MALAYSIA',1052)
-title(b(4)+.04,b(5,2)-.05,['FORUM','INTELEKTUAL','DIRAJA'],116,1104,'gold',st=.12)
-serif(b(4,2)+.1,b(5,2)-.05,['In the presence of'],46,1396)
-label(b(4,2)+.35,b(5,2)-.05,'HER MAJESTY/THE RAJA PERMAISURI AGONG',1452,'med')   # event-level line: kept on the hall, not on any one person
-shade(b(6,1),b(7),1080,.8,.4,.3)
-serif(b(6,1)+.2,b(7)-.05,['Grateful for','the honour.'],96,1190,st=.12)                 # his own words, from his reel
+shade(b(4),b(5)+.2,900,.92,.3,.4)
+label(b(4)+.25,b(5)-.03,'UNIVERSITI TEKNOLOGI MALAYSIA',1052)
+title(b(4)+.04,b(5)-.03,['FORUM','INTELEKTUAL','DIRAJA'],116,1104,'gold',st=.1)
+serif(b(4)+.45,b(5)-.03,['In the presence of'],46,1396)
+label(b(4)+.6,b(5)-.03,'HER MAJESTY/THE RAJA PERMAISURI AGONG',1452,'med')
+shade(b(5),b(6,3),980,.86,.4,.6)
+serif(b(5)+.12,b(6,2.3),['“Ampun Tuanku, patik mohon','perkenan memulakan bicara.”'],62,1240,'Your Majesty, I humbly seek your consent to begin.')
 # ---- ACT 2
 shade(b(7)+.1,b(8)+.3,860,.92)
 serif(18.86,b(8)-.02,['“Doktor, saya','boleh sembuh ke?”'],92,1130,'“Doctor, can I get better?”',st=.16,out=.3)
@@ -107,7 +106,7 @@ title(b(36)+.2,b(37)-.05,['MENTAL HEALTH IS','NOT JUST A','CONVERSATION.'],82,11
 title(b(37)+.2,b(38)+.05,['IT IS','A MISSION.'],128,1140,'gold',st=.16,out=.4)
 T=b(40)
 q=el(T-.02,edl.DUR,'end',f'<div class="nm"><span class="m"><span class="w">DR AZREN</span></span></div><div class="er"></div><div class="ad">MENTAL HEALTH ADVOCATE</div><div class="th"><p class="p1">Thank you for being part of this journey.</p><p class="p2">Here’s to making an even greater impact.</p></div>');J.append(f"end('{q}',{T},{edl.DUR});")
-DUST=[(b(4),b(7),70),(b(9),b(10),60),(b(30),b(33),60),(b(39),edl.DUR,80)]
+DUST=[(b(0,2),b(1,1),40),(b(4),b(7),70),(b(9),b(10),60),(b(30),b(33),60),(b(39),edl.DUR,80)]
 
 CSS='''
 @font-face{font-family:Arch;src:url(assets/Archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
@@ -153,7 +152,7 @@ function rise(q,a,z,st,out){tl.fromTo(A(q,'.w'),{yPercent:112},{yPercent:0,durat
 function fadew(q,a,z,st,out){tl.fromTo(A(q,'.w'),{opacity:0,y:26,filter:'blur(10px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.85,ease:'power3.out',stagger:st},a);
  if(A(q,'.sub').length)tl.fromTo(A(q,'.sub'),{opacity:0},{opacity:1,duration:.6},a+.7);tl.to(q,{opacity:0,duration:out,ease:'power2.in'},z-out)}
 function soft(q,a,z,out){tl.fromTo(q+' .t',{opacity:0,letterSpacing:'.34em'},{opacity:1,letterSpacing:'inherit',duration:.9,ease:'expo.out'},a);tl.to(q,{opacity:0,duration:out},z-out)}
-function year(q,a,z){tl.fromTo(q+' .w',{yPercent:100},{yPercent:0,duration:1.5,ease:'expo.out'},a);tl.fromTo(q,{scale:1.06},{scale:1,duration:z-a,ease:'power1.out'},a);tl.to(q,{opacity:0,duration:.35},z-.35)}
+function year(q,a,z){tl.fromTo(q+' .w',{yPercent:100},{yPercent:0,duration:.9,ease:'expo.out'},a);tl.fromTo(q,{scale:1.06},{scale:1,duration:z-a,ease:'power1.out'},a);tl.to(q,{opacity:0,duration:.35},z-.35)}
 function book(q,a,z){tl.fromTo(q+' .book',{rotationY:-78,rotationX:10,z:-500,opacity:0},{rotationY:-21,rotationX:4,z:0,opacity:1,duration:1.15,ease:'expo.out'},a);tl.to(q+' .book',{rotationY:-10,rotationX:1,duration:z-a-1.0,ease:'sine.out'},a+1.0);
  tl.fromTo(q+' .sheen',{backgroundPosition:'130% 0'},{backgroundPosition:'-40% 0',duration:1.6,ease:'power1.inOut'},a+.6);tl.to(q,{opacity:0,duration:.25},z-.25)}
 function vf(q,a,z){tl.fromTo(A(q,'i'),{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.4,ease:'expo.out'},a);for(let t=a;t<z;t+=1.3333){tl.set(q+' b',{opacity:1},t);tl.set(q+' b',{opacity:.15},t+.6667)}}

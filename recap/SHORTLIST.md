@@ -7,7 +7,7 @@ Dates below are for matching only. None appear as titles in the film.
 
 | Act | Event in the sheet | Selected media | Why |
 |---|---|---|---|
-| 1 | Forum Intelektual Diraja, UTM | IG reel 0.4-5.2 s (walking into the hall), 157, 158, IG 28.0-30.4, 33.7, 230 (4K memento presentation); 088, 190 for "thousands of conversations" | On stage, audience, royal encounter, close-up |
+| 1 | Forum Intelektual Diraja, UTM | photos 169 (memento presentation), 162 (with his wife, printed backdrop softened), 171; IG reel 0.4-5.2 s (walking into the hall), 157, 158, 159, IG 28.0-30.4, 33.7, 230 (4K memento presentation). Royal-forum material only | On stage, audience, royal encounter, close-up |
 | 2 | Meet and Greet PBAKL | 047 (his voice), 048, 052, 053, photo 046 (publisher's PBAKL Top 10, ranked no. 1) | Signing, readers, bestseller proof |
 | 2 | Malaysia Airports / USIM Book Fair | 223 (pen on page), 236 (reader holding the book) | Close signing, reader |
 | 3 | UniKL MICET, Astro Gempak x Mekdi | 246, 247, 249, 251, 256, 258 | Stage, screen, applause, interview, handshake |

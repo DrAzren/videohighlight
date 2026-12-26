@@ -6,7 +6,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import edl
 from edl import W,H,FPS,DUR
 cv2.setNumThreads(1)
-SH=os.path.join(HERE,'..','work','shots');TI=os.path.join(HERE,'..','work','titles.mov')
+SH=os.path.join(HERE,'..','work','shots');TI=os.environ.get('TITLES') or os.path.join(HERE,'..','work','titles.mov')
 S=edl.S;BY={s['id']:k for k,s in enumerate(S)}
 eo=lambda x:1-(1-min(max(x,0),1))**3
 ss=lambda x:(lambda v:v*v*(3-2*v))(min(max(x,0),1))
@@ -81,6 +81,11 @@ def body(s,t):
             elif off<0:o[y:y+636,:W+off]=f[:,-off:]
             else:o[y:y+636]=f
         return o,None
+    if s.get('layers'):
+        if s['id'] not in STILL:STILL[s['id']]=(cv2.imread(f"{SH}/{s['id']}_bg.png"),cv2.imread(f"{SH}/{s['id']}_fg.png",-1))
+        bg,fg=STILL[s['id']];h,w=bg.shape[:2];e=1+.05*(1-eo(u/.5));zb=.90+.03*p;o=cv2.warpAffine(bg,np.float32([[zb,0,W/2-w/2*zb-14*(p-.5)],[0,zb,H/2-h/2*zb]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        q=warp(fg,z*e,10*(p-.5)+dx*.5,0);al=q[...,3:].astype(np.float32)/255;sh=cv2.GaussianBlur(np.roll(al[...,0],(26,18),(0,1))[::4,::4],(0,0),11);o*=1-.16*cv2.resize(sh,(W,H))[...,None]
+        return np.clip(o*(1-al)+q[...,:3]*al,0,255).astype(np.uint8),None
     if s.get('card'):
         if s['id'] not in STILL:STILL[s['id']]=cv2.imread(f"{SH}/{s['id']}.jpg")
         f=STILL[s['id']];zz=z/2;M=np.float32([[zz,0,W/2-f.shape[1]/2*zz],[0,zz,H*.36-f.shape[0]*.36*zz]]);return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT),None

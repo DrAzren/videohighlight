@@ -2,9 +2,9 @@
 import cv2,numpy as np,os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));O=os.path.join(HERE,'..','work','shots')
 from rembg import new_session,remove
-ses=new_session('u2net_human_seg');c=cv2.VideoCapture(f'{O}/a1_walk.mp4');H,W=1920,1080
+ses=new_session('u2net_human_seg');c=cv2.VideoCapture(f'{O}/a1_walk.mp4');FR=round(c.get(5));H,W=1920,1080
 import subprocess
-pipe=lambda p,pf:subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt',pf,'-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
+pipe=lambda p,pf:subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt',pf,'-s',f'{W}x{H}','-r',str(FR),'-i','-','-c:v','libx264','-preset','veryfast','-crf','9','-pix_fmt','yuv420p',p],stdin=subprocess.PIPE)
 # follow the hall screen with optical flow from frame 60, where the small date line is at x 220-344, y 341-359
 G=[]
 while True:
