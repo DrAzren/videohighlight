@@ -26,11 +26,11 @@ def items():
     for q,sp in enumerate(edl.SPLIT):
         for k,(src,inp,cx,cy,zb) in enumerate(sp['bands']):
             yield dict(id=f's{q}{k}',out=f's{q}{k}',src=src,inp=inp,sp=1.0,cx=cx,cy=cy,zb=zb,w=1080,h=636,t0=sp['t0'],t1=sp['t1'],z=(1,1))
-def card(f,o,y0,y1):
+def card(f,o,y0,y1,top=None):
     # a framed still over its own blurred background, drawn at 2x so the push stays sharp
     from PIL import Image,ImageOps,ImageFilter,ImageEnhance
     im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');bg=ImageOps.fit(im,(1080,1920)).filter(ImageFilter.GaussianBlur(60));bg=ImageEnhance.Brightness(bg).enhance(.28).resize((2160,3840))
-    c=im.crop((0,int(im.height*y0),im.width,int(im.height*y1)));c=c.resize((1900,int(1900*c.height/c.width)),Image.LANCZOS);x,y=130,1330-c.height//2+185
+    c=im.crop((0,int(im.height*y0),im.width,int(im.height*y1)));c=c.resize((1900,int(1900*c.height/c.width)),Image.LANCZOS);x,y=130,(1330-c.height//2+185 if top is None else top*2)
     sh=Image.new('L',bg.size,0);sh.paste(190,(x,y+30,x+c.width,y+c.height+50));bg.paste((0,0,0),mask=sh.filter(ImageFilter.GaussianBlur(50)));bg.paste(ImageEnhance.Brightness(c).enhance(.93),(x,y));bg.save(o,quality=95)
 def layers(f,o,cx,sc):
     # people cut out over their own backdrop, which is filled in behind them and thrown out of focus (the printing on it goes too, so no date shows)

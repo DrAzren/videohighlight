@@ -22,10 +22,10 @@ def s(id, src, t0, t1, inp, sp=1.0, cx=.5, cy=.5, zb=1.0, z=(1.0, 1.06), tr=('cu
 # ---------------------------------------------------------------- ACT 1  royal forum
 # hook: royal forum footage only, cut on the beat
 s('h_gift', EX+'gift_front.png', 0, b(0, 2), 0, cx=.50, cy=.5, z=(1.02, 1.12), tr=('punch', .24), still=1)          # receiving the memento
-s('h_wife', EX+'couple.png', b(0, 2), b(1, 1), 0, z=(1.05, 1.0), tr=('flash', .3), still=1)          # with his wife, real backdrop
-s('h_close', IG, b(1, 1), b(1, 2), 33.7, zb=1.12, cy=.4, z=(1.0, 1.08), tr=('punch', .2))
-s('h_royal', EX+'royal.png', b(1, 2), b(1, 3), 0, zb=1.25, cx=.505, cy=.42, z=(1.0, 1.07), tr=('punch', .2), still=1)
-s('h_hall', 159, b(1, 3), b(2), 7.6, zb=1.25, cx=.5, cy=.42, z=(1.0, 1.08), tr=('whip', .16))
+s('h_wife', EX+'couple.png', b(0, 2), b(1), 0, z=(1.05, 1.0), tr=('flash', .3), still=1)          # with his wife, real backdrop
+s('h_close', IG, b(1), b(1, 1.5), 67.52, sp=1.1, zb=1.58, cx=.575, cy=.362, z=(1.0, 1.05), tr=('punch', .2), sr=480)          # speaking, hand opening towards the hall
+s('h_royal', EX+'royal.png', b(1, 1.5), b(1, 2.5), 0, zb=1.25, cx=.505, cy=.42, z=(1.0, 1.07), tr=('punch', .2), still=1)
+s('h_hall', 158, b(1, 2.5), b(2), 19.95, sp=1.35, zb=1.95, cx=.415, cy=.63, z=(1.0, 1.06), tr=('whip', .16), sr=480)          # speaking on the hall screen, hand raised
 s('a1_walk', IG, b(2), b(3), .55, sp=.9, z=(1.14, 1.02), cy=.42, tr=('flash', .3), mi=1, matte=1, decap=(.60, .82), g=.92)
 s('a1_arch', 158, b(3), b(3, 2), 11.6, sp=.8, zb=1.12, cy=.5, z=(1.0, 1.06), tr=('xf', .25), g=.95)
 s('a1_hall', 158, b(3, 2), b(4), 22.4, sp=.8, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.08), tr=('xf', .25), g=.95)
@@ -37,12 +37,15 @@ s('a1_award', EX+'gift_side.png', b(6, 2), b(7), 0, zb=1.10, cx=.53, cy=.46, z=(
 
 # ---------------------------------------------------------------- ACT 2  the book
 s('a2_ask', 47, b(7), b(8), 7.12, sp=1.0, zb=1.25, cx=.62, cy=.5, z=(1.0, 1.06), tr=('dip', .7), g=.92)
-s('a2_pen', 223, b(8), b(9), 11.2, sp=.5, zb=1.05, z=(1.0, 1.1), tr=('page', .75))
-s('a2_book', 233, b(9), b(10), 13.0, sp=.5, zb=1.5, cx=.45, cy=.45, z=(1.1, 1.2), tr=('page', .75), blur=26, g=.5)
-s('a2_meet', 51, b(10), b(10, 2), .02, sp=.85, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .5))          # PBAKL, WTC: meet and greet
-s('a2_sign', 53, b(10, 2), b(11), .5, sp=.6, zb=1.1, cy=.55, z=(1.0, 1.06), tr=('xf', .3))
-s('a2_shiha', EX+'shiha.png', b(11), b(11, 1.6), 0, z=(1.0, 1.06), tr=('xf', .3), card=(0.0, 1.0))          # Shiha Zikir with his book
-s('a2_top', 'src/gp/046_20260602.jpg', b(11, 1.6), b(12), 0, z=(1.0, 1.09), tr=('page', .6), card=(0.0, .60))
+s('a2_write', 52, b(8), b(8, 2), 9.60, sp=.6, zb=1.40, cx=.48, cy=.65, z=(1.0, 1.06), tr=('page', .6))          # PBAKL from here to the Top 10
+s('a2_reader', EX+'reader.png', b(8, 2), b(9), 0, zb=1.22, cx=.52, cy=.60, z=(1.0, 1.05), tr=('xf', .3), still=1)
+s('a2_seat', 291, b(9), b(9, 2), 2.86, sp=.5, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.03), tr=('page', .5))          # reader in black, seated for an autograph
+s('a2_seat2', 290, b(9, 2), b(10), 6.35, sp=1.0, zb=1.05, cx=.45, cy=.5, z=(1.0, 1.05), tr=('xf', .25))
+s('a2_meet', 51, b(10), b(10, 1.5), .02, sp=.95, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .45))
+s('a2_crowd', 54, b(10, 1.5), b(10, 3), 1.75, sp=1.0, zb=1.35, cx=.58, cy=.56, z=(1.0, 1.05), tr=('whip', .2))
+s('a2_sign', 53, b(10, 3), b(11), .5, sp=.9, zb=1.1, cy=.55, z=(1.0, 1.05), tr=('xf', .2))
+s('a2_shiha', EX+'shiha.png', b(11), b(11, 2), 0, z=(1.0, 1.04), tr=('xf', .3), card=(0.0, 1.0, 310))          # Shiha Zikir with his book, both books whole
+s('a2_top', 'src/gp/046_20260602.jpg', b(11, 2), b(12), 0, z=(1.0, 1.02), tr=('page', .5), card=(0.0, 1.0, 86))          # the whole Top 10
 
 # ---------------------------------------------------------------- ACT 3  next generation
 s('a3_poster', EX+'poster.png', b(12), b(12, 2), 0, tr=('flash', .3), poster=(.402, .185, 5.4))          # event poster, ends on his face
@@ -53,8 +56,8 @@ s('a3_b1', EX+'book_fuad.png', b(14, 1), b(14, 2), 0, z=(1.0, 1.05), tr=('punch'
 s('a3_b2', EX+'book_iddin.png', b(14, 2), b(14, 3), 0, z=(1.0, 1.03), tr=('punch', .2), still=1)
 s('a3_b3', EX+'book_keanu.png', b(14, 3), b(15), 0, z=(1.0, 1.05), tr=('punch', .2), still=1)
 s('a3_b4', EX+'book_fikry.png', b(15), b(15, 1), 0, z=(1.0, 1.05), tr=('punch', .2), still=1)
-s('a3_keanu', 258, b(15, 1), b(15, 2.5), 7.5, sp=.9, zb=1.0, z=(1.0, 1.03), tr=('whip', .2))
-s('a3_group', 246, b(15, 2.5), b(16), 7.25, sp=.95, zb=1.35, cx=.50, cy=.47, z=(1.0, 1.05), tr=('xf', .2))
+s('a3_keanu', 258, b(15, 1), b(15, 2.5), 4.74, sp=1.0, zb=1.52, cx=.668, cy=.50, z=(1.0, 1.04), tr=('whip', .2), sr=480)          # Keanu Azman speaking
+s('a3_group', 246, b(15, 2.5), b(16), .02, sp=.95, zb=1.65, cx=.585, cy=.493, z=(1.0, 1.10), tr=('xf', .2), sr=480)          # Keanu Azman shaking his hand on stage
 
 # ---------------------------------------------------------------- ACT 4  media
 # wall: one tile per TV Al-Hijrah visit, in the order of the spreadsheet rows. (src, inp, cx, cy, zb)

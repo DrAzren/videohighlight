@@ -44,14 +44,14 @@ serif(b(5,3.55),b(6,2)-.02,['“Soalan saya kepada','Dr. Fakrul juga.”'],70,12
 # ---- ACT 2
 shade(b(7)+.1,b(8)+.3,860,.92)
 serif(18.86,b(8)-.02,['“Doktor, saya','boleh sembuh ke?”'],92,1150,st=.16,out=.3)
-shade(b(8),b(9),950,.72)
-title(b(8)+.25,b(9)-.05,['FROM A DREAM','TO A BOOK.'],98,1170)
-q=el(b(9)+.1,b(10)+.05,'bookwrap','<div class="book"><div class="pages"></div><div class="spine"></div><img src="assets/book_cover.jpg"><div class="sheen"></div></div>');J.append(f"book('{q}',{b(9)+.1},{b(10)+.05});")
-title(b(9)+.45,b(10)-.02,['DR, SAYA BOLEH','SEMBUH KE?'],78,1236,align='center')
-label(b(9)+1.0,b(10)-.02,'MY FIRST BOOK.',1424,'goldl big',align='center')
-shade(b(11),b(12)-.05,980,.92,.4,.15)
-title(b(11)+.12,b(12)-.06,['BECAME A','BESTSELLER.'],108,1170,'gold',out=.18)
-label(b(11,1.6)+.1,b(12)-.06,'NO. 1, TOP 10 BESTSELLER PBAKL/WHITECOAT BOOKS',1405,'',out=.15)
+shade(b(8),b(9),900,.94)
+title(b(8)+.2,b(9)-.05,['FROM A DREAM','TO A BOOK.'],98,1190)
+label(b(8,2)+.08,b(9)-.05,'MY FIRST BOOK.',1405,'goldl big lift',out=.2)
+shade(b(9),b(10),860,.96,.25,.25)
+label(b(9)+.12,b(10)-.05,'MEET AND GREET',1168,'goldl big xl lift',out=.2)
+title(b(9)+.2,b(10)-.05,['WHITECOAT','PBAKL 2026'],108,1256,out=.2)
+title(b(11)+.08,b(12)-.06,['BECAME A','BESTSELLER.'],92,1300,'gold',out=.18)
+label(b(11,2)+.1,b(12)-.06,'NO. 1, TOP 10 BESTSELLER PBAKL',1498,'',out=.15)
 # ---- ACT 3
 shade(b(12,2),b(13),950,.80,.25,.2)
 title(b(12,2)+.04,b(13)-.03,['REACHING','THE NEXT','GENERATION.'],104,1080,st=.06,out=.15)
@@ -127,7 +127,7 @@ CSS='''
 .serif .w{padding-right:.05em}
 .serif .sub{font-family:Arch;font-style:normal;font-stretch:110%;font-weight:500;font-size:30px;letter-spacing:.005em;color:#D9BE86;margin-top:26px;line-height:1.3}
 .label{left:92px;width:900px;font-weight:600;font-stretch:118%;font-size:30px;letter-spacing:.12em}
-.label.center{text-align:center;left:90px}.label.big{font-size:42px;letter-spacing:.08em;font-weight:700}.label.med{font-size:38px;letter-spacing:.05em;font-weight:700;line-height:1.3}.label{line-height:1.45}.label.small{font-size:25px;letter-spacing:.06em}.goldl{color:#E9C77C}
+.label.center{text-align:center;left:90px}.label.big{font-size:42px;letter-spacing:.08em;font-weight:700}.label.med{font-size:38px;letter-spacing:.05em;font-weight:700;line-height:1.3}.label{line-height:1.45}.label.small{font-size:25px;letter-spacing:.06em}.label.xl{font-size:58px;letter-spacing:.06em}.goldl{color:#E9C77C}.lift{color:#F7D88F;text-shadow:0 0 10px rgba(5,4,3,.95),0 0 26px rgba(5,4,3,.9),0 0 52px rgba(5,4,3,.75)}
 .rule{height:3px;background:#D9AE5C;transform-origin:0 50%}
 .year{left:0;width:1080px;top:352px;text-align:center;font-weight:800;font-size:292px;letter-spacing:-.045em;line-height:1}
 .counter{left:78px;top:1010px;width:900px;height:380px;font-weight:800;font-size:400px;letter-spacing:-.05em;line-height:.95}.counter .d{position:absolute;left:0;top:0;opacity:0;transform-origin:0 80%;padding-right:.06em}

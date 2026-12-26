@@ -48,12 +48,24 @@ def gift():
     a=rd(165)[:,560:1180];cv2.imwrite(f'{X}/gift_side.png',enh(a,.25,out=(a.shape[1]*3,a.shape[0]*3)))
     a=rd(169)[:,700:1545];cv2.imwrite(f'{X}/gift_front.png',enh(a,.35,out=(a.shape[1]*2,a.shape[0]*2)))
 def royal():a=rd(171)[:,640:1560];cv2.imwrite(f'{X}/royal.png',enh(a,.35,out=(a.shape[1]*2,a.shape[0]*2)))
-def shiha():          # above the app's own buttons and caption
-    a=rd(45)[:1000];u=enh(a,.25,out=(a.shape[1]*2,a.shape[0]*2));cv2.imwrite(f'{X}/shiha.png',u[:1306,330:2030])
+def shiha():
+    """The whole picture down to the app's caption, with both books uncut. Only the app's own buttons over the right edge are painted out."""
+    a=rd(45);h,w=a.shape[:2];q=lambda x,y:(780+x/3,560+y/3);M=np.zeros((h,w),np.uint8);S=16
+    disc=lambda c,r:cv2.circle(M,(int(c[0]*S),int(c[1]*S)),int(r*S),255,-1,cv2.LINE_AA,4)
+    disc(q(662,475),64);disc(q(660,638),32);cv2.rectangle(M,(957,838),(1046,964),255,-1)
+    f=a.astype(np.float32);k=((cv2.dilate(M,np.ones((9,9)))==0)&(a.max(2)<70)).astype(np.float32);k[:,:955]=0;k[:600]=0;k[995:]=0;B=lambda x,s:cv2.GaussianBlur(x,(0,0),s)
+    d=B(f*k[...,None],36)/np.maximum(B(k,36),1e-6)[...,None]                       # the dark cupboard behind the buttons
+    hand=np.zeros((h,w),np.float32);cv2.fillPoly(hand,[np.int32([[int(x*S),int(y*S)] for x,y in(q(*c) for c in((520,318),(548,356),(570,410),(583,470),(586,530),(578,590),(560,650),(455,650),(455,318)))])],1,cv2.LINE_AA,4)
+    skin=np.zeros_like(f);rows=range(655,785);edge=np.array([max(np.argmax(M[y,900:]>0)+900,930) for y in rows]);L=np.stack([f[y,e-10:e-3].mean(0) for y,e in zip(rows,edge)]);L=cv2.GaussianBlur(L[:,None],(1,13),3)[:,0]
+    for i,y in enumerate(rows):
+        r=max(np.flatnonzero(hand[y]>.5).max() if (hand[y]>.5).any() else edge[i],edge[i]+1);t=np.clip((np.arange(w)-edge[i])/(r-edge[i]),0,1);skin[y]=L[i][None]*(1-.42*t[:,None]**2.2)
+    g=B(hand,.9)[...,None];n=d*(1-g)+skin*g;m=B((M>0).astype(np.float32),.8)[...,None];a=np.clip(f*(1-m)+n*m,0,255).astype(np.uint8)[:990]
+    cv2.imwrite(f'{X}/shiha.png',enh(a,.25,out=(w*2,990*2)))
+def reader():a=rd(292);cv2.imwrite(f'{X}/reader.png',a)
 def poster():a=rd(245)[:1229];cv2.imwrite(f'{X}/poster.png',enh(a,.15,dn=1.0))         # the strip with the date is cut off
 def books():
     for n,k,cx,cw in(('fuad',282,.485,1440),('iddin',252,.517,3213),('keanu',259,.475,3213),('fikry',283,.405,1440)):
         a=rd(k);h,w=a.shape[:2];x=int(min(max(cx*w-cw/2,0),w-cw));cv2.imwrite(f'{X}/book_{n}.png',cv2.resize(a[:,x:x+cw],(1296,2304),interpolation=cv2.INTER_AREA if cw>1500 else cv2.INTER_LANCZOS4))
 if __name__=='__main__':
-    what=sys.argv[1:] or ['couple','gift','royal','shiha','poster','books']
+    what=sys.argv[1:] or ['couple','gift','royal','shiha','reader','poster','books']
     for k in what:globals()[k]();print(k,'ok',flush=True)
