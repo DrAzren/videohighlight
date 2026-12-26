@@ -7,10 +7,10 @@ Dates below are for matching only. None appear as titles in the film.
 
 | Act | Event in the sheet | Selected media | Why |
 |---|---|---|---|
-| 1 | Forum Intelektual Diraja, UTM | photos 169 (memento presentation), 162 (with his wife, printed backdrop softened), 171; IG reel 0.4-5.2 s (walking into the hall), 157, 158, 159, IG 28.0-30.4, 33.7, 230 (4K memento presentation). Royal-forum material only | On stage, audience, royal encounter, close-up |
-| 2 | Meet and Greet PBAKL | 047 (his voice), 048, 052, 053, photo 046 (publisher's PBAKL Top 10, ranked no. 1) | Signing, readers, bestseller proof |
-| 2 | Malaysia Airports / USIM Book Fair | 223 (pen on page), 236 (reader holding the book) | Close signing, reader |
-| 3 | UniKL MICET, Astro Gempak x Mekdi | 246, 247, 249, 251, 256, 258 | Stage, screen, applause, interview, handshake |
+| 1 | Forum Intelektual Diraja, UTM | photos 169 and 165 (memento presentation, sharpened), 162 (with his wife, real backdrop; the crest above the photo comes from video 155 and the printed date line is painted out), 171; IG reel 0.4-5.2 s (walking into the hall), 157, 158, 159, IG 28.0-29.4, 33.7, IG 63.1-65.1 (a participant's question to him, with its own sound). Royal-forum material only | On stage, audience, royal encounter, close-up |
+| 2 | Meet and Greet PBAKL, WTC | 047 (his voice), 051 (handing over a signed book), 053, photo 045 (Shiha Zikir with his book), photo 046 (publisher's PBAKL Top 10, ranked no. 1) | Signing, readers, bestseller proof |
+| 2 | Malaysia Airports / USIM Book Fair | 223 (pen on page), 233 (behind the book cover) | Close signing |
+| 3 | UniKL MICET, Astro Gempak x Mekdi | 245 (event poster, date strip cut off), 251, 248 (on stage with Iddin Ramli), 249 (hall screen), 282, 252, 259, 283 (guests with his book), 258 (with Keanu Azman), 246 (guests on stage) | Poster, audience, stage, guests |
 | 4 | TV Al-Hijrah, 15 rows in the sheet | One clip per visit: 099, 104, 111, 119, 124, 126, 130, 175, 178, 187, 218, 238, 243, 272, 276 | The 15-tile wall is 15 real visits |
 | 4 | RESET RTM / Selamat Pagi Malaysia | 081, 084 / 091, 092 | Location shoot, studio cameras |
 | 4 | Astro Awani: Awani Pagi | 279, 281 | Studio |

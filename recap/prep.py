@@ -50,16 +50,17 @@ def layers(f,o,cx,sc):
     i=cv2.imread(f'{o}_fg2.png');cv2.imwrite(f'{o}_fg.png',np.dstack([i,(np.clip(al,0,1)*255).astype(np.uint8)]));os.replace(f'{o}_bg2.png',f'{o}_bg.png');os.remove(f'{o}_fg2.png')
 def make(s):
     f=path(s['src']);o=f"{OUT}/{s['out']}.mp4"
+    if s.get('poster'):return s['id'],'poster'
     if s.get('layers'):layers(f,f"{OUT}/{s['out']}",*s['layers']);return s['id'],'layers'
     if s.get('card'):card(f,f"{OUT}/{s['out']}.jpg",*s['card']);return s['id'],'card'
-    key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
+    key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|({'sr':s['sr']} if s.get('sr') else {})|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
     if os.path.exists(o) and os.path.exists(o+'.key') and open(o+'.key').read()==key:return s['id'],'cached'
     if s.get('still'):
         from PIL import Image,ImageOps
         im=ImageOps.exif_transpose(Image.open(f)).convert('RGB');pw,ph=im.size;p=dict(w=pw,h=ph,fps=60,tr='bt709',dur=99)
         src=['-loop','1','-framerate','60','-t','0.1','-i',f];n=0.1
     else:
-        p=probe(f);n=min((s['t1']-s['t0'])*s['sp']+TAIL*max(s['sp'],.6),p['dur']-s['inp']-.02);src=['-ss',f"{s['inp']:.3f}",'-t',f'{n:.3f}','-i',f]
+        p=probe(f);n=min((s['t1']-s['t0'])*s['sp']+(.4 if s.get('sr') else TAIL)*max(s['sp'],.6),p['dur']-s['inp']-.02);src=['-ss',f"{s['inp']:.3f}",'-t',f'{n:.3f}','-i',f]
     ar=s['w']/s['h'];cw=min(p['w'],p['h']*ar)/s['zb'];ch=cw/ar
     x=min(max(s['cx']*p['w']-cw/2,0),p['w']-cw);y=min(max(s['cy']*p['h']-ch/2,0),p['h']-ch)
     crop=f"crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)//2*2}:{int(y)//2*2}"
@@ -82,6 +83,15 @@ def make(s):
     rate='fps=30' if p['fps']<45 or s['sp']>=.97 else 'fps=60'          # 30 fps sources are flow-interpolated in render.py when slowed
     blur=f",gblur=sigma={s['blur']}" if s.get('blur') else ''
     vf=f"{rate},{crop}{conv}{',scale=%d:%d:flags=lanczos'%(s['w'],s['h'])}{adj}{blur},format=yuv420p,setsar=1"
+    if s.get('sr'):
+        import enhance as E,cv2
+        iw=s['sr'];ih=int(iw/ar)//2*2;v2=vf.replace(f"scale={s['w']}:{s['h']}:flags=lanczos",f'scale={iw}:{ih}:flags=area').replace('format=yuv420p','format=bgr24')
+        R=subprocess.Popen(['ffmpeg','-v','error',*src,'-an','-vf',v2,'-f','rawvideo','-'],stdout=subprocess.PIPE);T=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f"{s['w']}x{s['h']}",'-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','9','-g','30',o],stdin=subprocess.PIPE);k=0
+        while 1:
+            b=R.stdout.read(iw*ih*3)
+            if len(b)<iw*ih*3:break
+            a=np.frombuffer(b,np.uint8).reshape(ih,iw,3);z=(s['w'],s['h']);u=cv2.addWeighted(cv2.resize(E.up(a),z,interpolation=cv2.INTER_AREA),.75,cv2.resize(a,z,interpolation=cv2.INTER_CUBIC),.25,0);T.stdin.write(u.tobytes());k+=1
+        T.stdin.close();T.wait();open(o+'.key','w').write(key);return s['id'],f'enhanced {k} frames'
     r=subprocess.run(['ffmpeg','-v','error','-y','-threads','2',*src,'-an','-vf',vf,'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','9','-g','30',o],capture_output=True,text=True)
     if r.returncode:return s['id'],'FAIL '+r.stderr[-300:]
     open(o+'.key','w').write(key);return s['id'],f"ok mean {m:.2f} gam {gam:.2f} gain {g:.2f}"

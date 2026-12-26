@@ -34,13 +34,13 @@ m=load(f'{A}/score.mp3');f=np.interp(np.arange(len(m))/SR,[0,b(4)-.02,b(4)+.25,D
 hook=load(f'{A}/score_hook.mp3',64.0,16.5);n=len(hook);hook*=np.interp(np.arange(n)/SR,[0,.004,b(5)-.3,b(5)+1.6],[0,1,1,0])[:,None]      # second score, full drive from frame one; its own stop lands on b(4)
 # --- voice (separated locally from his own recordings)
 V=f'{WK}/wav/sep/htdemucs'
-v1=fade(load(f'{V}/v_reel0/vocals.wav',0,4.32),.02,.12);v2=fade(load(f'{V}/v_047/vocals.wav',7.18,1.92),.03,.10)
-for v,t,w,g in((v1,b(5)+.08,.22,-17),(v2,b(7)+.06,.16,-17)):
+v1=fade(load(f'{V}/v_reel0/vocals.wav',0,4.32),.02,.12);v2=fade(load(f'{V}/v_047/vocals.wav',7.18,1.92),.03,.10);q1=fade(load(f'{V}/v_reelq/vocals.wav',3.30,2.05),.03,.12)          # q1: the participant's question
+for v,t,w,g in((v1,b(4)+.64,.22,-17),(q1,b(5,3)+.18,.18,-18),(v2,b(7)+.06,.16,-17)):
     v=flt(v,90,'hp');v=lvl(v,g);v=np.tanh(v*1.6)/1.6;put(voice,hall(v,w),t)
 # --- natural sound
 def nat(i,ss,t,at,g,fi=.25,fo=.6):
     f=[x for x in glob.glob(f'{WK}/src/gp/{i:03d}_*') if x.endswith('.mp4')][0];x=flt(load(f,ss,t),140,'hp');put(amb,fade(lvl(x,g),fi,fo),at)
-nat(158,16.6,3.0,b(4)+.4,-34);nat(251,.4,4.6,b(14)-.35,-19);nat(64,6.6,2.2,b(28,1)-.3,-24);nat(153,3.6,3.4,b(28,2.6),-19,.5,.35)
+nat(158,16.6,3.0,b(4)+.4,-34);nat(251,1.3,3.4,b(12,2)-.3,-19);nat(64,6.6,2.2,b(28,1)-.3,-24);nat(153,3.6,3.4,b(28,2.6),-19,.5,.35)
 nat(230,13.0,3.2,b(6)+.4,-30,.4,.8);nat(63,20.0,3.0,b(31)-.1,-36,.5,1.0)
 # --- effects
 def tone(f0,f1,d,dec,g=1):
@@ -68,8 +68,8 @@ for k in range(15):put(fx,norm(cl[k%len(cl)]),edl.WALL['t0']+k*edl.WALL['step'],
 for t in(b(17),b(18),b(18,2),b(21)):put(fx,norm(cl[int(t)%len(cl)]),t,-16)
 # --- ducking under the voice, then a gentle bus and a true-peak safe ceiling
 HOOK=2
-env=np.sqrt(sg.fftconvolve((voice**2).mean(1),np.ones(9600)/9600,'same').clip(0));d=np.clip(env/db(-26),0,1);d=sg.sosfiltfilt(sg.butter(1,3,'lp',fs=SR,output='sos'),d).clip(0,1);duck=db(-7*d)[:,None]
-auto=np.interp(np.arange(N)/SR,[0,10.4,10.9,18.3,19.2,31,32.2,79.5,85,86,106,DUR],[2.5,2.5,5,4.5,3.5,3.5,0,0,2,-.3,0,1])
+env=np.sqrt(sg.fftconvolve((voice**2).mean(1),np.ones(9600)/9600,'same').clip(0));d=np.clip(env/db(-26),0,1);d=sg.sosfiltfilt(sg.butter(1,3,'lp',fs=SR,output='sos'),d).clip(0,1);duck=db(-5*d)[:,None]
+auto=np.interp(np.arange(N)/SR,[0,10.4,10.9,18.3,19.2,31,32.2,79.5,85,86,106,DUR],[2.5,2.5,6,5.5,3.5,3.5,0,0,2,-.3,0,1])
 ampS=db(auto)[:,None]
 hk=new();put(hk,hook,0,HOOK)
 mx=(score*ampS+hk)*duck*db(-2.5)+voice+amb+fx*db(-1)

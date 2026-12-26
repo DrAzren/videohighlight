@@ -86,6 +86,17 @@ def body(s,t):
         bg,fg=STILL[s['id']];h,w=bg.shape[:2];e=1+.05*(1-eo(u/.5));zb=.90+.03*p;o=cv2.warpAffine(bg,np.float32([[zb,0,W/2-w/2*zb-14*(p-.5)],[0,zb,H/2-h/2*zb]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         q=warp(fg,z*e,10*(p-.5)+dx*.5,0);al=q[...,3:].astype(np.float32)/255;sh=cv2.GaussianBlur(np.roll(al[...,0],(26,18),(0,1))[::4,::4],(0,0),11);o*=1-.16*cv2.resize(sh,(W,H))[...,None]
         return np.clip(o*(1-al)+q[...,:3]*al,0,255).astype(np.uint8),None
+    if s.get('poster'):
+        if s['id'] not in STILL:
+            a=cv2.imread(os.path.join(HERE,'..','work',s['src']));P=[a]
+            while P[-1].shape[1]>1500:P.append(cv2.resize(P[-1],None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA))
+            bg=cv2.resize(P[-1],(W,H));bg=(cv2.GaussianBlur(bg,(0,0),60)*.34).astype(np.uint8);STILL[s['id']]=(P,bg)
+        P,bg=STILL[s['id']];fx,fy,zz=s['poster'];q=ss((p-.24)/.76)**1.5;k=1.0*(zz/1.0)**q*(1+.03*p);r0=W/P[0].shape[1];hh=P[0].shape[0]*r0       # k: poster width in frame widths
+        L=0
+        while L+1<len(P) and P[L+1].shape[1]>=W*k:L+=1
+        g=W*k/P[L].shape[1];w1=(1-(1/k))/(1-(1/zz)) if zz>1 else 0;w1=min(max(w1,0),1);ax=.5*(1-w1)+fx*w1;ay=.5*(1-w1)+fy*w1;tx=W/2-ax*W*k;ty=H*(.47+.0*w1)-ay*hh*k
+        M=np.float32([[g,0,tx],[0,g,ty]]);f=cv2.warpAffine(P[L],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0));y0,y1=int(np.clip(ty,0,H)),int(np.clip(ty+hh*k,0,H));x0,x1=int(np.clip(tx,0,W)),int(np.clip(tx+W*k,0,W))
+        o=bg.copy();o[y0:y1,x0:x1]=f[y0:y1,x0:x1];return o,None
     if s.get('card'):
         if s['id'] not in STILL:STILL[s['id']]=cv2.imread(f"{SH}/{s['id']}.jpg")
         f=STILL[s['id']];zz=z/2;M=np.float32([[zz,0,W/2-f.shape[1]/2*zz],[0,zz,H*.36-f.shape[0]*.36*zz]]);return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT),None
@@ -94,6 +105,7 @@ def body(s,t):
     if s.get('shake') and u<.7:
         a=16*math.exp(-6*u);dx+=a*math.sin(u*70);dy+=a*math.cos(u*83);z*=1.02+.05*math.exp(-5*u)
     f=warp(f,z,dx,dy)
+    if s.get('sink'):y0,y1=s['sink'];f=(f*(1-np.clip((np.arange(H,dtype=np.float32)/H-y0)/(y1-y0),0,1)**.8)[:,None,None]).astype(np.uint8)
     if s.get('matte'):m=warp(clip(s['id']+'_m').at(srct(s,u)),z,dx,dy)[...,0]
     if s.get('pulse'):f=cv2.convertScaleAbs(f,alpha=math.exp(-u/D*1.7))
     return f,m
