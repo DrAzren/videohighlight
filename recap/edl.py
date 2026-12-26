@@ -70,7 +70,7 @@ WALL = dict(t0=b(16), t1=b(17), step=1 / 6, tiles=[
 s('a4_wall', None, b(16), b(17), 0, z=(1.0, 1.05), tr=('flash', .25), wall=1)
 s('a4_hero', 238, b(17), b(18), 1.2, sp=1.0, zb=1.15, cx=.55, cy=.5, z=(1.0, 1.1), tr=('flash', .3))
 s('a4_m1', 111, b(18), b(18, 1), 6.0, zb=1.5, cy=.52, z=(1.0, 1.1), tr=('punch', .2))
-s('a4_m2', 124, b(18, 1), b(18, 2), 2.9, sp=1.6, zb=1.1, tr=('whip', .16))
+s('a4_m2', 124, b(18, 1), b(18, 2), 5.74, sp=1.0, zb=1.6, cx=.487, cy=.39, z=(1.0, 1.04), tr=('whip', .16))          # speaking, both hands moving, whole face in frame
 s('a4_m3', 103, b(18, 2), b(18, 3), 15.10, sp=1.0, zb=2.10, cx=.392, cy=.441, z=(1.0, 1.05), tr=('punch', .2), sr=540)          # in focus, speaking, face clear
 s('a4_m4', 272, b(18, 3), b(19), 3.2, zb=1.35, cx=.42, cy=.42, tr=('whip', .16))
 SPLIT = [
