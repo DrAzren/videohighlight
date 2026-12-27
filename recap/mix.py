@@ -35,8 +35,8 @@ hook=load(f'{A}/score_hook.mp3',64.0,16.5);n=len(hook);hook*=np.interp(np.arange
 # --- voice (separated locally from his own recordings)
 V=f'{WK}/wav/sep/htdemucs'
 v1=fade(load(f'{V}/v_reel0/vocals.wav',0,4.32),.02,.12);v2=fade(load(f'{V}/v_047/vocals.wav',7.18,1.92),.03,.10);q1=fade(load(f'{V}/v_reelq/vocals.wav',3.30,2.05),.03,.12)          # q1: the participant's question
-for v,t,w,g in((v1,b(4)+.64,.22,-17),(q1,b(5,3)+.18,.18,-18),(v2,b(7)+.06,.16,-17)):
-    v=flt(v,90,'hp');v=lvl(v,g);v=np.tanh(v*1.6)/1.6;put(voice,hall(v,w),t)
+for v,t,w,g,up in((v1,b(4)+.64,.22,-17,0),(q1,b(5,3)+.18,.18,-18,0),(v2,b(7)+.06,.16,-17,3.5)):          # up: dB after the soft clip, so the line gets louder without changing its tone
+    v=flt(v,90,'hp');v=lvl(v,g);v=np.tanh(v*1.6)/1.6;put(voice,hall(v,w),t,up)
 # --- natural sound
 def nat(i,ss,t,at,g,fi=.25,fo=.6):
     f=[x for x in glob.glob(f'{WK}/src/gp/{i:03d}_*') if x.endswith('.mp4')][0];x=flt(load(f,ss,t),140,'hp');put(amb,fade(lvl(x,g),fi,fo),at)

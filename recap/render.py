@@ -24,10 +24,10 @@ class Clip:
             ok,f=s.c.read()
             if not ok:s.b=s.b if s.b is not None else s.a;break
             s.a,s.b=s.b,f;s.i+=1;s.fl=None
-    def at(s,t):                       # seconds into the intermediate
+    def at(s,t,flow=False):           # seconds into the intermediate; flow: make in-between frames even from a 60 fps source
         if not s.ok:return np.zeros((H,W,3),np.uint8)
         x=max(t,0)*s.fps
-        if s.fps>45:
+        if s.fps>45 and not flow:
             s._to(min(int(round(x)),s.n-1));return s.b
         i=min(int(x),s.n-2);fr=x-i;s._to(i+1)
         if s.a is None or fr<.06 or fr>1.5:return s.a if s.a is not None and fr<1 else s.b
@@ -55,8 +55,8 @@ def warp(f,z,dx=0,dy=0,w=W,h=H):
     M=np.float32([[z,0,(1-z)*w/2+dx],[0,z,(1-z)*h/2+dy]])
     return cv2.warpAffine(f,M,(w,h),flags=cv2.INTER_CUBIC if z>1.02 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 STILL={}
-def panel(name,t,w,h):
-    f=clip(name).at(t);return f if f is not None and f.shape[:2]==(h,w) else np.zeros((h,w,3),np.uint8)
+def panel(name,t,w,h,flow=False):
+    f=clip(name).at(t,flow);return f if f is not None and f.shape[:2]==(h,w) else np.zeros((h,w,3),np.uint8)
 def body(s,t):
     """picture of one shot at timeline time t (no transition)"""
     u=t-s['t0'];D=s['t1']-s['t0'];z0,z1=s['z'];p=u/D;z=z0+(z1-z0)*p;dx=2.2*math.sin(t*1.3+s['t0'])+1.2*math.sin(t*2.9);dy=2.0*math.sin(t*1.1+1+s['t0'])
@@ -76,7 +76,7 @@ def body(s,t):
     if 'split' in s:
         sp=edl.SPLIT[s['split']];o=np.full((H,W,3),(6,8,10),np.uint8)
         for k in range(3):
-            q=eo((u-.07*k)/.42);y=k*642;f=panel(f"s{s['split']}{k}",u,W,636);f=warp(f,1.0+.05*p,0,0,W,636)
+            q=eo((u-.07*k)/.42);y=k*642;v=(sp['bands'][k]+(1.0,))[5];f=panel(f"s{s['split']}{k}",u*v,W,636,v<1);f=warp(f,1.0+.05*p,0,0,W,636)
             off=int((1-q)*W)*(1 if k%2==0 else -1)
             if off>0:o[y:y+636,off:]=f[:,:W-off]
             elif off<0:o[y:y+636,:W+off]=f[:,-off:]
@@ -101,7 +101,7 @@ def body(s,t):
     if s.get('card'):
         if s['id'] not in STILL:STILL[s['id']]=cv2.imread(f"{SH}/{s['id']}.jpg")
         f=STILL[s['id']];zz=z/2;M=np.float32([[zz,0,W/2-f.shape[1]/2*zz],[0,zz,H*.36-f.shape[0]*.36*zz]]);return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT),None
-    nm=s['id']+('_c' if s.get('matte') else '');f=clip(nm).at(srct(s,u))
+    nm=s['id']+('_c' if s.get('matte') else '');f=clip(nm).at(srct(s,u),bool(s.get('flow')))
     if s['tr'][0]=='punch':z*=1+.10*(1-eo(u/.24))
     if s.get('shake') and u<.7:
         a=16*math.exp(-6*u);dx+=a*math.sin(u*70);dy+=a*math.cos(u*83);z*=1.02+.05*math.exp(-5*u)
@@ -144,7 +144,7 @@ def frame(n):
         elif prev is not None:
             a=body(prev,t)[0].astype(np.float32);x=f.astype(np.float32)
             if nm=='xf':q=ss(p);f=a*(1-q)+x*q
-            elif nm=='leak':q=ss(p);f=screen(a*(1-q)+x*q,leak(p,k)*math.sin(math.pi*p)*.95)
+            elif nm=='leak':q=ss(p);f=screen(a*(1-q)+x*q,leak(p,s.get('seed',k))*math.sin(math.pi*p)*.95)
             elif nm=='page':f=page(a,x,p)
             elif nm=='whip':
                 q=ss(p);o=int(W*q);z=np.concatenate([a,x],1)[:,o:o+W];f=hblur(z,1+260*math.sin(math.pi*min(max(p,.08),.92)))

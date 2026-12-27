@@ -30,18 +30,21 @@ def serif(t0,t1,text,size,y,sub=None,align='left',cls='',st=.05,out=.35):
 def rule(t0,t1,y,w=150,x=90):
     q=el(t0,t1,'rule','',f'top:{y}px;left:{x}px;width:{w}px');J.append(f"tl.fromTo('{q}',{{scaleX:0}},{{scaleX:1,duration:.7,ease:'expo.out'}},{t0});tl.to('{q}',{{opacity:0,duration:.3}},{t1-.3:.3f});")
 
+def presence(t0,t1,y):          # official styles as Bernama reported the forum
+    L=[('s','In the presence of'),('h','Her Majesty Raja Permaisuri Agong,'),('n','Raja Zarith Sofiah'),('h','& Her Highness Che’ Puan Mahkota'),('n','Khaleeda Johor')]
+    q=el(t0,t1,'pres','<i></i>'+''.join(f'<div class="{c}">{html.escape(l,quote=False)}</div>' for c,l in L),f'top:{y}px');J.append(f"pres('{q}',{t0},{t1});")
+
 # ---- ACT 1
 q=el(b(2)-.02,b(3)-.02,'year','<span class="m"><span class="w">2026.</span></span>','');J.append(f"year('{q}',{b(2)-.02},{b(3)-.02});")
 title(b(2,1),b(3)-.05,['THE YEAR','OF IMPACT.'],112,1200,'gold',out=.25)
 halo(b(3),b(4),876)          # line sits between the stage and the heads: nothing over his face or the audience
 serif(b(3)+.05,b(4)-.02,['From royal forums','to thousands of conversations','about mental health…'],78,750,st=.075,out=.2)
 shade(b(4),b(5)+.2,900,.92,.3,.4)
-label(b(4)+.25,b(5)-.03,'UNIVERSITI TEKNOLOGI MALAYSIA',1052)
-title(b(4)+.04,b(5)-.03,['FORUM','INTELEKTUAL','DIRAJA'],116,1104,'gold',st=.1)
-serif(b(4)+.45,b(5)-.03,['In the presence of'],46,1396)
-label(b(4)+.6,b(5)-.03,'HER MAJESTY/THE RAJA PERMAISURI AGONG',1452,'med')
-shade(b(5),b(6,2.4),980,.86,.4,.4)
-serif(b(5)+.03,b(5,3.45),['“Ampun Tuanku, patik mohon','perkenan memulakan bicara.”'],62,1240,'Your Majesty, I humbly seek your consent to begin.',out=.2)
+label(b(4)+.25,b(5)-.03,'UNIVERSITI TEKNOLOGI MALAYSIA',1038)
+title(b(4)+.04,b(5)-.03,['FORUM','INTELEKTUAL','DIRAJA'],84,1084,'gold',st=.1)
+shade(b(5),b(5,3)+.025,900,.90,.4,.025);shade(b(5,3),b(6,2.4),980,.86,.02,.4)
+presence(b(4)+.22,b(5,3)-.02,1356)          # stays through his opening words, so both royal guests' names can be read
+serif(b(5)+.03,b(5,3)-.02,['“Ampun Tuanku, patik mohon','perkenan memulakan bicara.”'],62,1096,'Your Majesty, I humbly seek your consent to begin.',out=.2)
 serif(b(5,3.55),b(6,2)-.02,['“Soalan saya kepada','Dr. Fakrul juga.”'],70,1240,out=.2)
 # ---- ACT 2
 shade(b(7)+.1,b(8)+.3,860,.92)
@@ -131,6 +134,7 @@ CSS='''
 .serif .sub{font-family:Arch;font-style:normal;font-stretch:110%;font-weight:500;font-size:30px;letter-spacing:.005em;color:#D9BE86;margin-top:26px;line-height:1.3}
 .label{left:92px;width:900px;font-weight:600;font-stretch:118%;font-size:30px;letter-spacing:.12em}
 .label.center{text-align:center;left:90px}.label.big{font-size:42px;letter-spacing:.08em;font-weight:700}.label.med{font-size:38px;letter-spacing:.05em;font-weight:700;line-height:1.3}.label{line-height:1.45}.label.small{font-size:25px;letter-spacing:.06em}.label.xl{font-size:58px;letter-spacing:.06em}.goldl{color:#E9C77C}.lift{color:#F7D88F;text-shadow:0 0 10px rgba(5,4,3,.95),0 0 26px rgba(5,4,3,.9),0 0 52px rgba(5,4,3,.75)}
+.pres{left:90px;width:900px;padding-left:28px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.45),0 2px 26px rgba(0,0,0,.7)}.pres i{position:absolute;left:0;top:6px;bottom:4px;width:6px;background:#D9AE5C;transform-origin:50% 0}.pres div{white-space:nowrap}.pres .s{font-family:CorI;font-style:italic;font-weight:600;font-size:42px;line-height:42px;text-transform:none}.pres .h{font-weight:600;font-stretch:108%;font-size:30px;letter-spacing:.03em;line-height:38px}.pres .n{font-weight:800;font-stretch:112%;font-size:41px;letter-spacing:.02em;line-height:46px;color:#F0CF86}
 .rule{height:3px;background:#D9AE5C;transform-origin:0 50%}
 .year{left:0;width:1080px;top:352px;text-align:center;font-weight:800;font-size:292px;letter-spacing:-.045em;line-height:1}
 .counter{left:78px;top:1010px;width:900px;height:380px;font-weight:800;font-size:400px;letter-spacing:-.05em;line-height:.95}.counter .d{position:absolute;left:0;top:0;opacity:0;transform-origin:0 80%;padding-right:.06em}
@@ -159,6 +163,7 @@ function year(q,a,z){tl.fromTo(q+' .w',{yPercent:100},{yPercent:0,duration:.9,ea
 function book(q,a,z){tl.fromTo(q+' .book',{rotationY:-78,rotationX:10,z:-500,opacity:0},{rotationY:-21,rotationX:4,z:0,opacity:1,duration:1.15,ease:'expo.out'},a);tl.to(q+' .book',{rotationY:-10,rotationX:1,duration:z-a-1.0,ease:'sine.out'},a+1.0);
  tl.fromTo(q+' .sheen',{backgroundPosition:'130% 0'},{backgroundPosition:'-40% 0',duration:1.6,ease:'power1.inOut'},a+.6);tl.to(q,{opacity:0,duration:.25},z-.25)}
 function vf(q,a,z){tl.fromTo(A(q,'i'),{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.4,ease:'expo.out'},a);for(let t=a;t<z;t+=1.3333){tl.set(q+' b',{opacity:1},t);tl.set(q+' b',{opacity:.15},t+.6667)}}
+function pres(q,a,z){tl.fromTo(q+' i',{scaleY:0},{scaleY:1,duration:.6,ease:'expo.out'},a);tl.fromTo(A(q,'div'),{opacity:0,x:-22},{opacity:1,x:0,duration:.55,ease:'expo.out',stagger:.07},a+.05);tl.to(q,{opacity:0,duration:.2,ease:'power2.in'},z-.2)}
 function chip(q,a){tl.fromTo(q,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.5,ease:'expo.out'},a)}
 function org(q,a,z){tl.fromTo(q+' i',{scaleY:0},{scaleY:1,duration:.22,ease:'expo.out'},a);tl.fromTo(q+' .o',{x:-26,opacity:0},{x:0,opacity:1,duration:.26,ease:'expo.out'},a);if(A(q,'.os').length)tl.fromTo(q+' .os',{opacity:0},{opacity:1,duration:.25},a+.1);tl.to(q,{x:10,duration:z-a,ease:'none'},a)}
 function end(q,a,z){tl.fromTo(q+' .w',{yPercent:110},{yPercent:0,duration:1.5,ease:'expo.out'},a);tl.fromTo(q+' .nm',{scale:1.05},{scale:1,duration:z-a,ease:'power1.out'},a);tl.fromTo(q+' .er',{scaleX:0},{scaleX:1,duration:1.1,ease:'expo.out'},a+.4);

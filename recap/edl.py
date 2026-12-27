@@ -41,7 +41,7 @@ s('a2_write', 52, b(8), b(8, 2), 9.60, sp=.6, zb=1.40, cx=.48, cy=.65, z=(1.0, 1
 s('a2_reader', EX+'reader.png', b(8, 2), b(9), 0, zb=1.22, cx=.52, cy=.60, z=(1.0, 1.05), tr=('xf', .3), still=1)
 s('a2_seat', 291, b(9), b(9, 2), 2.86, sp=.5, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.03), tr=('page', .5))          # reader in black, seated for an autograph
 s('a2_seat2', 290, b(9, 2), b(10), 6.35, sp=1.0, zb=1.05, cx=.45, cy=.5, z=(1.0, 1.05), tr=('xf', .25))
-s('a2_meet', 51, b(10), b(10, 1.5), .02, sp=.95, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .45))
+s('a2_meet', 51, b(10), b(10, 1.5), .02, sp=.95, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .45), seed=18)
 s('a2_crowd', 54, b(10, 1.5), b(10, 3), 1.75, sp=1.0, zb=1.35, cx=.58, cy=.56, z=(1.0, 1.05), tr=('whip', .2))
 s('a2_sign', 53, b(10, 3), b(11), .5, sp=.9, zb=1.1, cy=.55, z=(1.0, 1.05), tr=('xf', .2))
 s('a2_shiha', EX+'shiha.png', b(11), b(11, 2), 0, z=(1.0, 1.04), tr=('xf', .3), card=(0.0, 1.0, 310))          # Shiha Zikir with his book, both books whole
@@ -75,10 +75,10 @@ s('a4_m3', 103, b(18, 2), b(18, 3), 15.10, sp=1.0, zb=2.10, cx=.392, cy=.441, z=
 s('a4_m4', 272, b(18, 3), b(19), 3.2, zb=1.35, cx=.42, cy=.42, tr=('whip', .16))
 SPLIT = [
     dict(t0=b(19), t1=b(20), bands=[(84, 25.0, .45, .42, 1.0), (91, 1.8, .5, .52, 1.0), (279, 9.5, .46, .60, 1.0)]),
-    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (40, 4.4, .42, .55, 1.0)])]
+    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (39, 26.67, .5, .5536, 1.0, .41)])]          # sixth value: speed; Fail Mahkamah: he speaks, the crew's camera recording behind him
 s('a4_sp1', None, b(19), b(20), 0, split=0)
 s('a4_sp2', None, b(20), b(21), 0, split=1)
-s('a4_walk', 81, b(21), b(22), 18.8, sp=1.9, zb=1.12, cx=.55, cy=.55, z=(1.0, 1.08), tr=('flash', .3))
+s('a4_walk', 81, b(21), b(22), 18.72, sp=1.9, zb=1.12, cx=.55, cy=.55, z=(1.0, 1.08), tr=('flash', .3))
 
 # ---------------------------------------------------------------- ACT 5  beyond the stage
 def beat5(id, src, n, inp, length=1, label=None, **k):
@@ -103,7 +103,7 @@ beat5('muar',  137, 18, 14.6, 1, 'PEJABAT KADI DAERAH MUAR|', zb=1.7, cx=.55, cy
 beat5('ledang',184, 19, 6.8, 1, 'KOLEJ KOMUNITI LEDANG|', zb=1.5, cx=.6, cy=.52)
 beat5('lepak',  19, 20, 2.6, 1, 'LEPAK DAN LUAH|', zb=1.35, cx=.45, cy=.45, tr=WH)
 beat5('usim',  233, 21, 3.0, 1, 'USIM BOOK FAIR|', zb=1.7, cx=.42, cy=.5, tr=P)
-beat5('picca',  74, 22, 1.2, 1, 'PICCA|', z=(1.0, 1.05), tr=('flash', .25))
+beat5('picca',  74, 22, .975, 1, 'PICCA|', sp=.20, flow=1, z=(1.0, 1.04), tr=('flash', .25))          # the picture being taken: his face and both students' faces clear, all smiling
 beat5('bacc',   62, 23, 2.0, 1, 'BACC|', zb=1.2, cx=.6, cy=.45)
 beat5('smit',   31, 24, 21.5, 1, 'SMIT PUTRAJAYA|', zb=1.05, cy=.4, tr=P)
 beat5('crowd1', 64, 25, 7.6, 1, None, zb=1.35, cy=.4)
@@ -114,12 +114,12 @@ beat5('cheer', 153, 28.5, 4.15, 3.5, None, sp=.95, zb=1.0, cy=.55, z=(1.0, 1.1),
 # ---------------------------------------------------------------- pivot + ACT 6  finale
 s('p_back', 91, b(30), b(31), 7.2, sp=.6, zb=1.12, cx=.55, cy=.5, z=(1.0, 1.05), tr=('dip', .8), g=.8)
 s('p_meet', 63, b(31), b(32), 21.7, sp=.5, zb=1.18, cx=.55, cy=.55, z=(1.0, 1.06), tr=('xf', .8))
-s('a6_step', 266, b(32), b(33), 24.3, sp=.6, zb=1.05, cx=.55, cy=.45, z=(1.0, 1.07), tr=('leak', .8))
+s('a6_step', 266, b(32), b(33), 24.3, sp=.6, zb=1.05, cx=.55, cy=.45, z=(1.0, 1.07), tr=('leak', .8), seed=65)
 s('a6_reach', 63, b(33), b(34), 29.0, sp=.5, zb=1.0, cy=.45, z=(1.0, 1.07), tr=('xf', .6))
 s('a6_ask', 154, b(34), b(35), 12.55, sp=.42, zb=1.13, cx=.55, cy=.98, z=(1.0, 1.05), tr=('xf', .6))
 s('a6_sign', 223, b(35), b(36), 34.9, sp=.55, zb=1.12, cx=.52, cy=.5, z=(1.05, 1.0), tr=('xf', .6))
 s('a6_talk', 5, b(36), b(37), 27.0, sp=.6, zb=1.2, cx=.5, cy=.45, z=(1.0, 1.08), tr=('xf', .6))
-s('a6_go', 4, b(37), b(38), 2.75, sp=.75, zb=1.0, z=(1.0, 1.05), tr=('leak', .6))
+s('a6_go', 4, b(37), b(38), 2.75, sp=.75, zb=1.0, z=(1.0, 1.05), tr=('leak', .6), seed=70)
 s('a6_look', 21, b(38), b(39), 14.5, sp=.6, zb=1.0, cy=.45, z=(1.0, 1.06), tr=('xf', .6))
 s('a6_wide', 87, b(39), b(40), 1.0, sp=.6, zb=1.1, cy=.5, z=(1.08, 1.0), tr=('xf', .7))
 s('end', 'black', b(40), DUR, 0, tr=('xf', 1.0))

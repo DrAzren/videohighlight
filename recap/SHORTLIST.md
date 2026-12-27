@@ -1,7 +1,7 @@
 # Source-media shortlist: 2026 Year Recap
 
 Reference list: Google Sheet "Jemputan Ceramah Kesihatan Mental", tab 2026.
-Media: shared Google Photos album (284 items, 229 videos, 55 photos), the user's own Instagram reel of the
+Media: shared Google Photos album (294 items, 238 videos, 56 photos), the user's own Instagram reel of the
 royal forum, and two Drive folders. `NNN` is the album index; files live in `work/src/gp/NNN_YYYYMMDD.*` (not in git).
 Dates below are for matching only. None appear as titles in the film.
 
@@ -13,14 +13,16 @@ Dates below are for matching only. None appear as titles in the film.
 | 4 | TV Al-Hijrah, 15 rows in the sheet | One clip per visit: 099, 104, 111, 119, 124, 126, 130, 175, 178, 187, 218, 238, 243, 272, 276. Full-screen shots also use 124 at 5.7 s (speaking, both hands moving, whole face in frame) and 103 at 15.1 s (songkok visit, in focus; the first 7.6 s of that clip are out of focus on him) | The 15-tile wall is 15 real visits |
 | 4 | RESET RTM / Selamat Pagi Malaysia | 081, 084 / 091, 092 | Location shoot, studio cameras |
 | 4 | Astro Awani: Awani Pagi | 279, 281 | Studio |
-| 4 | Podcast Sirap Limau, Ruang Jiwa UKM, Fail Mahkamah 6.0 | 014, 070, 040 | Podcast table, filming |
+| 4 | Podcast Sirap Limau, Ruang Jiwa UKM, Fail Mahkamah 6.0 | 014, 070, 039 at 26.7-27.8 s (he speaks in front, the crew's camera recording behind him) | Podcast table, filming |
 | 5 | Schools and colleges | 001, 003 KV Kajang; 004, 005 SMK Alam Megah; 031 SMIT; 190, 194 Kolej Tunku Kurshiah; 198 SK Semenyih | Movement, assembly, Q&A |
 | 5 | Higher education | 012 UIS; 151, 154 UTHM; 184 Kolej Komuniti Ledang; 205, 208 GMI; 264 UiTM; 228 KPT | Stage and audience |
 | 5 | Government, corporate, community | 037 POSCO; 268 PETRONAS; 221, 222 Malaysia Airports; 087, 088 MBPJ Warga Emas; 137 Pejabat Kadi Muar; 142 JAKIM | Variety of audiences |
-| 5 | BACC, PICCA, Lepak dan Luah | 062, 064, 067, 074, 019 | Crowds, selfie, small-group session |
+| 5 | BACC, PICCA, Lepak dan Luah | 062, 064, 067, 074 at 0.98-1.11 s slowed (the picture being taken: he and both students smiling, all three faces clear), 019 | Crowds, selfie, small-group session |
 | Pivot, 6 | People first | 091 (thinking, backstage), 063 (handshake, hand on a young reader's shoulder), 266 (walking the floor), 154, 223 (signing and giving the book), 005, 004 (school assembly), 021 (looking to camera), 087 (audience) | Emotional finale |
 
 ## Titles
 - The 15-tile wall is one clip for each of the 15 TV Al-Hijrah rows.
 - Bestseller line quotes the publisher's own list (photo 046).
-- "Jaga diri, bukan pentingkan diri" is the talk title on the stage screen; "Grateful for the honour" is from his own reel.
+- "Jaga diri, bukan pentingkan diri" is the talk title on the stage screen.
+- Royal guests: both attended the forum and are styled as Bernama reported it, "Her Majesty Raja Zarith Sofiah, Queen of Malaysia" / "Raja Permaisuri Agong" and "Che' Puan Mahkota Khaleeda Johor":
+  https://www.bernama.com/en/general/news.php?id=2605115 and https://www.bernama.com/bm/news.php?id=2605071
