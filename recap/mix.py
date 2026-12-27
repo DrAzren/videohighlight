@@ -40,7 +40,7 @@ for v,t,w,g,up in((v1,b(4)+.64,.22,-17,0),(q1,b(5,3)+.18,.18,-18,0),(v2,b(7)+.06
 # --- natural sound
 def nat(i,ss,t,at,g,fi=.25,fo=.6):
     f=[x for x in glob.glob(f'{WK}/src/gp/{i:03d}_*') if x.endswith('.mp4')][0];x=flt(load(f,ss,t),140,'hp');put(amb,fade(lvl(x,g),fi,fo),at)
-nat(158,16.6,3.0,b(4)+.4,-34);nat(251,1.3,3.4,b(12,2)-.3,-19);nat(64,6.6,2.2,b(28,1)-.3,-24);nat(153,3.6,3.4,b(28,2.6),-19,.5,.35)
+nat(158,16.6,3.0,b(4)+.4,-34);nat(251,1.3,3.4,b(12,2)-.3,-19);nat(153,4.36,2.64,b(28,3.74),-19,.5,.35)          # the cheer rises just before its shot
 nat(230,13.0,3.2,b(6)+.4,-30,.4,.8);nat(63,20.0,3.0,b(31)-.1,-36,.5,1.0)
 # --- effects
 def tone(f0,f1,d,dec,g=1):

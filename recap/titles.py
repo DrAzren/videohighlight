@@ -15,6 +15,8 @@ def shade(t0,t1,y0=1000,op=.78,fi=.5,fo=.5):
     q=el(t0,t1,'shade','',f'top:{y0}px;height:{1920-y0}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
 def halo(t0,t1,yc,h=620,op=.92,fi=.4,fo=.15):
     q=el(t0,t1,'halo','',f'top:{yc-h//2}px;height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
+def topshade(t0,t1,h=760,op=.8,fi=.25,fo=.2):
+    q=el(t0,t1,'topshade','',f'height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
 def title(t0,t1,lines,size,y,cls='',st=.07,out=.35,align='left',lh=1.0,ls='-0.01em',track=True):
     size=min(size,FIT.get('|'.join(lines),size))
     inner=''.join(f'<div class="ln">{words(l)}</div>' for l in lines)
@@ -58,8 +60,8 @@ title(b(9)+.2,b(10)-.05,['WHITECOAT','PBAKL 2026'],108,1256,out=.2)
 title(b(11)+.08,b(12)-.06,['BECAME A','BESTSELLER.'],92,1300,'gold',out=.18)
 label(b(11,2)+.1,b(12)-.06,'NO. 1, TOP 10 BESTSELLER PBAKL',1498,'',out=.15)
 # ---- ACT 3
-shade(b(12,2),b(13),950,.80,.25,.2)
-title(b(12,2)+.04,b(13)-.03,['REACHING','THE NEXT','GENERATION.'],104,1080,st=.06,out=.15)
+topshade(b(12,2),b(13),700,.84)          # at the top, clear of the students' faces
+title(b(12,2)+.04,b(13)-.03,['REACHING','THE NEXT','GENERATION.'],104,236,st=.06,out=.15)
 shade(b(13),b(14,1),920,.92,.25,.2)
 label(b(13)+.08,b(13,2)-.02,'PROGRAM SANTUN PELAJAR',1222,'goldl big',out=.15)
 title(b(13)+.16,b(13,2)-.02,['ASTRO GEMPAK','× MEKDI'],88,1290,st=.05,out=.15)
@@ -78,9 +80,9 @@ title(b(17)+.1,b(18)-.03,['15 INVITATIONS.','ONE SHARED','MISSION.'],92,1130,out
 for q0,T0,L in((0,b(19),['RESET · RTM','SELAMAT PAGI MALAYSIA · RTM','AWANI PAGI · ASTRO AWANI']),(1,b(20),['PODCAST SIRAP LIMAU','RUANG JIWA · UKM','FAIL MAHKAMAH · TV3'])):
     for k,t in enumerate(L):
         q=el(T0+.12+k*.16,T0+8/3-.03,'chip',f'<i></i><span>{t}</span>',f'top:{k*642+540}px');J.append(f"chip('{q}',{T0+.12+k*.16:.3f});")
-shade(b(21),b(22),950,.86,.25,.12)
-title(b(21)+.1,b(22)-.03,['BREAKING','THE SILENCE.'],88,1080,st=.06,out=.15)
-title(b(21)+1.1,b(22)-.03,['CHANGING THE','CONVERSATION.'],88,1278,'gold',st=.06,out=.15)
+shade(b(21),b(22),1300,.90,.25,.12)          # low, below the camera and the two men
+title(b(21)+.1,b(22)-.03,['BREAKING THE SILENCE.'],70,1442,st=.06,out=.15)
+title(b(21)+1.1,b(22)-.03,['CHANGING THE CONVERSATION.'],58,1520,'gold',st=.06,out=.15)
 # ---- ACT 5
 shade(b(22),b(30),960,.88,.2,.05)
 prev=None;run=[]
@@ -95,7 +97,7 @@ for L,a,z in run:
     q=el(a+.02,z,'org',f'<i></i><div class="o" style="font-size:{size}px">{t}</div>'+(f'<div class="os">{sub}</div>' if sub else ''));J.append(f"org('{q}',{a+.02:.3f},{z:.3f});")
 title(b(22)+.1,b(23)-.05,['ONE MESSAGE.'],92,1205,st=.1,out=.2)
 title(b(24)+.1,b(25)-.05,['MANY PLATFORMS.'],82,1220,'gold',st=.1,out=.2)
-title(b(28,1)+.05,b(30)-.03,['COUNTLESS','CONNECTIONS.'],104,1180,'gold',st=.12,out=.08)
+title(b(29,.5)+.05,b(30)-.03,['COUNTLESS','CONNECTIONS.'],104,1180,'gold',st=.12,out=.08)
 # ---- pivot
 shade(b(30),b(32),820,.86,.8,.5)
 title(b(30)+.5,b(31)-.02,['IT WAS NEVER JUST','ABOUT THE STAGE.'],76,1190,st=.08,out=.35)

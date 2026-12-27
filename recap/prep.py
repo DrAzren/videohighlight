@@ -48,12 +48,25 @@ def layers(f,o,cx,sc):
     for n,i in(('bg',bg),('fg',fg)):
         t=f'{o}_{n}.png';cv2.imwrite(t,np.clip(i,0,255).astype(np.uint8));subprocess.run(['ffmpeg','-v','error','-y','-i',t,'-vf',f'format=gbrp,lut3d={G}/look.cube:interp=tetrahedral,format=rgb24',f'{o}_{n}2.png'],check=True)
     i=cv2.imread(f'{o}_fg2.png');cv2.imwrite(f'{o}_fg.png',np.dstack([i,(np.clip(al,0,1)*255).astype(np.uint8)]));os.replace(f'{o}_bg2.png',f'{o}_bg.png');os.remove(f'{o}_fg2.png')
+def wipe(f,o,t,n,box):
+    # takes a printed line of dark blue text off a bright screen: only the letters change (they take the clean screen dy px above them), never a person in front of it
+    import cv2
+    p=probe(f);x,y,w,h,dy=box;R=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{t:.3f}','-t',f'{n:.3f}','-i',f,'-an','-vf','fps=30,format=bgr24','-f','rawvideo','-'],stdout=subprocess.PIPE)
+    T=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f"{p['w']}x{p['h']}",'-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','ultrafast','-qp','0','-g','15',o],stdin=subprocess.PIPE)
+    K=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k))
+    while 1:
+        b=R.stdout.read(p['w']*p['h']*3)
+        if len(b)<p['w']*p['h']*3:break
+        a=np.frombuffer(b,np.uint8).reshape(p['h'],p['w'],3).copy();c=a[y:y+h,x:x+w].astype(np.float32);d=cv2.GaussianBlur(c,(0,0),1.0);L=d@np.float32([.07,.72,.21]);q=d[...,0]-d[...,2]
+        man=cv2.morphologyEx(((L<188)&(q<16)).astype(np.uint8),cv2.MORPH_OPEN,K(9));_,l_,st,_=cv2.connectedComponentsWithStats(man);man=np.isin(l_,[k for k in range(1,len(st)) if st[k,4]>900])&(cv2.dilate((q>30).astype(np.uint8),K(3))==0);man=man.astype(np.uint8);txt=cv2.dilate(((L<178)&(q>20)&(man==0)).astype(np.uint8),K(9))
+        al=(np.clip(cv2.GaussianBlur(txt.astype(np.float32),(0,0),1.4)*1.7,0,1)*(1-man))[...,None];a[y:y+h,x:x+w]=np.clip(a[y-dy:y-dy+h,x:x+w]*al+c*(1-al)+.5,0,255).astype(np.uint8);T.stdin.write(a.tobytes())
+    T.stdin.close();T.wait()
 def make(s):
     f=path(s['src']);o=f"{OUT}/{s['out']}.mp4"
     if s.get('poster'):return s['id'],'poster'
     if s.get('layers'):layers(f,f"{OUT}/{s['out']}",*s['layers']);return s['id'],'layers'
     if s.get('card'):card(f,f"{OUT}/{s['out']}.jpg",*s['card']);return s['id'],'card'
-    key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|({'sr':s['sr']} if s.get('sr') else {})|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
+    key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|({'sr':s['sr']} if s.get('sr') else {})|({'wipe':s['wipe']} if s.get('wipe') else {})|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
     if os.path.exists(o) and os.path.exists(o+'.key') and open(o+'.key').read()==key:return s['id'],'cached'
     if s.get('still'):
         from PIL import Image,ImageOps
@@ -61,6 +74,7 @@ def make(s):
         src=['-loop','1','-framerate','60','-t','0.1','-i',f];n=0.1
     else:
         p=probe(f);n=min((s['t1']-s['t0'])*s['sp']+(.4 if s.get('sr') else TAIL)*max(s['sp'],.6),p['dur']-s['inp']-.02);src=['-ss',f"{s['inp']:.3f}",'-t',f'{n:.3f}','-i',f]
+        if s.get('wipe'):f2=f"{OUT}/{s['out']}_wipe.mp4";wipe(f,f2,s['inp'],n,s['wipe']);f=f2;s=dict(s,inp=0.0);src=['-t',f'{n:.3f}','-i',f];p=probe(f)
     ar=s['w']/s['h'];cw=min(p['w'],p['h']*ar)/s['zb'];ch=cw/ar
     x=min(max(s['cx']*p['w']-cw/2,0),p['w']-cw);y=min(max(s['cy']*p['h']-ch/2,0),p['h']-ch)
     crop=f"crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)//2*2}:{int(y)//2*2}"

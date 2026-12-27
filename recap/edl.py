@@ -6,6 +6,7 @@ cx, cy: crop centre in the source frame (0..1). zb: crop tightness (1 = full 9:1
 tr: transition into the shot (name, seconds). g: exposure trim. mi: motion-interpolate a 30 fps source. still: a photo, pushed in.
 sink: fade the bottom to black between these heights (covers a caption burned into the source).
 sr: enhance locally from this input width. poster: (face x, face y, final zoom).
+wipe: (x, y, w, h, dy) in source pixels, a printed date to paint out with the clean screen dy px above it.
 layers: a photo split into people and a softened backdrop (people's centre x in the source, scale).
 """
 BEAT = 2 / 3
@@ -42,7 +43,7 @@ s('a2_reader', EX+'reader.png', b(8, 2), b(9), 0, zb=1.22, cx=.52, cy=.60, z=(1.
 s('a2_seat', 291, b(9), b(9, 2), 2.86, sp=.5, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.03), tr=('page', .5))          # reader in black, seated for an autograph
 s('a2_seat2', 290, b(9, 2), b(10), 6.35, sp=1.0, zb=1.05, cx=.45, cy=.5, z=(1.0, 1.05), tr=('xf', .25))
 s('a2_meet', 51, b(10), b(10, 1.5), .02, sp=.95, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .45), seed=18)
-s('a2_crowd', 54, b(10, 1.5), b(10, 3), 1.75, sp=1.0, zb=1.35, cx=.58, cy=.56, z=(1.0, 1.05), tr=('whip', .2))
+s('a2_talk', 55, b(10, 1.5), b(10, 3), 27.45, sp=1.0, zb=1.08, cx=.52, cy=.47, z=(1.0, 1.05), tr=('whip', .2))          # being filmed at the PBAKL booth, speaking, hand moving
 s('a2_sign', 53, b(10, 3), b(11), .5, sp=.9, zb=1.1, cy=.55, z=(1.0, 1.05), tr=('xf', .2))
 s('a2_shiha', EX+'shiha.png', b(11), b(11, 2), 0, z=(1.0, 1.04), tr=('xf', .3), card=(0.0, 1.0, 310))          # Shiha Zikir with his book, both books whole
 s('a2_top', 'src/gp/046_20260602.jpg', b(11, 2), b(12), 0, z=(1.0, 1.02), tr=('page', .5), card=(0.0, 1.0, 86))          # the whole Top 10
@@ -74,41 +75,40 @@ s('a4_m2', 124, b(18, 1), b(18, 2), 5.74, sp=1.0, zb=1.6, cx=.487, cy=.39, z=(1.
 s('a4_m3', 103, b(18, 2), b(18, 3), 15.10, sp=1.0, zb=2.10, cx=.392, cy=.441, z=(1.0, 1.05), tr=('punch', .2), sr=540)          # in focus, speaking, face clear
 s('a4_m4', 272, b(18, 3), b(19), 3.2, zb=1.35, cx=.42, cy=.42, tr=('whip', .16))
 SPLIT = [
-    dict(t0=b(19), t1=b(20), bands=[(84, 25.0, .45, .42, 1.0), (91, 1.8, .5, .52, 1.0), (279, 9.5, .46, .60, 1.0)]),
-    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (39, 26.67, .5, .5536, 1.0, .41)])]          # sixth value: speed; Fail Mahkamah: he speaks, the crew's camera recording behind him
+    dict(t0=b(19), t1=b(20), bands=[(81, 34.95, .486, .529, 1.35), (293, 30.9, .30, .406, 1.2), (279, 9.5, .46, .60, 1.0)]),
+    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (41, 14.65, .54, .70, 1.12)])]          # an optional sixth value sets the speed. Selamat Pagi Malaysia and Fail Mahkamah: speaking, hands moving
 s('a4_sp1', None, b(19), b(20), 0, split=0)
 s('a4_sp2', None, b(20), b(21), 0, split=1)
-s('a4_walk', 81, b(21), b(22), 18.72, sp=1.9, zb=1.12, cx=.55, cy=.55, z=(1.0, 1.08), tr=('flash', .3))
+s('a4_speak', 84, b(21), b(22), 50.65, sp=1.0, zb=1.10, cx=.545, cy=.546, z=(1.0, 1.03), tr=('flash', .3))          # RESET: he is the one speaking; both men and the camera stay clear of the title
 
 # ---------------------------------------------------------------- ACT 5  beyond the stage
 def beat5(id, src, n, inp, length=1, label=None, **k):
     s('a5_' + id, src, b(22, n), b(22, n + length), inp, label=label, **k)
 P, WH, C = ('punch', .16), ('whip', .16), ('cut', 0)
-beat5('megah',   4,  0,  .15, 2, 'SMK ALAM MEGAH|Shah Alam', sp=1.35, z=(1.0, 1.0), tr=('flash', .3))
+beat5('megah',   6,  0, 8.60, 2, 'SMK ALAM MEGAH|Shah Alam', sp=1.0, zb=1.5, cx=.55, cy=.40, z=(1.0, 1.03), tr=('flash', .3))          # speaking on the school stage
 beat5('smnyih', 198, 2, 6.6, 1, 'SK SEMENYIH|', zb=1.25, cx=.55, cy=.5, tr=P)
-beat5('kvk',     1,  3,  .7, 1, 'KOLEJ VOKASIONAL KAJANG|', sp=2.2, tr=WH)
+beat5('kvk',     3,  3, 8.25, 1, 'KOLEJ VOKASIONAL KAJANG|', sp=1.2, zb=1.35, cx=.52, cy=.58, z=(1.0, 1.03), tr=WH)          # asking a student a question
 beat5('tkc',   194,  4, 3.3, 1, 'KOLEJ TUNKU KURSHIAH|', zb=1.25, cx=.5, cy=.42, tr=P)
-beat5('uis',    12,  5,  .2, 1, 'UNIVERSITI ISLAM SELANGOR|', zb=1.5, cy=.62, z=(1.12, 1.0))
-beat5('gmi',   208,  6, 7.4, 1, 'GERMAN-MALAYSIAN INSTITUTE|', zb=1.45, cx=.5, cy=.45, tr=WH)
-beat5('gmi2',  205,  7, 6.2, 1, 'GERMAN-MALAYSIAN INSTITUTE|', zb=1.2, cy=.6)
-beat5('kpt',   228,  8, 6.0, 2, 'KEMENTERIAN PENDIDIKAN TINGGI|', zb=1.3, cx=.52, cy=.42, z=(1.0, 1.1), tr=('flash', .4))
+beat5('uis',     9,  5, 37.05, 1, 'UNIVERSITI ISLAM SELANGOR|', sp=1.2, zb=1.5, cx=.47, cy=.606, z=(1.0, 1.04))          # seated on stage, hand moving
+beat5('gmi',   207,  6,  .0, 2, 'GERMAN-MALAYSIAN INSTITUTE|', sp=1.0, zb=1.6, cx=.47, cy=.536, z=(1.0, 1.03), tr=WH)          # on stage, arm swinging to the left
+beat5('kpt',   228,  8,  .05, 2, 'KEMENTERIAN PENDIDIKAN TINGGI|', zb=1.3, cx=.42, cy=.42, z=(1.0, 1.05), tr=('flash', .4))          # speaking, both hands moving
 beat5('posco',  37, 10, 9.0, 1, 'POSCO MALAYSIA|', zb=1.2, cy=.55, tr=P)
 beat5('petro', 268, 11, 13.8, 1, 'PETRONAS|Pengerang', zb=1.2, cx=.5, cy=.5, tr=WH)
 beat5('mahb',  221, 12, 6.2, 1, 'MALAYSIA AIRPORTS|', zb=1.5, cx=.5, cy=.42, tr=P)
 beat5('uthm',  151, 13, 14.2, 1, 'UTHM PAGOH|', zb=1.3, cx=.5, cy=.48)
 beat5('uitm',  264, 14, 5.8, 1, 'UiTM SHAH ALAM|', zb=1.6, cx=.52, cy=.52, tr=WH)
 beat5('mbpj',   87, 15, 8.9, 1, 'MBPJ WARGA EMAS|', zb=1.15, cy=.55, tr=P)
-beat5('jakim', 142, 16, 7.2, 2, 'JAKIM|', sp=1.0, zb=1.15, cx=.5, cy=.45, tr=('flash', .3))
+beat5('jakim', 143, 16, 10.2, 2, 'JAKIM|', sp=.8, zb=1.10, cx=.46, cy=.50, z=(1.0, 1.02), tr=('flash', .3))          # speaking beside his fellow panellist, both in frame
 beat5('muar',  137, 18, 14.6, 1, 'PEJABAT KADI DAERAH MUAR|', zb=1.7, cx=.55, cy=.48, tr=P)
-beat5('ledang',184, 19, 6.8, 1, 'KOLEJ KOMUNITI LEDANG|', zb=1.5, cx=.6, cy=.52)
+beat5('ledang',183, 19, 3.2, 1, 'KOLEJ KOMUNITI LEDANG|', sp=1.2, zb=1.65, cx=.58, cy=.649, z=(1.0, 1.04))          # speaking, hand moving
 beat5('lepak',  19, 20, 2.6, 1, 'LEPAK DAN LUAH|', zb=1.35, cx=.45, cy=.45, tr=WH)
-beat5('usim',  233, 21, 3.0, 1, 'USIM BOOK FAIR|', zb=1.7, cx=.42, cy=.5, tr=P)
-beat5('picca',  74, 22, .975, 1, 'PICCA|', sp=.20, flow=1, z=(1.0, 1.04), tr=('flash', .25))          # the picture being taken: his face and both students' faces clear, all smiling
+beat5('usim',  234, 21, .45, 1, 'USIM BOOK FAIR|', sp=1.2, zb=1.35, cx=.63, cy=.579, z=(1.0, 1.03), tr=P)          # speaking, hand moving, the moderator beside him
+beat5('picca', 300, 22, 4.90, 1, 'PICCA|', sp=.7, zb=1.55, cx=.544, cy=.546, z=(1.0, 1.04), tr=('flash', .25))          # a student takes his picture with another student, both smiling
 beat5('bacc',   62, 23, 2.0, 1, 'BACC|', zb=1.2, cx=.6, cy=.45)
 beat5('smit',   31, 24, 21.5, 1, 'SMIT PUTRAJAYA|', zb=1.05, cy=.4, tr=P)
-beat5('crowd1', 64, 25, 7.6, 1, None, zb=1.35, cy=.4)
-beat5('crowd2', 67, 26, 2.6, 1, None, zb=1.15, cy=.62, tr=P)
-beat5('crowd3', 222, 27, 5.4, 1.5, None, sp=1.6, zb=1.7, cy=.62, tr=WH)
+beat5('karnival', 210, 25, 1.40, 1, 'KARNIVAL CITRA PENULIS|', sp=1.1, zb=1.10, cx=.545, cy=.475, z=(1.0, 1.03), wipe=(0, 750, 424, 68, 34))          # on stage about his book, hand moving; the date on the screen is painted out
+beat5('era',   301, 26, 15.15, 1, 'ERA SARAWAK|', sp=1.2, zb=1.35, cx=.463, cy=.615, z=(1.0, 1.04), tr=P)
+beat5('ml',    108, 27, 6.18, 1.5, 'ML STUDIOS|', sp=1.0, z=(1.0, 1.05), tr=WH)
 beat5('cheer', 153, 28.5, 4.15, 3.5, None, sp=.95, zb=1.0, cy=.55, z=(1.0, 1.1), tr=('flash', .35))
 
 # ---------------------------------------------------------------- pivot + ACT 6  finale
