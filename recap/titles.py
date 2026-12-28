@@ -107,7 +107,7 @@ title(b(31)+.3,b(32)+.1,['IT WAS ALWAYS','ABOUT THE PEOPLE.'],80,1190,'gold',st=
 shade(b(32)+.2,b(34)+.2,880,.88,.6,.5)
 serif(b(32)+.5,b(33)-.05,['Behind every talk…'],98,1400,st=.14)          # below his hands
 serif(b(33)+.15,b(34),['…there is a life','worth reaching.'],98,1190,st=.12)
-shade(b(34)+.2,b(36),900,.88,.6,.5)
+shade(b(35)+.05,b(36),900,.88,.55,.5)          # none over the Fail Mahkamah shot: its floor is dark enough, and the camera monitors stay bright
 serif(b(34)+.7,b(36)-.25,['Anda tidak','keseorangan.'],104,1180,'You are not alone.',st=.2)
 shade(b(36),b(38)+.2,900,.88,.6,.5)
 title(b(36)+.2,b(37)-.05,['MENTAL HEALTH IS','NOT JUST A','CONVERSATION.'],82,1130,st=.07)

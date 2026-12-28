@@ -1,7 +1,8 @@
 """Builds the prepared stills in work/src/ex/ (run before prep.py).
 couple: the photo with its real backdrop, continued above the frame edge from the event video; only the printed date line is painted out.
 gift, royal, shiha, poster: cropped and enhanced locally (enhance.py), with part of the original kept.
-nissa: the clinic team photo, turned upright and centred."""
+nissa: the clinic team photo, turned upright and centred.
+kurta: a photo with a fellow speaker, as a slow push-in with real depth."""
 import os,sys,glob,subprocess
 import numpy as np,cv2
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);WK=os.path.join(HERE,'..','work');X=f'{WK}/src/ex';os.makedirs(X,exist_ok=True)
@@ -68,9 +69,20 @@ def nissa():
     """The clinic team at their booth: turned upright (the phone was tilted five degrees) and cropped so the booth and the five people sit in the middle."""
     a=rd(303);H,W=a.shape[:2];r=cv2.warpAffine(a,cv2.getRotationMatrix2D((W/2,H/2),-4.95,1.0),(W,H),flags=cv2.INTER_CUBIC);k=W/700;w=604*k;h=w*16/9;x=346*k-w/2;y=1199*k-h
     cv2.imwrite(f'{X}/nissa.png',cv2.resize(r[int(y):int(y+h),int(x):int(x+w)],(1620,2880),interpolation=cv2.INTER_AREA))
+def kurta():
+    """With a fellow speaker, both in kurta: a slow push-in with real depth. The two men, and the ground towards their feet, travel slightly more
+    than the car park behind them; everyone keeps one constant depth, so nobody is stretched."""
+    a=rd(181);h,w=a.shape[:2];k=h*9/16;x=int(.489*w-k/2);W,H=1296,2304;a=cv2.resize(a[:,x:int(x+k)],(W,H),interpolation=cv2.INTER_AREA);s=W/1080
+    D=cv2.morphologyEx((people(a)>.5).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((25,25),np.uint8));D=cv2.GaussianBlur(cv2.dilate(D,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(181,181))).astype(np.float32),(0,0),48)          # the change of depth falls on the background, outside every outline, and is wide enough to keep its straight lines straight
+    yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32);cx,cy=540.,600.;d=np.maximum(cv2.resize(D,(1080,1920)),np.clip((yy/1920-.46)/.5,0,1));N=126
+    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-qp','4',f'{X}/kurta.mp4'],stdin=subprocess.PIPE)
+    for n in range(N):
+        p=n/101;z=1.015+.042*p+.013*p*d;q=8*(p-.5);mx=(cx+(xx-cx)/z-q*(.3+.7*d))*s;my=(cy+(yy-cy)/z)*s
+        e.stdin.write(cv2.remap(a,mx,my,cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE).tobytes())
+    e.stdin.close();e.wait();return D
 def books():
     for n,k,cx,cw in(('fuad',282,.485,1440),('iddin',252,.517,3213),('keanu',259,.475,3213),('fikry',283,.405,1440)):
         a=rd(k);h,w=a.shape[:2];x=int(min(max(cx*w-cw/2,0),w-cw));cv2.imwrite(f'{X}/book_{n}.png',cv2.resize(a[:,x:x+cw],(1296,2304),interpolation=cv2.INTER_AREA if cw>1500 else cv2.INTER_LANCZOS4))
 if __name__=='__main__':
-    what=sys.argv[1:] or ['couple','gift','royal','shiha','reader','poster','nissa','books']
+    what=sys.argv[1:] or ['couple','gift','royal','shiha','reader','poster','nissa','kurta','books']
     for k in what:globals()[k]();print(k,'ok',flush=True)
