@@ -25,7 +25,7 @@ def items():
         yield dict(id=f'w{k:02d}',out=f'w{k:02d}',src=src,inp=inp,sp=1.0,cx=cx,cy=cy,zb=zb,w=352,h=376,t0=0,t1=3.4,z=(1,1))
     for q,sp in enumerate(edl.SPLIT):
         for k,(src,inp,cx,cy,zb,*v) in enumerate(sp['bands']):
-            yield dict(id=f's{q}{k}',out=f's{q}{k}',src=src,inp=inp,sp=v[0] if v else 1.0,cx=cx,cy=cy,zb=zb,w=1080,h=636,t0=sp['t0'],t1=sp['t1'],z=(1,1))
+            yield dict(id=f's{q}{k}',out=f's{q}{k}',src=src,inp=inp,sp=v[0] if v else 1.0,cx=cx,cy=cy,zb=zb,w=1080,h=636,t0=sp['t0'],t1=sp['t1'],z=(1,1),**({'sr':v[1]} if len(v)>1 else {}))
 def card(f,o,y0,y1,top=None):
     # a framed still over its own blurred background, drawn at 2x so the push stays sharp
     from PIL import Image,ImageOps,ImageFilter,ImageEnhance

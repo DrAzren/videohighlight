@@ -5,7 +5,7 @@ Rebuild order (source media goes in `../work/src`, which is not in git):
 | Step | Command | Output |
 |---|---|---|
 | 1 | `python3 luts.py` | colour tables in `grade/` |
-| 2 | `python3 extras.py` | prepared stills in `../work/src/ex`: real backdrop, sharpened photos, poster, and the Selamat Pagi Malaysia photo as a slow camera move |
+| 2 | `python3 extras.py` | prepared stills in `../work/src/ex`: real backdrop, sharpened photos, poster, and the clinic team photo, turned upright and centred |
 | 3 | `python3 prep.py [shot ids]` | cut, reframed and graded shots in `../work/shots` |
 | 4 | `python3 matte.py --mask` | opening shot cleaned, cut-out for "2026." |
 | 5 | `python3 titles.py && ./rt.sh` | HyperFrames titles, transparent `../work/titles.mov` |

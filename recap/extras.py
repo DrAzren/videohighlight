@@ -1,6 +1,7 @@
 """Builds the prepared stills in work/src/ex/ (run before prep.py).
 couple: the photo with its real backdrop, continued above the frame edge from the event video; only the printed date line is painted out.
-gift, royal, shiha, poster: cropped and enhanced locally (enhance.py), with part of the original kept."""
+gift, royal, shiha, poster: cropped and enhanced locally (enhance.py), with part of the original kept.
+nissa: the clinic team photo, turned upright and centred."""
 import os,sys,glob,subprocess
 import numpy as np,cv2
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);WK=os.path.join(HERE,'..','work');X=f'{WK}/src/ex';os.makedirs(X,exist_ok=True)
@@ -63,22 +64,13 @@ def shiha():
     cv2.imwrite(f'{X}/shiha.png',enh(a,.25,out=(w*2,990*2)))
 def reader():a=rd(292);cv2.imwrite(f'{X}/reader.png',a)
 def poster():a=rd(245)[:1229];cv2.imwrite(f'{X}/poster.png',enh(a,.15,dn=1.0))         # the strip with the date is cut off
-def spm():
-    """Selamat Pagi Malaysia tile: RTM's own photograph of all four on set while he speaks, as a slow camera move with real depth.
-    People and furniture travel slightly more than the screen behind them; everyone keeps one constant depth, so nobody is stretched."""
-    a=cv2.imread(f'{WK}/src/drive/ZCK_1919.jpg');k=a.shape[1]/1500;w0=1110*k;a=a[int(328*k):int(328*k+w0*636/1080),int(262*k):int(262*k+w0)];W,H=1296,763;a=cv2.resize(a,(W,H),interpolation=cv2.INTER_AREA);s=W/1080
-    m=(people(a)>.5).astype(np.uint8);m[int(339*s):]=1          # near: the four people, the furniture and the floor. far: the screen
-    for q in(((134,242),(111,255),(96,313),(73,346),(214,346),(191,303),(180,267),(163,244)),((354,221),(415,221),(419,293),(459,346),(291,346),(314,303),(352,286)),((522,303),(552,303),(554,346),(520,346)),((27,324),(88,324),(88,346),(27,346)),((214,346),(232,314),(314,311),(314,346)),((638,346),(658,330),(734,330),(982,341),(982,346))):cv2.fillPoly(m,[np.int32([[x*s,y*s] for x,y in q])],1)
-    D=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((25,25),np.uint8));D=cv2.GaussianBlur(cv2.dilate(D,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(35,35))).astype(np.float32),(0,0),9)          # the change of depth falls on the screen, outside every outline
-    yy,xx=np.mgrid[0:636,0:1080].astype(np.float32);cx,cy=514.,330.;d=cv2.resize(D,(1080,636));N=126
-    e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x636','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-qp','4',f'{X}/spm.mp4'],stdin=subprocess.PIPE)
-    for n in range(N):
-        p=n/80;z=1+.030*p+.024*p*d;q=9*(p-.5);mx=(cx+(xx-cx)/z-q*(.35+.65*d))*s;my=(cy+(yy-cy)/z)*s          # push in, with a slight drift to the side
-        e.stdin.write(cv2.remap(a,mx,my,cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE).tobytes())
-    e.stdin.close();e.wait()
+def nissa():
+    """The clinic team at their booth: turned upright (the phone was tilted five degrees) and cropped so the booth and the five people sit in the middle."""
+    a=rd(303);H,W=a.shape[:2];r=cv2.warpAffine(a,cv2.getRotationMatrix2D((W/2,H/2),-4.95,1.0),(W,H),flags=cv2.INTER_CUBIC);k=W/700;w=604*k;h=w*16/9;x=346*k-w/2;y=1199*k-h
+    cv2.imwrite(f'{X}/nissa.png',cv2.resize(r[int(y):int(y+h),int(x):int(x+w)],(1620,2880),interpolation=cv2.INTER_AREA))
 def books():
     for n,k,cx,cw in(('fuad',282,.485,1440),('iddin',252,.517,3213),('keanu',259,.475,3213),('fikry',283,.405,1440)):
         a=rd(k);h,w=a.shape[:2];x=int(min(max(cx*w-cw/2,0),w-cw));cv2.imwrite(f'{X}/book_{n}.png',cv2.resize(a[:,x:x+cw],(1296,2304),interpolation=cv2.INTER_AREA if cw>1500 else cv2.INTER_LANCZOS4))
 if __name__=='__main__':
-    what=sys.argv[1:] or ['couple','gift','royal','shiha','reader','poster','spm','books']
+    what=sys.argv[1:] or ['couple','gift','royal','shiha','reader','poster','nissa','books']
     for k in what:globals()[k]();print(k,'ok',flush=True)

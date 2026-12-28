@@ -5,7 +5,7 @@ src: album index (int) -> work/src/gp/NNN_*, or a path under work/. inp: source 
 cx, cy: crop centre in the source frame (0..1). zb: crop tightness (1 = full 9:16 cover). z: (start, end) push.
 tr: transition into the shot (name, seconds). g: exposure trim. mi: motion-interpolate a 30 fps source. still: a photo, pushed in.
 sink: fade the bottom to black between these heights (covers a caption burned into the source).
-sr: enhance locally from this input width. poster: (face x, face y, final zoom).
+sr: enhance locally from this input width. even: show every recorded frame once (sp=.5, 60 fps phone clips). poster: (face x, face y, final zoom).
 wipe: (x, y, w, h, dy) in source pixels, a printed date to paint out with the clean screen dy px above it.
 layers: a photo split into people and a softened backdrop (people's centre x in the source, scale).
 """
@@ -58,7 +58,7 @@ s('a3_b2', EX+'book_iddin.png', b(14, 2), b(14, 3), 0, z=(1.0, 1.03), tr=('punch
 s('a3_b3', EX+'book_keanu.png', b(14, 3), b(15), 0, z=(1.0, 1.05), tr=('punch', .2), still=1)
 s('a3_b4', EX+'book_fikry.png', b(15), b(15, 1), 0, z=(1.0, 1.05), tr=('punch', .2), still=1)
 s('a3_keanu', 258, b(15, 1), b(15, 2.5), 4.74, sp=1.0, zb=1.52, cx=.668, cy=.50, z=(1.0, 1.04), tr=('whip', .2), sr=480)          # Keanu Azman speaking
-s('a3_group', 246, b(15, 2.5), b(16), .02, sp=.95, zb=1.65, cx=.585, cy=.493, z=(1.0, 1.10), tr=('xf', .2), sr=480)          # Keanu Azman shaking his hand on stage
+s('a4_ustaz', 181, b(15, 2.5), b(16), 0, cx=.489, cy=.5, z=(1.0, 1.05), tr=('xf', .2), still=1)          # standing with a fellow speaker in a green kurta, before the TV Al-Hijrah wall
 
 # ---------------------------------------------------------------- ACT 4  media
 # wall: one tile per TV Al-Hijrah visit. In the fourth row the wide shot and the camera monitor put his face between the number and the label, so the title covers no face. (src, inp, cx, cy, zb)
@@ -75,8 +75,8 @@ s('a4_m2', 124, b(18, 1), b(18, 2), 5.74, sp=1.0, zb=1.6, cx=.487, cy=.39, z=(1.
 s('a4_m3', 103, b(18, 2), b(18, 3), 15.10, sp=1.0, zb=2.10, cx=.392, cy=.441, z=(1.0, 1.05), tr=('punch', .2), sr=540)          # in focus, speaking, face clear
 s('a4_m4', 272, b(18, 3), b(19), 3.2, zb=1.35, cx=.42, cy=.42, tr=('whip', .16))
 SPLIT = [
-    dict(t0=b(19), t1=b(20), bands=[(81, 34.95, .486, .529, 1.35), (EX+'spm.mp4', 0, .5, .5, 1.0), (279, 9.5, .46, .60, 1.0)]),
-    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (41, 14.65, .54, .70, 1.12)])]          # an optional sixth value sets the speed. Selamat Pagi Malaysia: seated and speaking, with the second panellist and both hosts (RTM's photograph, see extras.spm). Fail Mahkamah: speaking, hands moving
+    dict(t0=b(19), t1=b(20), bands=[(81, 34.95, .486, .529, 1.35), (305, 47.6, .486, .507, 1.667, 1.0, 648), (279, 9.5, .46, .60, 1.0)]),
+    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (41, 14.65, .54, .70, 1.12)])]          # an optional sixth value sets the speed, a seventh enhances from that width. Selamat Pagi Malaysia: seated and speaking, hands moving, with the second panellist and both hosts, filmed from the studio audience. Fail Mahkamah: speaking, hands moving
 s('a4_sp1', None, b(19), b(20), 0, split=0)
 s('a4_sp2', None, b(20), b(21), 0, split=1)
 s('a4_speak', 84, b(21), b(22), 50.65, sp=1.0, zb=1.10, cx=.545, cy=.546, z=(1.0, 1.03), tr=('flash', .3))          # RESET: he is the one speaking; both men and the camera stay clear of the title
@@ -104,7 +104,7 @@ beat5('ledang',183, 19, 3.2, 1, 'KOLEJ KOMUNITI LEDANG|', sp=1.2, zb=1.65, cx=.5
 beat5('lepak',  19, 20, 2.6, 1, 'LEPAK DAN LUAH|', zb=1.35, cx=.45, cy=.45, tr=WH)
 beat5('usim',  234, 21, .45, 1, 'USIM BOOK FAIR|', sp=1.2, zb=1.35, cx=.63, cy=.579, z=(1.0, 1.03), tr=P)          # speaking, hand moving, the moderator beside him
 beat5('picca', 300, 22, 4.90, 1, 'PICCA|', sp=.7, zb=1.55, cx=.544, cy=.546, z=(1.0, 1.04), tr=('flash', .25))          # a student takes his picture with another student, both smiling
-beat5('bacc',   62, 23, 2.0, 1, 'BACC|', zb=1.2, cx=.6, cy=.45)
+beat5('bacc', EX+'nissa.png', 23, 0, 1, 'BACC|', z=(1.0, 1.04), still=1)          # the clinic team at their booth, straightened and centred
 beat5('smit',   31, 24, 21.5, 1, 'SMIT PUTRAJAYA|', zb=1.05, cy=.4, tr=P)
 beat5('karnival', 210, 25, 1.40, 1, 'KARNIVAL CITRA PENULIS|', sp=1.1, zb=1.10, cx=.545, cy=.475, z=(1.0, 1.03), wipe=(0, 750, 424, 68, 34))          # on stage about his book, hand moving; the date on the screen is painted out
 beat5('era',   301, 26, 15.15, 1, 'ERA SARAWAK|', sp=1.2, zb=1.35, cx=.463, cy=.615, z=(1.0, 1.04), tr=P)
@@ -114,12 +114,12 @@ beat5('cheer', 153, 28.5, 4.15, 3.5, None, sp=.95, zb=1.0, cy=.55, z=(1.0, 1.1),
 # ---------------------------------------------------------------- pivot + ACT 6  finale
 s('p_back', 295, b(30), b(31), .25, sp=.5, even=1, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.05), tr=('dip', .8), g=.86)          # he pins the microphone and straightens the scarf on another guest, backstage at TV Al-Hijrah
 s('p_meet', 63, b(31), b(32), 21.7, sp=.5, zb=1.18, cx=.55, cy=.55, z=(1.0, 1.06), tr=('xf', .8))
-s('a6_step', 266, b(32), b(33), 24.3, sp=.6, zb=1.05, cx=.55, cy=.45, z=(1.0, 1.07), tr=('leak', .8), seed=65)
+s('a6_step', 281, b(32), b(33), 11.30, sp=.6, zb=1.5, cx=.50, cy=.667, z=(1.0, 1.05), tr=('leak', .8), seed=65, g=.84)          # Astro Awani: speaking, both hands moving
 s('a6_reach', 298, b(33), b(34), 11.0, sp=.5, even=1, zb=1.12, cx=.53, cy=.56, z=(1.0, 1.05), tr=('xf', .6))              # talking with a TKC student, from 0:11 of the clip
-s('a6_ask', 154, b(34), b(35), 12.55, sp=.42, zb=1.13, cx=.55, cy=.98, z=(1.0, 1.05), tr=('xf', .6))
-s('a6_sign', 223, b(35), b(36), 34.9, sp=.55, zb=1.12, cx=.52, cy=.5, z=(1.05, 1.0), tr=('xf', .6))
+s('a6_ask', 39, b(34), b(35), 18.60, sp=.5, even=1, zb=1.05, cx=.5, cy=.5, z=(1.0, 1.05), tr=('xf', .6))          # Fail Mahkamah: speaking, with the camera filming behind him
+s('a6_sign', 31, b(35), b(36), 56.96, sp=.5, even=1, zb=1.1, cx=.47, cy=.45, z=(1.0, 1.04), tr=('xf', .6))          # SMIT Putrajaya: students gathered round while he signs
 s('a6_talk', 5, b(36), b(37), 27.0, sp=.6, zb=1.2, cx=.5, cy=.45, z=(1.0, 1.08), tr=('xf', .6))
-s('a6_go', 4, b(37), b(38), 2.75, sp=.75, zb=1.0, z=(1.0, 1.05), tr=('leak', .6), seed=70)
+s('a6_go', 20, b(37), b(38), .0, sp=.5, even=1, zb=1.3, cx=.56, cy=.62, z=(1.0, 1.05), tr=('leak', .6), seed=70)          # NGO Empati: seated on the floor, speaking with the microphone
 s('a6_look', 21, b(38), b(39), 14.5, sp=.6, zb=1.0, cy=.45, z=(1.0, 1.06), tr=('xf', .6))
 s('a6_wide', 87, b(39), b(40), 1.0, sp=.6, zb=1.1, cy=.5, z=(1.08, 1.0), tr=('xf', .7))
 s('end', 'black', b(40), DUR, 0, tr=('xf', 1.0))

@@ -11,8 +11,8 @@ def el(t0,t1,cls,inner,style='',tag='div'):
     n[0]+=1;i=f'e{n[0]}'
     E.append(f'<{tag} id="{i}" class="clip {cls}" data-start="{t0:.3f}" data-duration="{t1-t0:.3f}" style="{style}">{inner}</{tag}>');return '#'+i
 def words(line,cls=''):return ' '.join(f'<span class="m"><span class="w {cls}">{html.escape(w)}</span></span>' for w in line.split(' '))
-def shade(t0,t1,y0=1000,op=.78,fi=.5,fo=.5):
-    q=el(t0,t1,'shade','',f'top:{y0}px;height:{1920-y0}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
+def shade(t0,t1,y0=1000,op=.78,fi=.5,fo=.5,gap=None):          # gap: (from, to) with no shade at all
+    q=el(t0,t1,'shade','',f'top:{y0}px;height:{1920-y0}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});"+(f"tl.set('{q}',{{opacity:0}},{gap[0]});tl.set('{q}',{{opacity:{op}}},{gap[1]});" if gap else ''))
 def halo(t0,t1,yc,h=620,op=.92,fi=.4,fo=.15):
     q=el(t0,t1,'halo','',f'top:{yc-h//2}px;height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
 def topshade(t0,t1,h=760,op=.8,fi=.25,fo=.2,cls='topshade'):
@@ -84,7 +84,8 @@ shade(b(21),b(22),1300,.90,.25,.12)          # low, below the camera and the two
 title(b(21)+.1,b(22)-.03,['BREAKING THE SILENCE.'],70,1442,st=.06,out=.15)
 title(b(21)+1.1,b(22)-.03,['CHANGING THE CONVERSATION.'],58,1520,'gold',st=.06,out=.15)
 # ---- ACT 5
-shade(b(22),b(30),960,.88,.2,.05)
+team=next(s for s in edl.S if s['id']=='a5_bacc')          # the team photo: no shade, and its label on the wall above the booth, so all five stay clear
+shade(b(22),b(30),960,.88,.2,.05,gap=(team['t0'],team['t1']))
 prev=None;run=[]
 for s in edl.S:
     if s['id'].startswith('a5_') and s.get('label'):
@@ -94,7 +95,7 @@ for L,a,z in run:
     t,sub=L.split('|')
     two={'KEMENTERIAN PENDIDIKAN TINGGI':'KEMENTERIAN<br>PENDIDIKAN TINGGI','PEJABAT KADI DAERAH MUAR':'PEJABAT KADI<br>DAERAH MUAR','GERMAN-MALAYSIAN INSTITUTE':'GERMAN-MALAYSIAN<br>INSTITUTE','UNIVERSITI ISLAM SELANGOR':'UNIVERSITI<br>ISLAM SELANGOR'}
     size=min(56,990//len(t)) if t not in two else 52;t=two.get(t,t)
-    q=el(a+.02,z,'org',f'<i></i><div class="o" style="font-size:{size}px">{t}</div>'+(f'<div class="os">{sub}</div>' if sub else ''));J.append(f"org('{q}',{a+.02:.3f},{z:.3f});")
+    q=el(a+.02,z,'org',f'<i></i><div class="o" style="font-size:{size}px">{t}</div>'+(f'<div class="os">{sub}</div>' if sub else ''),'top:226px' if a==team['t0'] else '');J.append(f"org('{q}',{a+.02:.3f},{z:.3f});")
 title(b(22)+.1,b(23)-.05,['ONE MESSAGE.'],92,1205,st=.1,out=.2)
 title(b(24)+.1,b(25)-.05,['MANY PLATFORMS.'],82,1220,'gold',st=.1,out=.2)
 title(b(29,.5)+.05,b(30)-.03,['COUNTLESS','CONNECTIONS.'],104,1180,'gold',st=.12,out=.08)
@@ -104,13 +105,13 @@ title(b(30)+.5,b(31)-.02,['IT WAS NEVER','JUST ABOUT','THE STAGE.'],76,1190,st=.
 title(b(31)+.3,b(32)+.1,['IT WAS ALWAYS','ABOUT THE PEOPLE.'],80,1190,'gold',st=.12,out=.4)
 # ---- ACT 6
 shade(b(32)+.2,b(34)+.2,880,.88,.6,.5)
-serif(b(32)+.5,b(33)-.05,['Behind every talk…'],98,1230,st=.14)
+serif(b(32)+.5,b(33)-.05,['Behind every talk…'],98,1400,st=.14)          # below his hands
 serif(b(33)+.15,b(34),['…there is a life','worth reaching.'],98,1190,st=.12)
 shade(b(34)+.2,b(36),900,.88,.6,.5)
 serif(b(34)+.7,b(36)-.25,['Anda tidak','keseorangan.'],104,1180,'You are not alone.',st=.2)
 shade(b(36),b(38)+.2,900,.88,.6,.5)
 title(b(36)+.2,b(37)-.05,['MENTAL HEALTH IS','NOT JUST A','CONVERSATION.'],82,1130,st=.07)
-title(b(37)+.2,b(38)+.05,['IT IS','A MISSION.'],128,1140,'gold',st=.16,out=.4)
+title(b(37)+.2,b(38)+.05,['IT IS','A MISSION.'],128,1250,'gold',st=.16,out=.4)
 T=b(40)
 q=el(T-.02,edl.DUR,'end',f'<div class="nm"><span class="m"><span class="w">DR AZREN</span></span></div><div class="er"></div><div class="ad">MENTAL HEALTH ADVOCATE</div><div class="th"><p class="p1">Thank you for being part of this journey.</p><p class="p2">Here’s to making an even greater impact.</p></div>');J.append(f"end('{q}',{T},{edl.DUR});")
 DUST=[(b(0,2),b(1,1),40),(b(4),b(7),70),(b(9),b(10),60),(b(30),b(33),60),(b(39),edl.DUR,80)]
