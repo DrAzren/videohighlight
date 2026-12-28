@@ -100,7 +100,7 @@ title(b(24)+.1,b(25)-.05,['MANY PLATFORMS.'],82,1220,'gold',st=.1,out=.2)
 title(b(29,.5)+.05,b(30)-.03,['COUNTLESS','CONNECTIONS.'],104,1180,'gold',st=.12,out=.08)
 # ---- pivot
 shade(b(30),b(32),820,.86,.8,.5)
-title(b(30)+.5,b(31)-.02,['IT WAS NEVER JUST','ABOUT THE STAGE.'],76,1190,st=.08,out=.35)
+title(b(30)+.5,b(31)-.02,['IT WAS NEVER','JUST ABOUT','THE STAGE.'],76,1190,st=.08,out=.35)          # three short lines: over his coat, clear of the scarf and the other guest
 title(b(31)+.3,b(32)+.1,['IT WAS ALWAYS','ABOUT THE PEOPLE.'],80,1190,'gold',st=.12,out=.4)
 # ---- ACT 6
 shade(b(32)+.2,b(34)+.2,880,.88,.6,.5)

@@ -19,7 +19,7 @@ Dates below are for matching only. None appear as titles in the film.
 | 5 | Government, corporate, community | 037 POSCO; 268 PETRONAS; 221 Malaysia Airports; 087, 088 MBPJ Warga Emas; 137 Pejabat Kadi Muar; 143 JAKIM (speaking beside his fellow panellist) | Variety of audiences |
 | 5 | BACC, PICCA, Lepak dan Luah | 062, 300 at 4.9 s (a student takes his picture with another student, both smiling), 019 | Meeting people, small-group session |
 | 5 | Karnival Citra Penulis, ERA Sarawak, ML Studios | 210 at 1.4 s (on stage about his book; the date on the screen is painted out), 301 at 15.2 s (at the radio microphone, both hands moving), 108 at 6.2 s (speaking before the studio camera, both hands raised, seen on its screen too) | Book talk, radio, studio |
-| Pivot, 6 | People first | 091 (thinking, backstage), 063 (handshake, hand on a young reader's shoulder), 266 (walking the floor), 154, 223 (signing and giving the book), 005, 004 (school assembly), 021 (looking to camera), 087 (audience) | Emotional finale |
+| Pivot, 6 | People first | 295 (pinning the microphone and straightening the scarf on another guest, TV Al-Hijrah backstage), 063 (hugging a young reader), 298 from 11 s (talking with a TKC student), 266 (walking the floor), 154, 223 (signing and giving the book), 005, 004 (school assembly), 021 (looking to camera), 087 (audience) | Emotional finale |
 
 ## Titles
 - The 15-tile wall is one clip for each of the 15 TV Al-Hijrah rows.

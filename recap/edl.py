@@ -112,10 +112,10 @@ beat5('ml',    108, 27, 6.18, 1.5, 'ML STUDIOS|', sp=1.0, z=(1.0, 1.05), tr=WH)
 beat5('cheer', 153, 28.5, 4.15, 3.5, None, sp=.95, zb=1.0, cy=.55, z=(1.0, 1.1), tr=('flash', .35))
 
 # ---------------------------------------------------------------- pivot + ACT 6  finale
-s('p_back', 91, b(30), b(31), 7.2, sp=.6, zb=1.12, cx=.55, cy=.5, z=(1.0, 1.05), tr=('dip', .8), g=.8)
+s('p_back', 295, b(30), b(31), .25, sp=.5, even=1, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.05), tr=('dip', .8), g=.86)          # he pins the microphone and straightens the scarf on another guest, backstage at TV Al-Hijrah
 s('p_meet', 63, b(31), b(32), 21.7, sp=.5, zb=1.18, cx=.55, cy=.55, z=(1.0, 1.06), tr=('xf', .8))
 s('a6_step', 266, b(32), b(33), 24.3, sp=.6, zb=1.05, cx=.55, cy=.45, z=(1.0, 1.07), tr=('leak', .8), seed=65)
-s('a6_reach', 63, b(33), b(34), 29.0, sp=.5, zb=1.0, cy=.45, z=(1.0, 1.07), tr=('xf', .6))
+s('a6_reach', 298, b(33), b(34), 11.0, sp=.5, even=1, zb=1.12, cx=.53, cy=.56, z=(1.0, 1.05), tr=('xf', .6))              # talking with a TKC student, from 0:11 of the clip
 s('a6_ask', 154, b(34), b(35), 12.55, sp=.42, zb=1.13, cx=.55, cy=.98, z=(1.0, 1.05), tr=('xf', .6))
 s('a6_sign', 223, b(35), b(36), 34.9, sp=.55, zb=1.12, cx=.52, cy=.5, z=(1.05, 1.0), tr=('xf', .6))
 s('a6_talk', 5, b(36), b(37), 27.0, sp=.6, zb=1.2, cx=.5, cy=.45, z=(1.0, 1.08), tr=('xf', .6))

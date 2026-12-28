@@ -66,7 +66,7 @@ def make(s):
     if s.get('poster'):return s['id'],'poster'
     if s.get('layers'):layers(f,f"{OUT}/{s['out']}",*s['layers']);return s['id'],'layers'
     if s.get('card'):card(f,f"{OUT}/{s['out']}.jpg",*s['card']);return s['id'],'card'
-    key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|({'sr':s['sr']} if s.get('sr') else {})|({'wipe':s['wipe']} if s.get('wipe') else {})|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
+    key=hashlib.md5(json.dumps({k:s.get(k) for k in('src','inp','sp','cx','cy','zb','w','h','g','mi','blur','still')}|({'sr':s['sr']} if s.get('sr') else {})|({'wipe':s['wipe']} if s.get('wipe') else {})|({'even':1} if s.get('even') else {})|{'d':round(s['t1']-s['t0'],3)},sort_keys=True).encode()+open(f'{G}/look.cube','rb').read(20000)).hexdigest()
     if os.path.exists(o) and os.path.exists(o+'.key') and open(o+'.key').read()==key:return s['id'],'cached'
     if s.get('still'):
         from PIL import Image,ImageOps
@@ -95,6 +95,7 @@ def make(s):
     lut=lambda c:f"clip(65535*pow(min(val/65535*{g*c:.4f}\\,1)\\,{e:.4f})\\,0\\,65535)"
     adj=f",format=gbrp16le,lutrgb=r='{lut(wb[0])}':g='{lut(wb[1])}':b='{lut(wb[2])}',lut3d={G}/look.cube:interp=tetrahedral"
     rate='fps=30' if p['fps']<45 or s['sp']>=.97 else 'fps=60'          # 30 fps sources are flow-interpolated in render.py when slowed
+    if s.get('even'):rate='setpts=N/(60*TB),fps=60'          # with sp=.5: every recorded frame is shown exactly once, so uneven phone timing leaves no hitch
     blur=f",gblur=sigma={s['blur']}" if s.get('blur') else ''
     vf=f"{rate},{crop}{conv}{',scale=%d:%d:flags=lanczos'%(s['w'],s['h'])}{adj}{blur},format=yuv420p,setsar=1"
     if s.get('sr'):
