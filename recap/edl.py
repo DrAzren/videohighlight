@@ -40,8 +40,8 @@ s('a1_award', EX+'gift_side.png', b(6, 2), b(7), 0, zb=1.10, cx=.53, cy=.46, z=(
 s('a2_ask', 47, b(7), b(8), 7.12, sp=1.0, zb=1.25, cx=.62, cy=.5, z=(1.0, 1.06), tr=('dip', .7), g=.92)
 s('a2_write', 52, b(8), b(8, 2), 9.60, sp=.6, zb=1.40, cx=.48, cy=.65, z=(1.0, 1.06), tr=('page', .6))          # PBAKL from here to the Top 10
 s('a2_reader', EX+'reader.png', b(8, 2), b(9), 0, zb=1.22, cx=.52, cy=.60, z=(1.0, 1.05), tr=('xf', .3), still=1)
-s('a2_seat', 291, b(9), b(9, 2), 2.86, sp=.5, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.03), tr=('page', .5))          # reader in black, seated for an autograph
-s('a2_seat2', 290, b(9, 2), b(10), 6.35, sp=1.0, zb=1.05, cx=.45, cy=.5, z=(1.0, 1.05), tr=('xf', .25))
+s('a2_seat', 291, b(9), b(9, 2), 3.30, sp=.48, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.03), tr=('page', .5))          # reader in black, seated for an autograph
+s('a2_seat2', 290, b(9, 2), b(10), 6.35, sp=1.0, zb=1.05, cx=.45, cy=.476, z=(1.0, 1.05), tr=('xf', .25))
 s('a2_meet', 51, b(10), b(10, 1.5), .02, sp=.95, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .45), seed=18)
 s('a2_talk', 55, b(10, 1.5), b(10, 3), 27.45, sp=1.0, zb=1.08, cx=.52, cy=.47, z=(1.0, 1.05), tr=('whip', .2))          # being filmed at the PBAKL booth, speaking, hand moving
 s('a2_sign', 53, b(10, 3), b(11), .5, sp=.9, zb=1.1, cy=.55, z=(1.0, 1.05), tr=('xf', .2))
@@ -61,22 +61,22 @@ s('a3_keanu', 258, b(15, 1), b(15, 2.5), 4.74, sp=1.0, zb=1.52, cx=.668, cy=.50,
 s('a3_group', 246, b(15, 2.5), b(16), .02, sp=.95, zb=1.65, cx=.585, cy=.493, z=(1.0, 1.10), tr=('xf', .2), sr=480)          # Keanu Azman shaking his hand on stage
 
 # ---------------------------------------------------------------- ACT 4  media
-# wall: one tile per TV Al-Hijrah visit, in the order of the spreadsheet rows. (src, inp, cx, cy, zb)
+# wall: one tile per TV Al-Hijrah visit. In the fourth row the wide shot and the camera monitor put his face between the number and the label, so the title covers no face. (src, inp, cx, cy, zb)
 WALL = dict(t0=b(16), t1=b(17), step=1 / 6, tiles=[
-    (99, 9.0, .30, .53, 2.6), (104, 9.0, .66, .47, 2.0), (111, 8.0, .50, .50, 1.9),
-    (119, 3.0, .53, .43, 2.4), (124, 8.6, .50, .43, 1.8), (126, 8.8, .52, .44, 1.9),
-    (130, 9.2, .72, .44, 2.0), (175, 1.4, .55, .45, 1.6), (178, 2.4, .50, .46, 1.7),
-    (187, 9.4, .45, .46, 1.7), (218, 9.0, .55, .49, 2.1), (238, 9.6, .52, .44, 1.8),
-    (243, 13.0, .70, .52, 2.6), (272, 4.2, .42, .42, 1.3), (276, 5.0, .58, .47, 2.0)])
-s('a4_wall', None, b(16), b(17), 0, z=(1.0, 1.05), tr=('flash', .25), wall=1)
+    (98, .05, .673, .4916, 1.543), (104, 9.0, .66, .47, 2.0), (130, 9.2, .72, .470, 2.0),
+    (187, 9.4, .45, .46, 1.7), (124, 8.6, .50, .43, 1.8), (126, 8.8, .52, .44, 1.9),
+    (218, 9.0, .55, .49, 2.1), (175, 1.4, .55, .45, 1.6), (178, 2.4, .50, .46, 1.7),
+    (119, 5.2, .515, .4516, 2.25), (111, 8.0, .50, .4378, 1.9), (238, 9.6, .52, .44, 1.8),
+    (242, 2.1, .48, .455, 1.385), (272, 4.2, .42, .42, 1.3), (276, 5.0, .58, .47, 2.0)])
+s('a4_wall', None, b(16), b(17), 0, z=(1.035, 1.0), tr=('flash', .25), wall=1)          # pulls out until the whole wall is in frame
 s('a4_hero', 238, b(17), b(18), 1.2, sp=1.0, zb=1.15, cx=.55, cy=.5, z=(1.0, 1.1), tr=('flash', .3))
 s('a4_m1', 111, b(18), b(18, 1), 6.0, zb=1.5, cy=.52, z=(1.0, 1.1), tr=('punch', .2))
 s('a4_m2', 124, b(18, 1), b(18, 2), 5.74, sp=1.0, zb=1.6, cx=.487, cy=.39, z=(1.0, 1.04), tr=('whip', .16))          # speaking, both hands moving, whole face in frame
 s('a4_m3', 103, b(18, 2), b(18, 3), 15.10, sp=1.0, zb=2.10, cx=.392, cy=.441, z=(1.0, 1.05), tr=('punch', .2), sr=540)          # in focus, speaking, face clear
 s('a4_m4', 272, b(18, 3), b(19), 3.2, zb=1.35, cx=.42, cy=.42, tr=('whip', .16))
 SPLIT = [
-    dict(t0=b(19), t1=b(20), bands=[(81, 34.95, .486, .529, 1.35), (293, 30.9, .30, .406, 1.2), (279, 9.5, .46, .60, 1.0)]),
-    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (41, 14.65, .54, .70, 1.12)])]          # an optional sixth value sets the speed. Selamat Pagi Malaysia and Fail Mahkamah: speaking, hands moving
+    dict(t0=b(19), t1=b(20), bands=[(81, 34.95, .486, .529, 1.35), (EX+'spm.mp4', 0, .5, .5, 1.0), (279, 9.5, .46, .60, 1.0)]),
+    dict(t0=b(20), t1=b(21), bands=[(14, 9.0, .42, .55, 1.25), (70, 11.5, .5, .5, 1.0), (41, 14.65, .54, .70, 1.12)])]          # an optional sixth value sets the speed. Selamat Pagi Malaysia: seated and speaking, with the second panellist and both hosts (RTM's photograph, see extras.spm). Fail Mahkamah: speaking, hands moving
 s('a4_sp1', None, b(19), b(20), 0, split=0)
 s('a4_sp2', None, b(20), b(21), 0, split=1)
 s('a4_speak', 84, b(21), b(22), 50.65, sp=1.0, zb=1.10, cx=.545, cy=.546, z=(1.0, 1.03), tr=('flash', .3))          # RESET: he is the one speaking; both men and the camera stay clear of the title
@@ -87,7 +87,7 @@ def beat5(id, src, n, inp, length=1, label=None, **k):
 P, WH, C = ('punch', .16), ('whip', .16), ('cut', 0)
 beat5('megah',   6,  0, 8.60, 2, 'SMK ALAM MEGAH|Shah Alam', sp=1.0, zb=1.5, cx=.55, cy=.40, z=(1.0, 1.03), tr=('flash', .3))          # speaking on the school stage
 beat5('smnyih', 198, 2, 6.6, 1, 'SK SEMENYIH|', zb=1.25, cx=.55, cy=.5, tr=P)
-beat5('kvk',     3,  3, 8.25, 1, 'KOLEJ VOKASIONAL KAJANG|', sp=1.2, zb=1.35, cx=.52, cy=.58, z=(1.0, 1.03), tr=WH)          # asking a student a question
+beat5('kvk',     3,  3, .72, 1, 'KOLEJ VOKASIONAL KAJANG|', sp=1.0, zb=1.8, cx=.469, cy=.558, z=(1.0, 1.03), tr=WH, sr=600)          # holding the microphone out to a student
 beat5('tkc',   194,  4, 3.3, 1, 'KOLEJ TUNKU KURSHIAH|', zb=1.25, cx=.5, cy=.42, tr=P)
 beat5('uis',     9,  5, 37.05, 1, 'UNIVERSITI ISLAM SELANGOR|', sp=1.2, zb=1.5, cx=.47, cy=.606, z=(1.0, 1.04))          # seated on stage, hand moving
 beat5('gmi',   207,  6,  .0, 2, 'GERMAN-MALAYSIAN INSTITUTE|', sp=1.0, zb=1.6, cx=.47, cy=.536, z=(1.0, 1.03), tr=WH)          # on stage, arm swinging to the left

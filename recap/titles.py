@@ -15,8 +15,8 @@ def shade(t0,t1,y0=1000,op=.78,fi=.5,fo=.5):
     q=el(t0,t1,'shade','',f'top:{y0}px;height:{1920-y0}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
 def halo(t0,t1,yc,h=620,op=.92,fi=.4,fo=.15):
     q=el(t0,t1,'halo','',f'top:{yc-h//2}px;height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
-def topshade(t0,t1,h=760,op=.8,fi=.25,fo=.2):
-    q=el(t0,t1,'topshade','',f'height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
+def topshade(t0,t1,h=760,op=.8,fi=.25,fo=.2,cls='topshade'):
+    q=el(t0,t1,cls,'',f'height:{h}px;opacity:0');J.append(f"tl.to('{q}',{{opacity:{op},duration:{fi},ease:'power2.out'}},{t0});tl.to('{q}',{{opacity:0,duration:{fo},ease:'power2.in'}},{t1-fo:.3f});")
 def title(t0,t1,lines,size,y,cls='',st=.07,out=.35,align='left',lh=1.0,ls='-0.01em',track=True):
     size=min(size,FIT.get('|'.join(lines),size))
     inner=''.join(f'<div class="ln">{words(l)}</div>' for l in lines)
@@ -54,9 +54,9 @@ serif(18.86,b(8)-.02,['“Doktor, saya','boleh sembuh ke?”'],92,1150,st=.16,ou
 shade(b(8),b(9),900,.94)
 title(b(8)+.2,b(9)-.05,['FROM A DREAM','TO A BOOK.'],98,1190)
 label(b(8,2)+.08,b(9)-.05,'MY FIRST BOOK.',1405,'goldl big lift',out=.2)
-shade(b(9),b(10),860,.96,.25,.25)
-label(b(9)+.12,b(10)-.05,'MEET AND GREET',1168,'goldl big xl lift',out=.2)
-title(b(9)+.2,b(10)-.05,['WHITECOAT','PBAKL 2026'],108,1256,out=.2)
+topshade(b(9),b(10),640,1,.25,.25,'tagshade')          # the tag sits on the wall and shelves above the readers, never on a person
+label(b(9)+.12,b(10)-.05,'MEET AND GREET',184,'goldl big xl lift',out=.2)
+title(b(9)+.2,b(10)-.05,['WHITECOAT','PBAKL 2026'],88,262,out=.2)
 title(b(11)+.08,b(12)-.06,['BECAME A','BESTSELLER.'],92,1300,'gold',out=.18)
 label(b(11,2)+.1,b(12)-.06,'NO. 1, TOP 10 BESTSELLER PBAKL',1498,'',out=.15)
 # ---- ACT 3
@@ -68,12 +68,12 @@ title(b(13)+.16,b(13,2)-.02,['ASTRO GEMPAK','× MEKDI'],88,1290,st=.05,out=.15)
 serif(b(13,2)+.08,b(14,1)-.02,['“Jaga diri, bukan','pentingkan diri.”'],80,1210,'Self-care is not selfish.',st=.07,out=.2)
 # ---- ACT 4
 t0,st=edl.WALL['t0'],edl.WALL['step']
-shade(b(16),b(17),760,.96,.25,.1)
+# no shade here: all fifteen tiles stay clear, the title carries its own close shadow
 nums=''.join(f'<span class="d" id="c{k+1}">{k+1}</span>' for k in range(15))
 q=el(b(16),b(17)-.02,'counter',nums)
 for k in range(15):
     J.append(f"tl.set('#c{k+1}',{{opacity:1}},{t0+k*st:.3f});"+(f"tl.set('#c{k+1}',{{opacity:0}},{t0+(k+1)*st:.3f});" if k<14 else f"tl.fromTo('#c15',{{scale:1.16}},{{scale:1,duration:.3,ease:'power3.out'}},{t0+14*st:.3f});"))
-label(b(16)+.1,b(17)-.02,'TV AL-HIJRAH INVITATIONS',1392,'big',out=.1)
+label(b(16)+.1,b(17)-.02,'TV AL-HIJRAH INVITATIONS',1392,'big hug',out=.1)
 q=el(b(17),b(19),'vf','<i class="a"></i><i class="b"></i><i class="c"></i><i class="d2"></i><b></b><em>REC</em>');J.append(f"vf('{q}',{b(17)},{b(19)});")
 shade(b(17),b(18)+.1,900,.9,.2,.2)
 title(b(17)+.1,b(18)-.03,['15 INVITATIONS.','ONE SHARED','MISSION.'],92,1130,out=.2)
@@ -124,6 +124,7 @@ CSS='''
 .shade{left:0;width:1080px;background:linear-gradient(to bottom,rgba(5,4,3,0) 0%,rgba(5,4,3,.34) 16%,rgba(5,4,3,.72) 38%,rgba(5,4,3,.90) 68%,rgba(5,4,3,.95) 100%)}
 .halo{left:-330px;width:1600px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(5,4,3,.86) 0%,rgba(5,4,3,.74) 34%,rgba(5,4,3,.36) 66%,rgba(5,4,3,0) 100%)}
 .topshade{left:0;top:0;width:1080px;height:760px;background:linear-gradient(to top,rgba(5,4,3,0),rgba(5,4,3,.9))}
+.tagshade{left:0;top:0;width:1080px;background:linear-gradient(to bottom,rgba(5,4,3,.76) 0%,rgba(5,4,3,.70) 42%,rgba(5,4,3,.44) 68%,rgba(5,4,3,.15) 86%,rgba(5,4,3,0) 100%)}
 .title{left:90px;width:900px;font-weight:800;text-transform:none;transform-origin:0 60%}
 .title.center{text-align:center;transform-origin:50% 60%}
 .ln{display:block;white-space:nowrap}
@@ -139,7 +140,7 @@ CSS='''
 .pres{left:90px;width:900px;padding-left:28px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.45),0 2px 26px rgba(0,0,0,.7)}.pres i{position:absolute;left:0;top:6px;bottom:4px;width:6px;background:#D9AE5C;transform-origin:50% 0}.pres div{white-space:nowrap}.pres .s{font-family:CorI;font-style:italic;font-weight:600;font-size:42px;line-height:42px;text-transform:none}.pres .h{font-weight:600;font-stretch:108%;font-size:30px;letter-spacing:.03em;line-height:38px}.pres .n{font-weight:800;font-stretch:112%;font-size:41px;letter-spacing:.02em;line-height:46px;color:#F0CF86}
 .rule{height:3px;background:#D9AE5C;transform-origin:0 50%}
 .year{left:0;width:1080px;top:352px;text-align:center;font-weight:800;font-size:292px;letter-spacing:-.045em;line-height:1}
-.counter{left:78px;top:1010px;width:900px;height:380px;font-weight:800;font-size:400px;letter-spacing:-.05em;line-height:.95}.counter .d{position:absolute;left:0;top:0;opacity:0;transform-origin:0 80%;padding-right:.06em}
+.counter{left:78px;top:1010px;width:900px;height:380px;font-weight:800;font-size:400px;letter-spacing:-.05em;line-height:.95}.counter{filter:drop-shadow(0 0 3px rgba(5,4,3,.95)) drop-shadow(0 0 13px rgba(5,4,3,.85)) drop-shadow(0 5px 24px rgba(5,4,3,.55))}.label.hug{text-shadow:0 0 3px rgba(5,4,3,.95),0 0 9px rgba(5,4,3,.95),0 0 20px rgba(5,4,3,.9),0 0 38px rgba(5,4,3,.7)}.counter .d{position:absolute;left:0;top:0;opacity:0;transform-origin:0 80%;padding-right:.06em}
 .vf{left:0;top:0;width:1080px;height:1920px}.vf i{position:absolute;width:74px;height:74px;border:solid rgba(246,239,224,.85);border-width:0}
 .vf .a{left:64px;top:210px;border-width:4px 0 0 4px}.vf .b{right:64px;top:210px;border-width:4px 4px 0 0}.vf .c{left:64px;bottom:330px;border-width:0 0 4px 4px}.vf .d2{right:64px;bottom:330px;border-width:0 4px 4px 0}
 .vf b{position:absolute;left:92px;top:246px;width:22px;height:22px;border-radius:50%;background:#E0402F}.vf em{position:absolute;left:128px;top:238px;font-style:normal;font-weight:700;font-size:30px;letter-spacing:.08em}
