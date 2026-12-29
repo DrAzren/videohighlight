@@ -27,7 +27,7 @@ s('h_wife', EX+'couple.png', b(0, 2), b(1), 0, z=(1.05, 1.0), tr=('flash', .3), 
 s('h_close', IG, b(1), b(1, 1.5), 67.52, sp=1.1, zb=1.58, cx=.575, cy=.362, z=(1.0, 1.05), tr=('punch', .2), sr=480)          # speaking, hand opening towards the hall
 s('h_royal', EX+'royal.png', b(1, 1.5), b(1, 2.5), 0, zb=1.25, cx=.505, cy=.42, z=(1.0, 1.07), tr=('punch', .2), still=1)
 s('h_hall', 158, b(1, 2.5), b(2), 19.95, sp=1.35, zb=1.95, cx=.415, cy=.63, z=(1.0, 1.06), tr=('whip', .16), sr=480)          # speaking on the hall screen, hand raised
-s('a1_walk', IG, b(2), b(3), .55, sp=.9, z=(1.14, 1.02), cy=.42, tr=('flash', .3), mi=1, matte=1, decap=(.60, .82), g=.92)
+s('a1_walk', IG, b(2), b(3), .55, sp=.9, z=(1.14, 1.02), cy=.42, tr=('flash', .3), mi=1, clean=1, decap=(.60, .82), g=.92)          # "2026." sits above his songkok, never across it
 s('a1_arch', 158, b(3), b(3, 2), 11.6, sp=.8, zb=1.12, cy=.5, z=(1.0, 1.06), tr=('xf', .25), g=.95)
 s('a1_hall', 158, b(3, 2), b(4), 25.68, sp=.72, zb=1.0, cx=.5, cy=.5, z=(1.0, 1.08), tr=('xf', .25), g=.95)
 s('a1_forum', 157, b(4), b(5), 17.0, sp=.5, zb=1.0, cy=.48, cx=.5, z=(1.0, 1.09), tr=('flash', .5), shake=1)
@@ -45,8 +45,8 @@ s('a2_seat2', 290, b(9, 2), b(10), 6.35, sp=1.0, zb=1.05, cx=.45, cy=.476, z=(1.
 s('a2_meet', 51, b(10), b(10, 1.5), .02, sp=.95, zb=1.18, cx=.56, cy=.50, z=(1.0, 1.05), tr=('leak', .45), seed=18)
 s('a2_talk', 55, b(10, 1.5), b(10, 3), 27.45, sp=1.0, zb=1.08, cx=.52, cy=.47, z=(1.0, 1.05), tr=('whip', .2))          # being filmed at the PBAKL booth, speaking, hand moving
 s('a2_sign', 53, b(10, 3), b(11), .5, sp=.9, zb=1.1, cy=.55, z=(1.0, 1.05), tr=('xf', .2))
-s('a2_shiha', EX+'shiha.png', b(11), b(11, 2), 0, z=(1.0, 1.04), tr=('xf', .3), card=(0.0, 1.0, 310))          # Shiha Zikir with his book, both books whole
-s('a2_top', 'src/gp/046_20260602.jpg', b(11, 2), b(12), 0, z=(1.0, 1.02), tr=('page', .5), card=(0.0, 1.0, 86))          # the whole Top 10
+s('a2_shiha', EX+'shiha.png', b(11), b(11, 2), 0, z=(1.0, 1.04), tr=('xf', .3), card=(0.0, 1.0, 455))          # Shiha Zikir with his book, both books whole
+s('a2_top', 'src/gp/046_20260602.jpg', b(11, 2), b(12), 0, z=(1.0, 1.02), tr=('page', .5), card=(0.0, 1.0, 246))          # the whole Top 10
 
 # ---------------------------------------------------------------- ACT 3  next generation
 s('a3_poster', EX+'poster.png', b(12), b(12, 2), 0, tr=('flash', .3), poster=(.402, .185, 5.4))          # event poster, ends on his face
@@ -101,7 +101,7 @@ beat5('mbpj',   87, 15, 8.9, 1, 'MBPJ WARGA EMAS|', zb=1.15, cy=.55, tr=P)
 beat5('jakim', 143, 16, 10.2, 2, 'JAKIM|', sp=.8, zb=1.10, cx=.46, cy=.50, z=(1.0, 1.02), tr=('flash', .3))          # speaking beside his fellow panellist, both in frame
 beat5('muar',  137, 18, 14.6, 1, 'PEJABAT KADI DAERAH MUAR|', zb=1.7, cx=.55, cy=.48, tr=P)
 beat5('ledang',183, 19, 3.2, 1, 'KOLEJ KOMUNITI LEDANG|', sp=1.2, zb=1.65, cx=.58, cy=.649, z=(1.0, 1.04))          # speaking, hand moving
-beat5('lepak',  19, 20, 2.6, 1, 'LEPAK DAN LUAH|', zb=1.35, cx=.45, cy=.45, tr=WH)
+beat5('lepak',  19, 20, 2.6, 1, 'LEPAK DAN LUAH NGO EMPATI|', zb=1.35, cx=.45, cy=.45, tr=WH)
 beat5('usim',  234, 21, .45, 1, 'USIM BOOK FAIR|', sp=1.2, zb=1.35, cx=.63, cy=.579, z=(1.0, 1.03), tr=P)          # speaking, hand moving, the moderator beside him
 beat5('picca', 300, 22, 4.90, 1, 'PICCA|', sp=.7, zb=1.55, cx=.544, cy=.546, z=(1.0, 1.04), tr=('flash', .25))          # a student takes his picture with another student, both smiling
 beat5('bacc', EX+'nissa.png', 23, 0, 1, 'BACC|', z=(1.0, 1.04), still=1)          # the clinic team at their booth, straightened and centred

@@ -57,7 +57,6 @@ label(b(8,2)+.08,b(9)-.05,'MY FIRST BOOK.',1405,'goldl big lift',out=.2)
 topshade(b(9),b(10),640,1,.25,.25,'tagshade')          # the tag sits on the wall and shelves above the readers, never on a person
 label(b(9)+.12,b(10)-.05,'MEET AND GREET',184,'goldl big xl lift',out=.2)
 title(b(9)+.2,b(10)-.05,['WHITECOAT','PBAKL 2026'],88,262,out=.2)
-title(b(11)+.08,b(12)-.06,['BECAME A','BESTSELLER.'],92,1300,'gold',out=.18)
 label(b(11,2)+.1,b(12)-.06,'NO. 1, TOP 10 BESTSELLER PBAKL',1498,'',out=.15)
 # ---- ACT 3
 topshade(b(12,2),b(13),700,.84)          # at the top, clear of the students' faces
@@ -93,11 +92,10 @@ for s in edl.S:
         else:run.append([s['label'],s['t0'],s['t1']])
 for L,a,z in run:
     t,sub=L.split('|')
-    two={'KEMENTERIAN PENDIDIKAN TINGGI':'KEMENTERIAN<br>PENDIDIKAN TINGGI','PEJABAT KADI DAERAH MUAR':'PEJABAT KADI<br>DAERAH MUAR','GERMAN-MALAYSIAN INSTITUTE':'GERMAN-MALAYSIAN<br>INSTITUTE','UNIVERSITI ISLAM SELANGOR':'UNIVERSITI<br>ISLAM SELANGOR'}
+    two={'KEMENTERIAN PENDIDIKAN TINGGI':'KEMENTERIAN<br>PENDIDIKAN TINGGI','PEJABAT KADI DAERAH MUAR':'PEJABAT KADI<br>DAERAH MUAR','GERMAN-MALAYSIAN INSTITUTE':'GERMAN-MALAYSIAN<br>INSTITUTE','UNIVERSITI ISLAM SELANGOR':'UNIVERSITI<br>ISLAM SELANGOR','LEPAK DAN LUAH NGO EMPATI':'LEPAK DAN LUAH<br>NGO EMPATI'}
     size=min(56,990//len(t)) if t not in two else 52;t=two.get(t,t)
     q=el(a+.02,z,'org',f'<i></i><div class="o" style="font-size:{size}px">{t}</div>'+(f'<div class="os">{sub}</div>' if sub else ''),'top:226px' if a==team['t0'] else '');J.append(f"org('{q}',{a+.02:.3f},{z:.3f});")
 title(b(22)+.1,b(23)-.05,['ONE MESSAGE.'],92,1205,st=.1,out=.2)
-title(b(24)+.1,b(25)-.05,['MANY PLATFORMS.'],82,1220,'gold',st=.1,out=.2)
 title(b(29,.5)+.05,b(30)-.03,['COUNTLESS','CONNECTIONS.'],104,1180,'gold',st=.12,out=.08)
 # ---- pivot
 shade(b(30),b(32),820,.86,.8,.5)
@@ -113,7 +111,7 @@ shade(b(36),b(38)+.2,900,.88,.6,.5)
 title(b(36)+.2,b(37)-.05,['MENTAL HEALTH IS','NOT JUST A','CONVERSATION.'],82,1130,st=.07)
 title(b(37)+.2,b(38)+.05,['IT IS','A MISSION.'],128,1250,'gold',st=.16,out=.4)
 T=b(40)
-q=el(T-.02,edl.DUR,'end',f'<div class="nm"><span class="m"><span class="w">DR AZREN</span></span></div><div class="er"></div><div class="ad">MENTAL HEALTH ADVOCATE</div><div class="th"><p class="p1">Thank you for being part of this journey.</p><p class="p2">Here’s to making an even greater impact.</p></div>');J.append(f"end('{q}',{T},{edl.DUR});")
+q=el(T-.02,edl.DUR,'end',f'<div class="nm"><span class="m"><span class="w">2026</span></span></div><div class="er"></div><div class="ad">SPREAD POSITIVITY</div><div class="th"><p class="p1">Thank you for being part of this journey.</p><p class="p2">Here’s to making an even greater impact.</p></div>');J.append(f"end('{q}',{T},{edl.DUR});")
 DUST=[(b(0,2),b(1,1),40),(b(4),b(7),70),(b(9),b(10),60),(b(30),b(33),60),(b(39),edl.DUR,80)]
 
 CSS='''
@@ -140,7 +138,7 @@ CSS='''
 .label.center{text-align:center;left:90px}.label.big{font-size:42px;letter-spacing:.08em;font-weight:700}.label.med{font-size:38px;letter-spacing:.05em;font-weight:700;line-height:1.3}.label{line-height:1.45}.label.small{font-size:25px;letter-spacing:.06em}.label.xl{font-size:58px;letter-spacing:.06em}.goldl{color:#E9C77C}.lift{color:#F7D88F;text-shadow:0 0 10px rgba(5,4,3,.95),0 0 26px rgba(5,4,3,.9),0 0 52px rgba(5,4,3,.75)}
 .pres{left:90px;width:900px;padding-left:28px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.45),0 2px 26px rgba(0,0,0,.7)}.pres i{position:absolute;left:0;top:6px;bottom:4px;width:6px;background:#D9AE5C;transform-origin:50% 0}.pres div{white-space:nowrap}.pres .s{font-family:CorI;font-style:italic;font-weight:600;font-size:42px;line-height:42px;text-transform:none}.pres .h{font-weight:600;font-stretch:108%;font-size:30px;letter-spacing:.03em;line-height:38px}.pres .n{font-weight:800;font-stretch:112%;font-size:41px;letter-spacing:.02em;line-height:46px;color:#F0CF86}
 .rule{height:3px;background:#D9AE5C;transform-origin:0 50%}
-.year{left:0;width:1080px;top:352px;text-align:center;font-weight:800;font-size:292px;letter-spacing:-.045em;line-height:1}
+.year{left:0;width:1080px;top:162px;clip-path:inset(-30px 0 31px 0);text-align:center;font-weight:800;font-size:292px;letter-spacing:-.045em;line-height:1}
 .counter{left:78px;top:1010px;width:900px;height:380px;font-weight:800;font-size:400px;letter-spacing:-.05em;line-height:.95}.counter{filter:drop-shadow(0 0 3px rgba(5,4,3,.95)) drop-shadow(0 0 13px rgba(5,4,3,.85)) drop-shadow(0 5px 24px rgba(5,4,3,.55))}.label.hug{text-shadow:0 0 3px rgba(5,4,3,.95),0 0 9px rgba(5,4,3,.95),0 0 20px rgba(5,4,3,.9),0 0 38px rgba(5,4,3,.7)}.counter .d{position:absolute;left:0;top:0;opacity:0;transform-origin:0 80%;padding-right:.06em}
 .vf{left:0;top:0;width:1080px;height:1920px}.vf i{position:absolute;width:74px;height:74px;border:solid rgba(246,239,224,.85);border-width:0}
 .vf .a{left:64px;top:210px;border-width:4px 0 0 4px}.vf .b{right:64px;top:210px;border-width:4px 4px 0 0}.vf .c{left:64px;bottom:330px;border-width:0 0 4px 4px}.vf .d2{right:64px;bottom:330px;border-width:0 4px 4px 0}
@@ -152,8 +150,8 @@ CSS='''
 .spine{position:absolute;left:0;top:0;width:52px;height:874px;background:linear-gradient(90deg,#a98a06,#E5C410);transform:rotateY(-90deg) translateZ(26px)}
 .pages{position:absolute;right:0;top:6px;width:52px;height:862px;background:repeating-linear-gradient(90deg,#efe6d2 0 2px,#cfc3a8 2px 4px);transform:rotateY(90deg) translateZ(20px)}
 .sheen{position:absolute;inset:0;transform:translateZ(27px);background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,250,230,.42) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%}
-.end{left:0;top:0;width:1080px;height:1920px;text-align:center}.nm{position:absolute;left:0;top:750px;width:1080px;font-weight:800;font-size:138px;letter-spacing:-.02em;line-height:1}
-.er{position:absolute;left:465px;top:926px;width:150px;height:3px;background:#D9AE5C}.ad{position:absolute;left:0;top:962px;width:1080px;font-weight:600;font-size:38px;letter-spacing:.14em;text-indent:.14em}
+.end{left:0;top:0;width:1080px;height:1920px;text-align:center}.nm{position:absolute;left:0;top:651px;width:1080px;font-weight:800;font-size:250px;letter-spacing:-.045em;line-height:1}
+.er{position:absolute;left:465px;top:926px;width:150px;height:3px;background:#D9AE5C}.ad{position:absolute;left:0;top:960px;width:1080px;font-weight:600;font-size:46px;letter-spacing:.14em;text-indent:.14em}
 .th{position:absolute;left:0;top:1110px;width:1080px;font-family:CorI;font-style:italic;font-weight:500;font-stretch:100%;font-size:58px;line-height:1.35}.th .p2{color:#EBC877}
 #dust{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:normal}
 '''
@@ -170,9 +168,10 @@ function vf(q,a,z){tl.fromTo(A(q,'i'),{scale:1.5,opacity:0},{scale:1,opacity:1,d
 function pres(q,a,z){tl.fromTo(q+' i',{scaleY:0},{scaleY:1,duration:.6,ease:'expo.out'},a);tl.fromTo(A(q,'div'),{opacity:0,x:-22},{opacity:1,x:0,duration:.55,ease:'expo.out',stagger:.07},a+.05);tl.to(q,{opacity:0,duration:.2,ease:'power2.in'},z-.2)}
 function chip(q,a){tl.fromTo(q,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.5,ease:'expo.out'},a)}
 function org(q,a,z){tl.fromTo(q+' i',{scaleY:0},{scaleY:1,duration:.22,ease:'expo.out'},a);tl.fromTo(q+' .o',{x:-26,opacity:0},{x:0,opacity:1,duration:.26,ease:'expo.out'},a);if(A(q,'.os').length)tl.fromTo(q+' .os',{opacity:0},{opacity:1,duration:.25},a+.1);tl.to(q,{x:10,duration:z-a,ease:'none'},a)}
-function end(q,a,z){tl.fromTo(q+' .w',{yPercent:110},{yPercent:0,duration:1.5,ease:'expo.out'},a);tl.fromTo(q+' .nm',{scale:1.05},{scale:1,duration:z-a,ease:'power1.out'},a);tl.fromTo(q+' .er',{scaleX:0},{scaleX:1,duration:1.1,ease:'expo.out'},a+.4);
- tl.fromTo(q+' .ad',{opacity:0,letterSpacing:'.32em'},{opacity:1,letterSpacing:'.14em',duration:1.2,ease:'expo.out'},a+.55);tl.fromTo(q+' .p1',{opacity:0,y:18,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out'},a+1.35);
- tl.fromTo(q+' .p2',{opacity:0,y:18,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out'},a+2.5);tl.to(q,{opacity:0,duration:.75,ease:'power1.in'},z-.95)}
+// the year rises once the audience has faded out, so it never covers their faces
+function end(q,a,z){tl.fromTo(q+' .w',{yPercent:110},{yPercent:0,duration:1.5,ease:'expo.out'},a+.6);tl.fromTo(q+' .nm',{scale:1.05},{scale:1,duration:z-a,ease:'power1.out'},a);tl.fromTo(q+' .er',{scaleX:0},{scaleX:1,duration:1.1,ease:'expo.out'},a+.9);
+ tl.fromTo(q+' .ad',{opacity:0,letterSpacing:'.32em'},{opacity:1,letterSpacing:'.14em',duration:1.2,ease:'expo.out'},a+1.05);tl.fromTo(q+' .p1',{opacity:0,y:18,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out'},a+1.7);
+ tl.fromTo(q+' .p2',{opacity:0,y:18,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power3.out'},a+2.7);tl.to(q,{opacity:0,duration:.75,ease:'power1.in'},z-.95)}
 '''
 DJS='''
 const D=%s,cv=document.getElementById('dust'),g=cv.getContext('2d');const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};

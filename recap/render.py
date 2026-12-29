@@ -60,8 +60,7 @@ def panel(name,t,w,h,flow=False):
 def body(s,t):
     """picture of one shot at timeline time t (no transition)"""
     u=t-s['t0'];D=s['t1']-s['t0'];z0,z1=s['z'];p=u/D;z=z0+(z1-z0)*p;dx=2.2*math.sin(t*1.3+s['t0'])+1.2*math.sin(t*2.9);dy=2.0*math.sin(t*1.1+1+s['t0'])
-    m=None
-    if s['src']=='black':return np.zeros((H,W,3),np.uint8),None
+    if s['src']=='black':return np.zeros((H,W,3),np.uint8)
     if s.get('wall'):
         o=np.full((H,W,3),(6,8,10),np.uint8)
         for k in range(15):
@@ -72,7 +71,7 @@ def body(s,t):
             fl=max(0,1-q/.22)**1.6
             if fl>0:f=cv2.add(f,np.full_like(f,int(215*fl)))
             o[y:y+376,x:x+352][:min(376,H-y)]=f[:min(376,H-y)]
-        return warp(o,z),None
+        return warp(o,z)
     if 'split' in s:
         sp=edl.SPLIT[s['split']];o=np.full((H,W,3),(6,8,10),np.uint8)
         for k in range(3):
@@ -81,12 +80,12 @@ def body(s,t):
             if off>0:o[y:y+636,off:]=f[:,:W-off]
             elif off<0:o[y:y+636,:W+off]=f[:,-off:]
             else:o[y:y+636]=f
-        return o,None
+        return o
     if s.get('layers'):
         if s['id'] not in STILL:STILL[s['id']]=(cv2.imread(f"{SH}/{s['id']}_bg.png"),cv2.imread(f"{SH}/{s['id']}_fg.png",-1))
         bg,fg=STILL[s['id']];h,w=bg.shape[:2];e=1+.05*(1-eo(u/.5));zb=.90+.03*p;o=cv2.warpAffine(bg,np.float32([[zb,0,W/2-w/2*zb-14*(p-.5)],[0,zb,H/2-h/2*zb]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
         q=warp(fg,z*e,10*(p-.5)+dx*.5,0);al=q[...,3:].astype(np.float32)/255;sh=cv2.GaussianBlur(np.roll(al[...,0],(26,18),(0,1))[::4,::4],(0,0),11);o*=1-.16*cv2.resize(sh,(W,H))[...,None]
-        return np.clip(o*(1-al)+q[...,:3]*al,0,255).astype(np.uint8),None
+        return np.clip(o*(1-al)+q[...,:3]*al,0,255).astype(np.uint8)
     if s.get('poster'):
         if s['id'] not in STILL:
             a=cv2.imread(os.path.join(HERE,'..','work',s['src']));P=[a]
@@ -97,19 +96,18 @@ def body(s,t):
         while L+1<len(P) and P[L+1].shape[1]>=W*k:L+=1
         g=W*k/P[L].shape[1];w1=(1-(1/k))/(1-(1/zz)) if zz>1 else 0;w1=min(max(w1,0),1);ax=.5*(1-w1)+fx*w1;ay=.5*(1-w1)+fy*w1;tx=W/2-ax*W*k;ty=H*(.47+.0*w1)-ay*hh*k
         M=np.float32([[g,0,tx],[0,g,ty]]);f=cv2.warpAffine(P[L],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0));y0,y1=int(np.clip(ty,0,H)),int(np.clip(ty+hh*k,0,H));x0,x1=int(np.clip(tx,0,W)),int(np.clip(tx+W*k,0,W))
-        o=bg.copy();o[y0:y1,x0:x1]=f[y0:y1,x0:x1];return o,None
+        o=bg.copy();o[y0:y1,x0:x1]=f[y0:y1,x0:x1];return o
     if s.get('card'):
         if s['id'] not in STILL:STILL[s['id']]=cv2.imread(f"{SH}/{s['id']}.jpg")
-        f=STILL[s['id']];zz=z/2;M=np.float32([[zz,0,W/2-f.shape[1]/2*zz],[0,zz,H*.36-f.shape[0]*.36*zz]]);return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT),None
-    nm=s['id']+('_c' if s.get('matte') else '');f=clip(nm).at(srct(s,u),bool(s.get('flow')))
+        f=STILL[s['id']];zz=z/2;M=np.float32([[zz,0,W/2-f.shape[1]/2*zz],[0,zz,H*.36-f.shape[0]*.36*zz]]);return cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT)
+    nm=s['id']+('_c' if s.get('clean') else '');f=clip(nm).at(srct(s,u),bool(s.get('flow')))
     if s['tr'][0]=='punch':z*=1+.10*(1-eo(u/.24))
     if s.get('shake') and u<.7:
         a=16*math.exp(-6*u);dx+=a*math.sin(u*70);dy+=a*math.cos(u*83);z*=1.02+.05*math.exp(-5*u)
     f=warp(f,z,dx,dy)
     if s.get('sink'):y0,y1=s['sink'];f=(f*(1-np.clip((np.arange(H,dtype=np.float32)/H-y0)/(y1-y0),0,1)**.8)[:,None,None]).astype(np.uint8)
-    if s.get('matte'):m=warp(clip(s['id']+'_m').at(srct(s,u)),z,dx,dy)[...,0]
     if s.get('pulse'):f=cv2.convertScaleAbs(f,alpha=math.exp(-u/D*1.7))
-    return f,m
+    return f
 rng=np.random.default_rng(7)
 GR=[cv2.GaussianBlur(rng.normal(0,1,(H+64,W+64)).astype(np.float32),(0,0),.8) for _ in range(5)];GR=[np.round(g/g.std()*3.1).astype(np.int16) for g in GR]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);R=np.sqrt(((xx-W/2)/(W*.78))**2+((yy-H*.47)/(H*.66))**2);VG=(1-.42*np.clip(R-.42,0,1)**1.5)[...,None]
@@ -133,28 +131,26 @@ def frame(n):
     t=n/FPS;k=None
     for j,s in enumerate(S):
         if s['t0']-1e-6<=t<s['t1']-1e-6:k=j
-    if k is None:return np.zeros((H,W,3),np.uint8),None,.0
-    s=S[k];f,m=body(s,t);u=t-s['t0'];nm,d=s['tr'];g=1.0
+    if k is None:return np.zeros((H,W,3),np.uint8)
+    s=S[k];f=body(s,t);u=t-s['t0'];nm,d=s['tr']
     if d and u<d and nm!='cut' and nm!='punch':
         p=u/d;prev=S[k-1] if k and abs(S[k-1]['t1']-s['t0'])<.01 else None
         if nm=='flash':f=screen(f.astype(np.float32),np.float32([205,232,250])*(1-p)**2*.9)
         elif nm=='dip':
-            if prev is not None and p<.42:f=body(prev,t)[0].astype(np.float32)*(1-p/.42);m=None
+            if prev is not None and p<.42:f=body(prev,t).astype(np.float32)*(1-p/.42)
             else:f=f.astype(np.float32)*ss((p-.42)/.58 if prev is not None else p)
         elif prev is not None:
-            a=body(prev,t)[0].astype(np.float32);x=f.astype(np.float32)
+            a=body(prev,t).astype(np.float32);x=f.astype(np.float32)
             if nm=='xf':q=ss(p);f=a*(1-q)+x*q
             elif nm=='leak':q=ss(p);f=screen(a*(1-q)+x*q,leak(p,s.get('seed',k))*math.sin(math.pi*p)*.95)
             elif nm=='page':f=page(a,x,p)
             elif nm=='whip':
                 q=ss(p);o=int(W*q);z=np.concatenate([a,x],1)[:,o:o+W];f=hblur(z,1+260*math.sin(math.pi*min(max(p,.08),.92)))
     f=np.asarray(f,np.float32)*VG
-    return f,m,g
-def finish(f,m,ov,n):
+    return f
+def finish(f,ov,n):
     if ov is not None:
         a=ov[...,3:].astype(np.float32)/255
-        if m is not None:
-            mk=1-m.astype(np.float32)/255;mk[int(H*.52):]=1;a=a*mk[...,None]
         f=f*(1-a)+ov[...,2::-1].astype(np.float32)*a
     r=np.random.default_rng(n);x,y=r.integers(0,64,2);g=GR[n%5][y:y+H,x:x+W]
     return np.clip(f+g[...,None]*(.55+.45*(1-f.mean(2,keepdims=True)/255)),0,255).astype(np.uint8)
@@ -169,12 +165,12 @@ if __name__=='__main__':
     if a.stills:
         os.makedirs(a.dir,exist_ok=True)
         for t in sorted(a.stills):
-            n=int(round(t*FPS));f,m,_=frame(n);ov=None if a.notitles else rd(titles(n,1));cv2.imwrite(f'{a.dir}/{t:07.2f}.jpg',cv2.resize(finish(f,m,ov,n),(540,960),interpolation=cv2.INTER_AREA))
+            n=int(round(t*FPS));f=frame(n);ov=None if a.notitles else rd(titles(n,1));cv2.imwrite(f'{a.dir}/{t:07.2f}.jpg',cv2.resize(finish(f,ov,n),(540,960),interpolation=cv2.INTER_AREA))
     elif a.range:
         f0,f1=a.range;tp=None if a.notitles else titles(f0,f1-f0)
         e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','ultrafast','-crf','6','-g','30',a.out],stdin=subprocess.PIPE)
         for n in range(f0,f1):
-            f,m,_=frame(n);e.stdin.write(finish(f,m,rd(tp),n).tobytes())
+            e.stdin.write(finish(frame(n),rd(tp),n).tobytes())
         e.stdin.close();e.wait()
     elif a.all:
         N=int(round(DUR*FPS));q=5;cut=[0,900,1330,1760,2600,N];O=os.path.join(HERE,'..','work')
