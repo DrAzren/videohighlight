@@ -114,7 +114,7 @@ def camera(t):p=pose(t);k=shake(t);return Cam(p[0],p[1],p[2],p[3],math.radians(p
 def away(t):          # the camera flies off along the timeline and comes back: the panels stay where they were
     return keys(t,[(8.02,0.),(8.95,-3400.,lambda x:ei(x,2.2)),(12.98,-3400.),(b21+.12,0.,lambda x:eo(x,2.6))])
 def monx(t):return away(t)+keys(t,[(3.35,0.),(4.25,-290.),(15.86,-290.),(16.5,-250.,ss5),(18.2,-210.),(19.0,-20.,ss),(20.6,-10.),(21.4,-290.,ss5),(b30,-290.),(b30+1.7,0.)])
-def msc(t):return keys(t,[(15.86,1.),(16.5,.60,ss5),(20.6,.62),(21.4,1.,ss5),(38.5,1.),(40.0,.85,ss5),(42.3,.85),(43.7,.64,ss5),(49.6,.66),(51.6,.90,ss5),(53.3,.90),(54.7,1.,ss5)])
+def msc(t):return keys(t,[(15.86,1.),(16.5,.60,ss5),(20.6,.62),(21.4,1.,ss5),(38.5,1.),(40.0,.85,ss5),(42.3,.85),(43.7,.64,ss5),(50.0,.66),(52.0,.90,ss5),(53.3,.90),(54.7,1.,ss5)])
 def mrot(t):return math.radians(keys(t,[(15.9,0.),(16.8,34.),(18.3,22.),(19.2,0.),(42.4,0.),(43.8,-30.),(46.8,-27.),(49.2,4.),(51.2,0.)]))          # the small monitor turns towards the camera
 def mlift(t):return keys(t,[(39.0,0.),(40.1,86.),(42.4,86.),(43.7,70.),(49.6,70.),(51.6,86.),(53.35,86.),(54.7,0.)])
 def monitor_plane(t):
