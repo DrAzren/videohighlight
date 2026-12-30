@@ -573,7 +573,7 @@ def closeline(c,cam,tl,f,t):
     k=ramp(f,.5,.85)*(1-ramp(t,b36+1.15,b36+1.75));w=lerp(tl.hw,40,ss5(ramp(t,b36+.95,b36+1.7)))
     if k>0:seg(c,cam,tl.pl.at(-w,2,3),tl.pl.at(w,2,3),4,k,1.4)
 # ================================================================== words over the picture (drawn without motion blur)
-CAP=[(8.15,10.35,'Every clip finds its place'),(16.45,18.25,'Every note takes shape'),(21.52,23.70,'Every cut lands on the beat'),(b28+.42,b29-.42,'Every frame finds its colour'),(b31-.15,b32-.35,'One year, one timeline')]
+CAP=[(8.42,10.35,'Every clip finds its place'),(16.45,18.25,'Every note takes shape'),(21.52,23.48,'Every cut lands on the beat'),(b28+.42,b29-.42,'Every frame finds its colour'),(b31-.15,b32-.35,'One year, one timeline')]
 CAPY=[262]*5
 def words(c,t):
     if t<2.7:title(c,camera(t),t,True)
