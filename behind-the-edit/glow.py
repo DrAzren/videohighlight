@@ -154,11 +154,12 @@ def g_wall(c,cam,tl,t,T):
     for l in WCL:
         k=int(l['id'][1:]);L=LLAND[l['id']];q=t-L;v,h=tl.lane(tl.nl-1-l['lane']) if tl.nl>4 else tl.v['ov'];w=(l['t1']-l['t0'])*tl.pps;C=tl.pl.at(tl.u(l['t0'])+min(w/2,300),v+h/2,10+(12+l['lane']*14));tx,ty=MX+(k%3)*180,MY+(k//3)*192
         if L-.40<t<L+.04:trail(c,cam,lambda q_:wallpos(l,clamp((q_-L+.40)/.40),tl,t)[0],min(t,L),.18,30,GOLD if k%3 else VIO,.65,11)
-        if 0<=q<.55 and T<46:          # only while the fifteen are on the monitor
-            a=(1-q/.55)**1.6;B_=mp.at(tx+90,ty+96,6);s=np.linspace(0,1,18)[:,None];hd=ss(q/.16);Q=C+(B_-C)*s*hd+np.array([0,-70,150.])*np.sin(math.pi*s*hd);ribbon(c,cam,Q,9,GOLD if k%3 else TEAL,.75*a,edge=np.ones(18)*.9)
+        if 0<=q<.55 and t<b24-.002:          # only while the fifteen are on the monitor
+            a=(1-q/.55)**1.6;B_=mp.at(tx+90,ty+96,6);s=np.linspace(0,1,18)[:,None];hd=ss(q/.16);Q=C+(B_-C)*s*hd+np.array([0,-70,150.])*np.sin(math.pi*s*hd)
+            if T<46:ribbon(c,cam,Q,9,GOLD if k%3 else TEAL,.75*a,edge=np.ones(18)*.9);sparks(c,cam,C,q,16,400+k,520,.42,900,tl.pl.N,1.1,GOLDL,2.6)
             with on(c,cam,mp.lift(3)):
                 for w_,b_ in((14,.16),(3.2,.95)):c.drawRect(R(tx+2,ty+2,176,188),P(GOLDL,b_*(1-ramp(q,.12,.5))*ramp(q,.03,.10),w=w_,blend=ADD))
-            sparks(c,cam,C,q,16,400+k,520,.42,900,tl.pl.N,1.1,GOLDL,2.6);sparks(c,cam,B_,q-.10,14,440+k,480,.42,500,mp.N,1.2,GOLDL,2.6)
+            sparks(c,cam,B_,q-.10,14,440+k,480,.42,500,mp.N,1.2,GOLDL,2.6)
 def crest(tl,T,b,hm,n=150,u0=-1250.,u1=6.):          # the top line of one row of the standing music
     v,h=tl.v['a1'];u=np.linspace(max(u0,-tl.hw),u1,n);Tq=tl.Tc+u/tl.pps;i=np.clip((Tq*HZ).astype(int),0,BND.shape[1]-1);A=BND[b][i];A=np.convolve(np.pad(A,4,'edge'),np.hanning(9)/np.hanning(9).sum(),'valid');age=np.clip(T-Tq,0,1.4);up=1-np.exp(-9*age)*np.cos(2*math.pi*3.2*age);H_=A**1.35*hm*(1.-.045*b)*up+10
     P_=tl.pl.O+u[:,None]*tl.pl.U+(v+8+(b+.35)*(h-16)/10)*tl.pl.V+H_[:,None]*tl.pl.N;return P_,vs((u-u[0])/260)*np.clip((T-Tq)/.05+1,0,1)*(.55+.45*A)
