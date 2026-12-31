@@ -257,26 +257,26 @@ def pixels(n):
 SCW=(-510.,1020.,350.);SCC=np.array([[255,92,78],[92,240,140],[92,150,255]],np.float32)          # the scope on the desk: left edge, width, height; its three colours
 _wt=np.linspace(b29,b29+1.4,421);_wq=np.array([wipe_q(float(x)) for x in _wt])
 def scope(c,cam,tl,t):
-    """the red, green and blue of the picture as an editor reads them: each pixel leaves the picture as the light passes it and flies to its own value on the scope"""
+    """the red, green and blue of the picture as an editor reads them: each column pours its pixels out of the lower edge of the picture as the light passes it (never over the people in it), and every pixel flies to its own value on the scope"""
     al=env(t,b29-.05,b30-.30,.3,.34);n=int(clamp(int((T0+t)*30+.3),2238,2401));A,Z=pixels(n);x=_cg[:,0]/180.;y=_cg[:,1]/320.;tx=np.interp(x,_wq,_wt);m=len(x);r=rn(1300,m);v=tl.V*.93;u0,wd,hg=SCW;w3=wd/3;mp,_=monitor_plane(t)
     if al<=.01:return
     for i in range(4):          # the frame of the scope: value lines at 0, 25, 50, 100
         q=(0,.25,.5,1.)[i];X,Y,D=cam.pt([tl.pl.at(u0-8,v,6+hg*q),tl.pl.at(u0+wd-10,v,6+hg*q)]);c.drawLine(float(X[0]),float(Y[0]),float(X[1]),float(Y[1]),P('#F6EFE0',.26*al,w=1.6,blend=ADD))
-    P0=mp.O+(MX+540*x)[:,None]*mp.U+(MY+960*y)[:,None]*mp.V+6*mp.N;pix=np.clip(Z*1.25+36,0,255);fall=ss(ramp(t,b30-.62,b30-.28))
+    P0=mp.O+(MX+540*x)[:,None]*mp.U+(MY+960*(.93+.07*y))[:,None]*mp.V+6*mp.N;pix=np.clip(Z*1.25+36,0,255);fall=ss(ramp(t,b30-.62,b30-.28))
     for k in range(3):
         L=Z[:,k]/255.;P1=tl.pl.O+(u0+k*w3+x*w3*.94)[:,None]*tl.pl.U+v*tl.pl.V+(8+L*hg*(1-fall))[:,None]*tl.pl.N;M_=P0*.35+P1*.65+np.array([0,-30,330.])+(r[:,2:5]-.5)*160;d=.50+.22*r[:,k]
         def at(q):e=np.clip(q,0,1)[:,None];e=e*e*(3-2*e);return (1-e)**2*P0+2*e*(1-e)*M_+e*e*P1
-        q=(t-tx-.10*r[:,5+k%3])/d;ok=q>0
+        q=(t-tx-.07*r[:,5+k%3]-.16*(1-y))/d;ok=q>0
         if not ok.any():continue
         X1,Y1,D1=cam.pt(at(q));X0,Y0,_=cam.pt(at(q-.03));f=np.clip(q,0,1);land=np.exp(-np.clip(q-1,0,9)*4.)*(q>=1);C=pix*(1-f[:,None]**3)+SCC[k]*f[:,None]**3+land[:,None]*90;zf=cam.f/np.maximum(D1,60);mv=q<1
-        a=np.where(mv,.62*np.clip(q*6,0,1),.40+.6*land)*al*ok;dots(c,X0,Y0,X1,Y1,(3.5+2.0*r[:,6])*zf*np.where(mv,1.2,1.),a,np.clip(C,0,255),0,a=1.5);s_=ok&(r[:,7]<.10);dots(c,X1[s_],Y1[s_],X1[s_],Y1[s_],9.*zf[s_],a[s_]*.8,np.clip(C[s_],0,255),1)
+        a=np.where(mv,.62*np.clip(q*3.4,0,1),.40+.6*land)*al*ok;dots(c,X0,Y0,X1,Y1,(3.5+2.0*r[:,6])*zf*np.where(mv,1.2,1.),a,np.clip(C,0,255),0,a=1.5);s_=ok&(r[:,7]<.10);dots(c,X1[s_],Y1[s_],X1[s_],Y1[s_],9.*zf[s_],a[s_]*.8,np.clip(C[s_],0,255),1)
 def g_colour(c,cam,tl,t,T):
     q=wipe_q(t);scope(c,cam,tl,t);r=grade_r(t);al=env(t,b29-.05,b30+.1,.45,.4)
     if r>0:
         for g in(-1,1):
             u=tl.u(T+g*r)
             if abs(u)<tl.hw:curtain(c,cam,tl,u,tl.v['v1'][0]-14,sum(tl.v['v1'])+14,230,.85*al,GOLD)
-    if 0<q<1:mp=monitor_plane(t)[0];sparks(c,cam,mp.at(MX+540*q,MY+960*hsh(int(t*30),5),10),(t*30)%1/30+.05,14,int(t*30)*3,420,.5,-200,mp.N,1.,GOLDL,2.6)
+    if 0<q<1:mp=monitor_plane(t)[0];sparks(c,cam,mp.at(MX+540*q,MY+960*(.72+.28*hsh(int(t*30),5)),10),(t*30)%1/30+.05,14,int(t*30)*3,420,.5,-200,mp.N,1.,GOLDL,2.6)
 TRAIN=['FORUM INTELEKTUAL DIRAJA','FROM A DREAM TO A BOOK.','MEET AND GREET','REACHING THE NEXT GENERATION.','15 INVITATIONS. ONE SHARED MISSION.','BREAKING THE SILENCE.','CHANGING THE CONVERSATION.','ONE MESSAGE.','COUNTLESS CONNECTIONS.','IT WAS ALWAYS ABOUT THE PEOPLE.','IT IS A MISSION.']
 assert all(any(x['text']==s for x in TXT) for s in TRAIN)          # only titles that are in the finished film
 @functools.lru_cache(1)
