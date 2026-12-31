@@ -241,7 +241,7 @@ def screen(t,nf):
     if t<b24-.002:q=wallT(nf/30);return STG('grade',int(clamp(q*30+.3,1281,1360))),q,dict(lum=.22+.78*ramp(t,WL,WL+.14))
     if t<b26:return STG('cut',int(clamp(n,1922,2091))),T,{}          # the new shot from its first picture, on the beat
     if t<b27:q=Tp(t);return pic('clean',int(clamp(q,0,113)*30),1),q,{}
-    if t<b29:return STG('trans',int(clamp(n,2080,2401))),T,{}
+    if t<b29:return STG('trans',int(clamp(n,2162,2401))),T,{}          # starts with the shot that begins on this beat
     if t<b29+1.5:q=wipe_q(t);return STG('trans',int(clamp(n,2080,2401))),T,dict(wipe=(STG('grade',int(clamp(n,2238,2401))),q)) if q>0 else {}
     if t<b30-.002:return STG('grade',int(clamp(n,2238,2401))),T,{}
     if t<b32-.06:return STG('film',int(clamp(n,2318,2569))),T,{}
