@@ -4,7 +4,7 @@ import sys
 RC=os.path.join(HERE,'..','recap');sys.path.insert(0,RC)
 from edl import b
 PJ=json.load(open(os.path.join(AS,'project.json')));TK=dict(np.load(os.path.join(AS,'tracks.npz')));HZ=120
-T0=b(16);END=113.6-T0                                   # this film runs on the last 70.9 s of the recap's soundtrack, note for note
+T0=b(20);END=60.                                        # this film runs on the last minute of the recap's soundtrack, note for note
 B=lambda bar,beat=0:b(bar,beat)-T0                      # bar and beat of the recap -> seconds here
 SHOTS=[s for s in PJ['shots']];SID={s['id']:s for s in SHOTS};LAY=PJ['layers']
 CO=dict(v1=('#56708c','#2a3441'),ov=('#6a78b8','#2b3152'),t1=('#e3b75f','#c9973f'),t2=('#b8955a','#8f6f38'),fx=('#8d7bbb','#5d4f86'),lk=('#7a6aa8','#463b69'),a1=('#8fe6d6','#17443f'),a2=('#9fb6ff','#26365f'),a3=('#cfe8c2','#34492f'),a4=('#ffbca5','#6a3529'),a5=('#ffb6c8','#5e3140'))
@@ -78,12 +78,14 @@ def panel(c,w,h,r=22,a=1.,top='#1d2026',bot='#131519',edge=.10,sh=1.):
     c.drawRRect(rr(.8,.8,w-1.6,h-1.6,r-.8),_edge(w,h,edge*a))
 def _edge(w,h,e):p=grad(0,0,w*.2,h,[('#fff0cf',e*2.4),('#ffffff',e*.7),('#ffffff',e*.45)],[0,.25,1]);p.setStyle(skia.Paint.kStroke_Style);p.setStrokeWidth(1.6);return p
 MW,MH,MX,MY=580,1106,20,62          # monitor panel, and where the 540 x 960 picture sits in it
-def monitor(c,img,T,play=True,a=1.,prev=None,wipe=None,lum=1.,glowa=0.,tot=113.6,ui=1.,title='Preview'):
+def monitor(c,img,T,play=True,a=1.,prev=None,wipe=None,lum=1.,glowa=0.,tot=113.6,ui=1.,title='Preview',rim=0.):
     """img: the picture. wipe: (second picture, 0..1): everything left of the gold line shows the second one"""
     if ui>0:
         panel(c,MW,MH,24,a*ui)
+        if rim>0:          # its frame glows with the music
+            for w_,b_ in((26,.05),(12,.12),(4.2,.40)):c.drawRRect(rr(.8,.8,MW-1.6,MH-1.6,23),P(GOLD,clamp(b_*rim),w=w_,blend=ADD))
         text(c,title,MX+4,42,27,INK2,a*ui,UIB);text(c,'1080 × 1920',MW-MX-4,42,24,INK3,a*ui,al=1)
-        y=MY+960+50;text(c,tc(T),MX+4,y,30,GOLD,a*ui,UIB,tn=True);text(c,tc(tot),MW-MX-4,y,27,INK3,a*ui,tn=True,al=1);icon(c,'pause' if play else 'play',MW/2,y-10,34,INK,a*ui)
+        y=MY+960+50;text(c,tc(T),MX+4,y,30,GOLD,a*ui,UIB,tn=True);text(c,tc(tot),MW-MX-4,y,27,INK3,a*ui,tn=True,al=1);icon(c,'pause' if play else 'play',MW/2,y-10,34,INK,a*ui);c.drawRect(R(MX,MY+965,540,3),P('#ffffff',.14*a*ui));c.drawRect(R(MX,MY+965,540*clamp(T/tot),3),P(GOLD,.95*a*ui))
     if glowa>0:lit(c,glow('#8a7a5a',1.4),MX-300,MY-240,1140,1440,glowa*.35)
     c.save();c.clipRRect(rr(MX,MY,540,960,10*ui),True)
     c.drawRect(R(MX,MY,540,960),P('#050506'))
@@ -117,7 +119,8 @@ ROW=['t1','t2','fx','lk','ov','v1','a1','a2','a3','a4','a5'];RUL=46;GAP=7
 class TL:
     """geometry of the timeline at one moment: film time T sits at u=(T-Tc)*pps, rows are stacked along v"""
     def __init__(s,pps,Tc,ht,nl=3,hw=560,tilt=50,O=(0,0,40)):
-        s.pps,s.Tc,s.nl,s.hw=pps,Tc,nl,hw;a=math.radians(tilt);s.pl=Plane(np.array(O,float),(1,0,0),(0,math.cos(a),math.sin(a)));s.v={};v=RUL+8
+        s.pps,s.Tc,s.nl,s.hw=pps,Tc,nl,hw;s.z=dict.fromkeys(ROW,0.);s.ex=0.;a=math.radians(tilt)          # z: how far each row hangs above the desk, ex: how far they have come apart
+        s.pl=Plane(np.array(O,float),(1,0,0),(0,math.cos(a),math.sin(a)));s.v={};v=RUL+8
         for r in ROW:
             h=ht[r];s.v[r]=(v,h);v+=h+(GAP if h>3 else GAP*h/3)
         s.V=v+6
@@ -127,18 +130,29 @@ class TL:
     def lane(s,k):v,h=s.v['ov'];q=h/s.nl;return v+k*q,q-min(3,q*.18)
     def span(s,cam,m=1.):          # film time on screen (coarse, for skipping what is out of view)
         return s.T(-s.hw),s.T(s.hw)
-def base(c,cam,tl,a=1.,heads=1.,grid=1.,openq=None):
-    """the empty timeline: panel, rows, ruler. openq: row -> 0..1 while the workspace unfolds"""
+def base(c,cam,tl,a=1.,heads=1.,grid=1.,openq=None,beat=0.):
+    """the empty timeline: panel, rows, ruler. openq: row -> 0..1 while the workspace unfolds; beat: how hard the music hits right now"""
     q=lambda r:1. if openq is None else openq.get(r,1.);hw=tl.hw
     with on(c,cam,tl.pl):
-        x,y=-hw,-10;w,h=2*hw,tl.V+22
-        shadow(c,x-10,y+16,w+20,h+30,110,.8*a);c.drawRRect(rr(x,y,w,h,24),grad(0,y,0,y+h,[('#191c21',a),('#0f1114',a)]));c.translate(x,y);c.drawRRect(rr(.8,.8,w-1.6,h-1.6,23),_edge(w,h,.11*a));c.translate(-x,-y)
+        x,y=-hw,-10;w,h=2*hw,tl.V+22;H_=rr(x,y,w,h,24)
+        shadow(c,x-10,y+16,w+20,h+30,110,.8*a);c.drawRRect(H_,grad(0,y,0,y+h,[('#1b1f26',.96*a),('#0e1014',.97*a)]))
+        c.save();c.clipRRect(H_,True);lit(c,glow('#3d5f86',1.4),x-w*.1,y-h*.75,w*.8,h*1.5,.30*a);lit(c,glow('#8a6526',1.4),x+w*.42,y+h*.15,w*.75,h*1.5,(.16+.22*beat)*a);c.restore()
+        c.translate(x,y);c.drawRRect(rr(.8,.8,w-1.6,h-1.6,23),_edge(w,h,.14*a));c.translate(-x,-y);p=grad(-hw,0,hw,0,[(GOLD,0),(GOLDL,(.30+.70*beat)*a),(GOLD,0)],blend=ADD);c.drawRect(R(x+26,y+h-2.6,w-52,2.6),p);c.drawRect(R(x+26,y,w-52,1.8),p)
+        if tl.ex>.3:return
         for r in ROW:
             v,hh=tl.v[r];k=q(r)
             if hh<2 or k<=0:continue
-            aud=r[0]=='a';c.drawRect(R(-hw+3,v,(2*hw-6)*k,hh),grad(0,v,0,v+hh,[('#ffffff',(.050 if not aud else .036)*a),('#ffffff',(.026 if not aud else .020)*a)]))
+            aud=r[0]=='a';f=1-clamp(tl.ex/.3);c.drawRect(R(-hw+3,v,(2*hw-6)*k,hh),grad(0,v,0,v+hh,[('#ffffff',(.046 if not aud else .036)*a*f),('#ffffff',(.031 if not aud else .024)*a*f)]))
+            if 0<k<1:lit(c,glow(CO[r][0],2.),-hw+3+(2*hw-6)*k-90,v+hh/2-60,180,120,.9*a*(1-k*.4));c.drawRect(R(-hw+3,v+hh-2,(2*hw-6)*k,2),grad(-hw+3,0,-hw+3+(2*hw-6)*k,0,[(CO[r][0],0),(CO[r][0],.9*a)]))
             if r=='ov' and hh>8:
-                for i in range(1,int(math.ceil(tl.nl))):c.drawRect(R(-hw+3,v+hh/tl.nl*i-1.4,(2*hw-6)*k,1.2),P('#000000',.35*a))
+                for i in range(1,int(math.ceil(tl.nl))):c.drawRect(R(-hw+3,v+hh/tl.nl*i-1.4,(2*hw-6)*k,1.2),P('#000000',.35*a*f))
+def glass(c,cam,tl,r,a=1.):
+    """one row of the timeline as its own sheet of glass, hanging above the desk"""
+    v,h=tl.v[r];k=ss(tl.ex/.35)*a
+    if k<=.01 or h<3:return
+    hw=tl.hw;col=CO[r][0]
+    with on(c,cam,tl.pl.lift(tl.z[r]-1)):
+        shadow(c,-hw+20,v+8,2*hw-40,h+4,26,.42*k);q=rr(-hw+3,v-3,2*hw-6,h+6,10);c.drawRRect(q,grad(0,v,0,v+h,[('#20262f',.86*k),('#12151b',.86*k)]));lit(c,beam(col,1.6),-hw*.9,v-3,hw*1.8,h+6,.16*k);c.drawRRect(q,P(col,.62*k,w=1.8));c.drawRect(R(-hw+12,v+h+1.4,2*hw-24,2.4),grad(-hw,0,hw,0,[(col,0),('#ffffff',.85*k),(col,0)],blend=ADD))
 def ruler(c,cam,tl,a=1.,mk=None,limit=None):
     """time scale; mk(T) -> 0..1 strength of the beat marker at film time T"""
     A,Z=tl.span(cam);A=max(A,0);Z=min(Z,limit or 113.6)
@@ -158,8 +172,8 @@ def ruler(c,cam,tl,a=1.,mk=None,limit=None):
         c.restore()
 def heads(c,cam,tl,a=1.,openq=None):
     if a<=0:return
-    with on(c,cam,tl.pl):
-        for r in ROW:
+    for r in ROW:
+        with on(c,cam,tl.pl.lift(tl.z[r])):
             v,h=tl.v[r];k=1. if openq is None else openq.get(r,1.)
             if h<17 or k<=.02:continue
             x=-tl.hw+10;c.drawRRect(rr(x,v,74,h,8),P('#23272e',a*k));s=min(26,h*.62)
@@ -183,11 +197,12 @@ def strip(c,w,h,get,t0,pps,asp=9/16,a=1.,clipx=(-1e9,1e9)):
 def film(red=2,step=4,name='clean',a=0,z=3399):return lambda T:pic(name,int(clamp(int(T*30/step)*step,a,z)),red)
 def shotfilm(s,red=2,step=4,name='clean'):a,z=int(math.ceil(s['t0']*30-1e-3)),int(s['t1']*30-1e-3)-1;return lambda T:pic(name,int(clamp(int(T*30/step)*step,a,z)),red)
 def layfilm(l,step=6):return lambda T:pic('layers',f"{l['id']}|{int(clamp(int((T-l['t0'])*30/step)*step,0,78))}",1)
-def slab(c,cam,pl,w,h,th,face,side='#0c0f13',a=1.):
-    """a clip with thickness: pl is its top face"""
-    if th>.6:
+def slab(c,cam,pl,w,h,th,face,side='#0c0f13',a=1.,part=''):
+    """a clip with thickness: pl is its top face; part draws only its 'side' or only its 'face'"""
+    if th>.6 and part!='face':
         with on(c,cam,Plane(pl.at(0,h),pl.U,-pl.N)):c.drawRect(R(0,0,w,th),P(side,a))
-    with on(c,cam,pl):face(c)
+    if part!='side':
+        with on(c,cam,pl):face(c)
 def named(c,name,x,y,sz,room,col=INK,a=1.,face=UIB):
     """a clip's name: shown once its first word fits, and softly faded at the end where the clip is too short for all of it"""
     w=face.width(name,sz);one=face.width(name.split(' ')[0],sz);a*=clamp((room-max(one,min(w,3.8*sz))+8)/8)
@@ -260,6 +275,7 @@ def playhead(c,cam,tl,T,a=1.,curtain=1.,pulse=0.,head=1.,v1=None):
     with on(c,cam,pl):
         lit(c,beam(GOLD,2.6),u-150,0,300,V,a*(.13+.22*pulse));lit(c,beam(GOLD,2.0),u-26,-4,52,V+8,a*(.42+.4*pulse))
     if curtain>0:
+        d=tl.pl.at(u,V/2)-cam.C;curtain*=clamp(.30+1.6*abs(float(d@tl.pl.U))/float(np.linalg.norm(d)))
         with on(c,cam,Plane(tl.pl.at(u,0,3),tl.pl.V,tl.pl.N)):
             p=grad(0,0,0,150,[(GOLD,.34*a*curtain),(GOLD,.10*a*curtain),(GOLD,0.)],[0,.35,1],ADD);c.drawRect(R(0,0,V,150),p)
     with on(c,cam,pl):

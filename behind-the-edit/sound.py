@@ -4,7 +4,7 @@ import sys,wave,json,subprocess,numpy as np
 from scipy import signal as S
 import film as F
 from engine import *
-SR=48000;OUT='../work/bte/mix_bte.wav';N=int(round(F.b20*0+(113.6-F.T0)*SR));rng=np.random.default_rng(26)
+SR=48000;OUT='../work/bte/mix_bte.wav';N=int(round(F.END*SR));rng=np.random.default_rng(26)
 def load(p):
     r=subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,2).astype(np.float64)
 def band(x,a,z,o=2):return S.sosfilt(S.butter(o,[a,min(z,SR*.47)],'band',fs=SR,output='sos'),x,axis=0)
@@ -24,24 +24,22 @@ def whoosh(d,lo=350,hi=2600,pk=.55):          # air moving past: a band of noise
         c=lo*(hi/lo)**(k/(K-1));g=np.exp(-((np.log(c)-np.log(lo*(hi/lo)**e))**2)/.35);o+=band(x,c*.75,c*1.35,1)*g
     return o*e
 def events():
-    E=[]
-    for k in range(15):E.append((3.60+k*.05,'tick',.55,.25))                                   # cards into the library
-    for i,L in F.FIRST:E.append((L,'snap',.95,-.15+.15*i))                                     # the first three clips
+    E=[(3.60+k*.05,'tick',.55,.25) for k in range(15)]                                          # cards into the library
+    E+=[(L,'snap',.95,-.15+.15*i) for i,L in F.FIRST]                                           # the first three clips
     last=0
     for i,L in sorted(F.LAND.items(),key=lambda x:x[1]):
-        if 8.02<L<10.6 and L-last>.045:E.append((L,'deal',.60,.30));last=L                      # the whole film is dealt out
-    for x in F.CUTT:E.append((x,'snip',1.05,0.))                                                # six cuts
-    for j in range(15):E.append((F.b21+j*F.ST16,'wall',.60,-.1+.02*j))                          # fifteen layers
-    for j,o in F.OFFS.items():
-        x=F.SHOTS[j]['t0']-F.T0
-        if F.b22<x<F.b24+.4:E.append((x,'snap',.70,0.))                                         # cuts pulled onto the beat
-    E.append((F.HOOKC,'snip',1.,.05))
-    for a in F.AUD:
-        if a['row']=='a2':E.append((F.born(a)+.02,'snap',.8,.1))
-    for T,L in F.NEAR[:5]:E.append((L,'snap',.85,0.))                                           # transitions dropped onto their cuts
-    E.append((F.b29+.30,'snap',.95,-.1))                                                        # the title
-    for i in range(len(F.FLAGS)):E.append((F.b31+.50+i*.16,'tick',.6,-.4+.16*i))                # chapter markers
-    for t,d,g in((2.98,.62,.8),(8.30,.70,.7),(10.46,.46,.7),(13.20,.55,.75),(24.22,.50,.75),(26.80,.52,.7),(42.46,.50,.7),(53.95,.90,.8)):E.append((t,('air',d),g,0.))
+        if F.D0+.02<L<F.D1+.02 and L-last>.045:E.append((L,'deal',.60,.30));last=L              # the whole film is dealt out
+    E+=[(x,'snip',1.05,0.) for x in F.CUTT]+[(F.CUTT[j]+.13,('air',.34),.45,-.35) for j in(0,2,4)] # six cuts; the pieces that go turn to dust
+    E+=[(L,'wall',.60,-.1+.02*j) for j,L in enumerate(sorted(L for k,L in F.LLAND.items() if k[0]=='w'))]          # fifteen layers
+    E+=[(F.SHOTS[j]['t0']-F.T0,'snap',.70,0.) for j in F.OFFS]                                  # cuts pulled onto the beat
+    E.append((F.HOOKC,'snip',1.,.05));E+=[(F.born(a)+.02,'snap',.8,.1) for a in F.AUD if a['row']=='a2']
+    E+=[(L,'snap',.85,0.) for T,L in F.NEAR[:5]]                                                # transitions dropped onto their cuts
+    E.append((F.TLAND,'snap',.95,-.1))                                                          # the title
+    E+=[(F.flagt(T),'tick',.6,-.4+.16*i) for i,(_,T) in enumerate(F.FLAGS)]                     # chapter markers
+    last=0
+    for L in sorted(F.RABS):
+        if L+.22-last>.075:E.append((L+.22,'deal',.34,0.));last=L+.22                           # every clip goes into the picture
+    for t,d,g in((2.98,.62,.8),(4.46,.50,.6),(6.10,.50,.65),(7.34,.42,.65),(9.18,.46,.7),(16.12,.50,.7),(18.72,.50,.7),(26.35,.55,.6),(29.95,1.10,.75),(41.10,.90,.6),(43.95,1.10,.75),(53.45,.80,.6)):E.append((t,('air',d),g,0.))
     return sorted(E,key=lambda e:e[0])
 def tone(k,i):
     if k=='tick':return tick(3300+500*(i%3),.006)
@@ -49,10 +47,10 @@ def tone(k,i):
     if k=='wall':return tick(1900+150*i,.012)
     return snap(2300+260*(i%4)) if k=='snap' else snip()
 def main():
-    m=load('../work/mix.wav')[int(round(F.T0*SR)):][:N];assert len(m)==N,(len(m),N)
+    m=load('../work/mix.wav')[int(round(F.T0*SR)):][:N];f=int(.02*SR);m=m.copy();m[-f:]*=np.linspace(1,0,f)[:,None];assert len(m)==N,(len(m),N)
     ui=np.zeros_like(m);cnt={};mb=band(m.mean(1),1500,9000);log=[]
     for t,k,g,pan in events():
-        if isinstance(k,tuple):x=whoosh(k[1]);at=int((t-k[1]*.55)*SR);w=band(m.mean(1)[max(at,0):at+len(x)],300,3200);rf=np.sqrt(np.mean(w**2));me=np.sqrt(np.mean(band(x,300,3200)**2));lv=np.clip(rf*g*.55/me*np.abs(x).max(),.012,.085)
+        if isinstance(k,tuple):x=whoosh(k[1]);at=int((t-k[1]*.55)*SR);w=band(m.mean(1)[max(at,0):at+len(x)],300,3200);rf=np.sqrt(np.mean(w**2));me=np.sqrt(np.mean(band(x,300,3200)**2));lv=np.clip(rf*g*.55/me*np.abs(x).max(),.012,.085*min(1,g/.6))
         else:
             i=cnt.get(k,0);cnt[k]=i+1;x=tone(k,i);at=int(t*SR);n=int(.03*SR);rf=np.sqrt(np.mean(mb[max(at-n,0):at+n]**2));me=np.sqrt(np.mean(band(x,1500,9000)[:n]**2));lv=np.clip(rf*g*1.5/me*np.abs(x).max(),.022,.14)
         x=x/np.abs(x).max()*lv;at=max(at,0);x=x[:N-at];L,Rr=np.cos((pan+1)*np.pi/4),np.sin((pan+1)*np.pi/4);ui[at:at+len(x),0]+=x*L*1.2;ui[at:at+len(x),1]+=x*Rr*1.2;log.append((round(t,3),k if isinstance(k,str) else 'air',round(20*np.log10(lv),1)))

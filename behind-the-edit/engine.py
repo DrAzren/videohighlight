@@ -75,7 +75,7 @@ class Reel:
         s.ix=json.load(open(s.p+'.json'));s.b=np.memmap(s.p+'.bin',np.uint8,'r')
     def has(s,k):return str(k) in s.ix
     def raw(s,k,red=1):o,n=s.ix[str(k)];return cv2.imdecode(np.asarray(s.b[o:o+n]),{1:cv2.IMREAD_COLOR,2:cv2.IMREAD_REDUCED_COLOR_2,4:cv2.IMREAD_REDUCED_COLOR_4}[red])
-@functools.lru_cache(8)
+@functools.lru_cache(32)
 def reel(n):return Reel(n)
 @functools.lru_cache(900)
 def pic(n,k,red=1):return toimg(reel(n).raw(k,red),red<4)

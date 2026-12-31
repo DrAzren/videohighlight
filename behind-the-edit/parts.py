@@ -13,7 +13,7 @@ def tabs(c,w,act,a=1.):
 def level(arr,T0,T1):a,z=int(max(T0,0)*HZ),int(max(T1,0)*HZ)+1;return float(arr[a:z].max()) if a<len(arr) else 0.
 _bands=os.path.join(AS,'bands.npy');BND=np.load(_bands) if os.path.exists(_bands) else np.zeros((10,13632),np.float32)
 def _ch(h):return np.array([int(h[i:i+2],16) for i in(1,3,5)],float)
-CTY=np.array([_ch(q_) for q_ in('#12695f','#17796d','#1c8b7d','#23a08f','#2fb5a2','#45c9b5','#66dac8','#8feadb','#b9f6ea','#e2fff8')])
+CTY=np.array([_ch(q_) for q_ in('#d8902c','#e0a63f','#cdb355','#86bf80','#35b79c','#33c4b4','#4fc3dc','#6fa8f2','#9488f6','#c08df8')])          # bass gold, middle teal, treble violet
 _IX=None
 def city(c,cam,tl,T,hmax=300,step=9.,row='a1',u0=None,u1=None,flat=0.,alpha=1.):
     """the soundtrack standing up: ten rows from bass (back) to treble (front), one bar per moment; bars rise as the playhead T passes them"""
@@ -22,14 +22,14 @@ def city(c,cam,tl,T,hmax=300,step=9.,row='a1',u0=None,u1=None,flat=0.,alpha=1.):
     J=np.arange(max(int(math.floor(tl.T(u0)/dt)),0),min(int(math.ceil(tl.T(u1)/dt)),int(113.5/dt)))
     if len(J)<2:return
     ux=float(np.dot(cam.C-pl.O,pl.U));side=ux>0;t=J*dt;u=tl.u(t);o=np.argsort(-np.abs(u-ux));t,u=t[o],u[o];nb=len(BND);m=len(t)
-    i0=np.clip((t*HZ).astype(int),0,BND.shape[1]-1);w=max(int(dt*HZ),1);age=T-t;up=np.where(age<=0,0,np.where(age>1.4,1,1-np.exp(-9*np.maximum(age,0))*np.cos(2*math.pi*3.2*np.maximum(age,0))));hot=np.where(age>0,np.exp(-np.maximum(age,0)*3.2),0)
+    i0=np.clip((t*HZ).astype(int),0,BND.shape[1]-1);w=max(int(dt*HZ),1);age=T-t;up=np.where(age<=0,0,np.where(age>1.4,1,1-np.exp(-9*np.maximum(age,0))*np.cos(2*math.pi*3.2*np.maximum(age,0))));hot=np.where(age>0,np.exp(-np.maximum(age,0)*5.),0)
     dep=(h-16)/nb;bw=step*.74;L=np.clip(1.08-np.abs(u)/1500,.35,1)
     if _IX is None:_IX=[i*4+k for i in range(4000) for k in(0,1,2,0,2,3)]
     for b in range(nb):
         A=BND[b][i0]
         for q in range(1,w):A=np.maximum(A,BND[b][np.minimum(i0+q,BND.shape[1]-1)])
-        k=1.0-.045*b;H=np.maximum(A**1.35*hmax*k*(1-flat)*up,2.4);v0=v+8+b*dep;v1=v0+dep*.70
-        g=np.clip(H/hmax,0,1)[:,None];col=CTY[b]*(.62+.55*g)*L[:,None];gold=_ch('#FFE3A0');hh=(hot*.85)[:,None];col=col*(1-hh)+gold*hh;idle=(age<=0);col[idle]=CTY[b]*.30*L[idle][:,None]
+        k=1.0-.045*b;H=np.maximum(A**1.35*abs(hmax)*k*(1-flat)*up,2.4)*(1 if hmax>=0 else -1);v0=v+8+b*dep;v1=v0+dep*.70
+        g=np.clip(H/hmax,0,1)[:,None]*(1 if hmax>=0 else .4);col=CTY[b]*(.62+.55*g)*L[:,None];gold=_ch('#FFE3A0');hh=(hot*.72)[:,None];col=col*(1-hh)+gold*hh;idle=(age<=0);col[idle]=CTY[b]*.30*L[idle][:,None]
         a_,b_=u,u+bw;x=b_ if side else a_;O=np.zeros(m);P3=np.stack([np.stack(s,1) for s in((x,O+v0,O),(x,O+v1,O),(x,O+v1,H),(x,O+v0,H),(a_,O+v1,O),(b_,O+v1,O),(b_,O+v1,H),(a_,O+v1,H),(a_,O+v0,H),(b_,O+v0,H),(b_,O+v1,H),(a_,O+v1,H))],1)
         sh=np.array([.20,.20,.66,.66,.26,.26,.98,.98,1.22,1.22,1.22,1.22]);C=np.clip(col[:,None,:]*sh[None,:,None],0,255).astype(int)
         X,Y,Z=cam.pt(pl.O+P3[...,0].reshape(-1,1)*pl.U+P3[...,1].reshape(-1,1)*pl.V+P3[...,2].reshape(-1,1)*pl.N);ok=(Z.reshape(-1,4)>40).all(1)&(X.reshape(-1,4).max(1)>-60)&(X.reshape(-1,4).min(1)<W+60)&(Y.reshape(-1,4).min(1)<H_+60)&(Y.reshape(-1,4).max(1)>-60)

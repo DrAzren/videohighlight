@@ -4,6 +4,7 @@
   python frames.py raw         the montage shots again, before the colour grade (for the before/after)
   python frames.py stage X A B monitor frames of one stage of the edit: cut (ungraded, hard cuts), trans (ungraded, with transitions), grade (graded, with transitions)
   python frames.py hall        the long hall recording that is cut on screen
+  python frames.py scrub       the same recording, larger, for the preview at the line, and the level of its sound
   python frames.py film A B    monitor frames of the finished film itself"""
 import os,sys,pickle,shutil,subprocess
 import numpy as np,cv2
@@ -47,8 +48,8 @@ def main():
             f=R.frame(n) if w!='cut' else np.asarray(R.frame(n))
             d[n]=jpg(cv2.resize(np.clip(f,0,255).astype(np.uint8),(720,1280),interpolation=cv2.INTER_AREA),92)
         save(f'{w}_{x:04d}',d)
-    if m=='sweep':          # the sixteen moments the monitor shows while the playhead crosses the finished film
-        import film as F;N=sorted({int(F.sweep_T(F.b32+k/60)*30) for k in range(int((F.b36-F.b32)*60)+1)});d={};runs=[]
+    if m=='sweep':          # the twelve moments the monitor shows while the playhead crosses the finished film
+        import film as F;N=sorted({int(F.sweep_T(F.b32+k/120)*30) for k in range(int((F.b35-F.b32)*120)+2)});d={};runs=[]
         for n in N:
             if runs and n-runs[-1][1]<=2:runs[-1][1]=n
             else:runs.append([n,n])
@@ -60,6 +61,13 @@ def main():
         import prep as P;f=P.path(158);q=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-an','-vf',f'fps=15,scale=270:480:flags=area,format=gbrp16le,lut3d={P.G}/look.cube:interp=tetrahedral,format=bgr24','-f','rawvideo','-'],stdout=subprocess.PIPE);d={};n=0
         while len(b:=q.stdout.read(270*480*3))==270*480*3:d[n]=jpg(np.frombuffer(b,np.uint8).reshape(480,270,3));n+=1
         save('hall',d)
+    if m=='scrub':          # the same recording, larger, for the little preview that follows the line while it is cut, and the level of its own sound 120 times a second
+        import prep as P;f=P.path(158);a_,z_=120,408;p=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-an','-vf',f'fps=15,select=between(n\\,{a_}\\,{z_}),scale=540:960:flags=area,format=gbrp16le,lut3d={P.G}/look.cube:interp=tetrahedral,format=bgr24','-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE);d={}
+        for n in range(a_,z_+1):
+            b=p.stdout.read(540*960*3)
+            if len(b)<540*960*3:break
+            d[n]=jpg(np.frombuffer(b,np.uint8).reshape(960,540,3),88)
+        save('scrub',d);x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-vn','-ac','1','-ar','24000','-f','f32le','-'],stdout=subprocess.PIPE,check=True).stdout,np.float32);n=len(x)//200;e=np.sqrt((x[:n*200].reshape(n,200)**2).mean(1));e=np.clip(e/np.percentile(e,99.5),0,1.15);np.save(os.path.join(OUT,'hallsnd.npy'),e.astype(np.float32));print('sound',n/120,'s')
     if m=='film':
         x,z=int(a[0]),int(a[1]);p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{x/30-.004:.4f}','-i',MASTER,'-frames:v',str(z-x),'-vf','scale=720:1280:flags=area:in_color_matrix=bt709,format=bgr24','-f','rawvideo','-'],stdout=subprocess.PIPE);d={}
         for n in range(x,z):d[n]=jpg(np.frombuffer(p.stdout.read(720*1280*3),np.uint8).reshape(1280,720,3),92)
