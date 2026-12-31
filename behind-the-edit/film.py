@@ -322,7 +322,7 @@ def scrub(c,cam,tl,t):          # the frame under the line, shown large beside i
     if k<=.02:return
     a=math.radians(-13);w=lerp(118,176,k);h=w*16/9;M=np.stack([cam.R*math.cos(a)+cam.F*math.sin(a),cam.D,-cam.F*math.cos(a)+cam.R*math.sin(a)],1);C=tl.pl.at(0,tl.v['v1'][0]-14,18)+cam.R*(w/2+30)-cam.D*(h/2+4+30*(1-k));fl=max([math.exp(-(t-x)*9) for x in CUTT if t>=x],default=0.)
     with on(c,cam,card(C,M,w,h)):
-        shadow(c,5,14,w-10,h-6,36,.6*k);c.drawPath(poly([(1,h-40),(-15,h-27),(1,h-14)]),P(GOLD,.9*k));picture(c,pic('scrub',int(clamp(src_t(t)*15,120,408)),1),w,h,k,.35*fl,10,.3);c.drawRRect(rr(.8,.8,w-1.6,h-1.6,10),P(GOLD,(.75+.25*fl)*k,w=2.6))
+        shadow(c,5,14,w-10,h-6,36,.6*k);c.drawPath(poly([(1,h-40),(-15,h-27),(1,h-14)]),P(GOLD,.9*k));picture(c,pic('scrub',int(clamp(src_t(t)*15,120,408)),1),w,h,k,.12*fl,10,.3);c.drawRRect(rr(.8,.8,w-1.6,h-1.6,10),P(GOLD,(.75+.25*fl)*k,w=2.6))
 # the long hall recording and its pieces
 def raw(c,cam,tl,t,A,Z):          # the long hall recording and its pieces
     if not D1-.12<t<KB+.60:return
@@ -356,7 +356,7 @@ def raw(c,cam,tl,t,A,Z):          # the long hall recording and its pieces
             cc.drawRRect(rr(.8,.8,w-1.6,hs-1.6,8),P('#ffffff',.16*al,w=1.2) if sel<=0 else P(GOLD,al*sel,w=4))
         slab(c,cam,Plane(pl.at(0,h+7,-2),pl.U,pl.V),w,hs,9*al,under,a=al);slab(c,cam,pl,w,h,11*al,face,a=al)
         if keep and 0<=q<.5:
-            with on(c,cam,pl.lift(1)):c.drawRRect(rr(0,0,w,h,9),P('#fff0c8',.24*math.exp(-q*9)))
+            with on(c,cam,pl.lift(1)):c.drawRRect(rr(0,0,w,h,9),P('#fff0c8',.09*math.exp(-q*9)))
     for k,x in enumerate(CUTT):blade(c,cam,tl.pl.lift(14),tl.u(RAW0+CUTS_[k]),v,h,t-x)
 FD=lambda i:.55 if i==0 else .46 if i<3 else .50
 def frameof(pl):return np.stack([pl.U,pl.V,pl.N],1)

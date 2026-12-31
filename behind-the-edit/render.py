@@ -11,7 +11,10 @@ def samples(n):          # more sub-frames when the picture moves fast
     if 4.2<t<5.3:X,Y,Z=p.pt([(300,-600,0)]);U,V,_=q.pt([(300,-600-scroll(t+.5/FPS)+scroll(t),0)]);m=max(m,float(np.hypot(X-U,Y-V)[0]))          # the library while it scrolls
     if any(0<=t-CUTT[j]<.27 for j in(0,2,4)):m=max(m,32.)          # a piece is being eaten away
     if b27-.45<t<b27+2*BT+.5:m=max(m,20.)          # clips stand up and lie down
+    if 2.6<t<4.45:m=max(m,32.)          # cards fly to the library
     if 5.05<t<6.02:m=max(m,56.)          # the first clips fly close by
+    if 9.25<t<10.55:m=max(m,38.)          # the studio clips fly to their levels
+    if b32-.24<t<b32+.06:m=max(m,52.)          # the floating rows snap together
     if b35+.25<t<b36+1.45:m=max(m,28.)          # clips circle the monitor
     air_=t<.8 or 2.45<t<4.5 or 4.6<t<7.5 or WL-.45<t<b24+.2 or b26<t<b27+.4 or b28-.1<t<b29+.05 or HT0<t<TLAND+.1 or b31+.2<t<b32+.35 or b35<t<b36+1.4;return int(clamp(math.ceil(m/(4. if m<18 else 3.2)),5 if air_ else 3,96))
 def frame(n,smp=None,post=True):

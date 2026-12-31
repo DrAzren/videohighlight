@@ -144,8 +144,8 @@ def g_blade(c,cam,tl,t,T):
     for k,x in enumerate(CUTT):
         q=t-x
         if not 0<=q<.9:continue
-        u=tl.u(RAW0+CUTS_[k]);P0=tl.pl.at(u,v+h*.45,20);curtain(c,cam,tl,u,v-30,v+h+130,430,.44*hit(t,x,8));sparks(c,cam,along(tl,u,v-10,v+h+10,230,80+k),q,230,80+k,1250,.75,1900,tl.pl.N,1.25,GOLDL,2.3,glint=.05);ring(c,cam,tl.pl.lift(12),u,v+h/2,q,520,.5,GOLD,9,.7,asp=.62)
-        if q<.45:X,Y,_=cam.pt([P0]);flare(c,X[0],Y[0],300,.22*hit(t,x,10),streak=1.7)
+        u=tl.u(RAW0+CUTS_[k]);P0=tl.pl.at(u,v+h*.45,20);curtain(c,cam,tl,u,v-30,v+h+130,300,.34*hit(t,x,9));sparks(c,cam,along(tl,u,v-10,v+h+10,230,80+k),q,230,80+k,1250,.75,1900,tl.pl.N,1.25,GOLDL,2.3,glint=.05);ring(c,cam,tl.pl.lift(12),u,v+h/2,q,520,.5,GOLD,9,.7,asp=.62)
+        if q<.45:X,Y,_=cam.pt([P0]);flare(c,X[0],Y[0],240,.18*hit(t,x,11),streak=1.7)
     q=t-KB-.13
     if 0<=q<.5:
         for d in(26.64-116+RAW0,):ring(c,cam,tl.pl.lift(12),tl.u(RAW0+CUTS_[-1]),v+h/2,q,760,.5,TEAL,10,.55,asp=.6)
@@ -232,6 +232,10 @@ def g_trans(c,cam,tl,t,T):
     for x in CUTS:
         q=t-(x['T']-T0)
         if x['kind'] in('whip','punch','flash','leak','xf') and -.05<=q<.45:spill(c,cam,t,x,q)
+        elif x['kind']=='cut' and b27<x['T']-T0<b28 and 0<=q<.8:          # a plain cut gets a small light of its own, on the beat
+            u=tl.u(x['T']);w=next((s['t1']-s['t0'] for s in SHOTS if abs(s['t0']-x['T'])<.02),.6)*tl.pps
+            with on(c,cam,tl.pl.lift(12)):neon(c,u,v,w,h,GOLD,.26*math.exp(-q*4.2))
+            ring(c,cam,tl.pl.lift(16),u+w/2,v+h/2,q,430,.7,GOLD,10,.8,asp=.62);sparks(c,cam,along(tl,u,v,v+h,130,951,18),q,130,951,1150,.75,1700,tl.pl.N,1.2,GOLDL,3.);curtain(c,cam,tl,u,v-10,v+h+20,210,.34*hit(t,x['T']-T0,7))
 def speed_at(T):
     i=next((i for i,s in enumerate(SHOTS) if s['t0']<=T<s['t1']),None)
     if i is None:return 1.
