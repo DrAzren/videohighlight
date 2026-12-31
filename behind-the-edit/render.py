@@ -3,25 +3,25 @@ import sys,time,subprocess
 from glow import *
 FPS=60;N=int(round(END*FPS))
 WS=Sheet();TS=Sheet();FS=Sheet();cv2.setNumThreads(1);_ac=np.zeros((H,W,4),np.uint16);VIG3=cv2.merge([VIG]*3)
-FX=Sheet();LK=[(b22,.0),(b24,.9),(b27,2.05),(b28,.0),(b30,.9),(b31,3.6)]          # soft leaks of light where one scene gives way to the next: moment, second of the clip
+FX=Sheet();LK=[(b24,.9),(bT,2.05),(b30,.9),(b31,3.6)]          # soft leaks of light where one scene gives way to the next: moment, second of the clip
 def samples(n):          # more sub-frames when the picture moves fast
     t=n/FPS;p,q=camera(t),camera(t+.5/FPS);a,b_=tline(t),tline(t+.5/FPS)
     P_=[(0,-600,0),(400,-300,0),(0,200,200),(-400,100,100)];X,Y,Z=p.pt(P_);U,V,_=q.pt(P_);m=float(np.max(np.hypot(X-U,Y-V)[Z>50])) if (Z>50).any() else 0
-    u=a.T(120.);X,Y,Z=p.pt([a.pl.at(120.,300)]);U,V,_=q.pt([b_.pl.at(b_.u(u),300)]);m=max(m,float(np.hypot(X-U,Y-V)[0]) if t>2.7 else 0)
-    if 4.2<t<5.3:X,Y,Z=p.pt([(300,-600,0)]);U,V,_=q.pt([(300,-600-scroll(t+.5/FPS)+scroll(t),0)]);m=max(m,float(np.hypot(X-U,Y-V)[0]))          # the library while it scrolls
-    if any(0<=t-CUTT[j]<.27 for j in(0,2,4)):m=max(m,32.)          # a piece is being eaten away
-    if b27-.45<t<b27+2*BT+.5:m=max(m,20.)          # clips stand up and lie down
-    if 2.6<t<4.45:m=max(m,32.)          # cards fly to the library
-    if 5.05<t<6.02:m=max(m,56.)          # the first clips fly close by
-    if 9.25<t<10.55:m=max(m,38.)          # the studio clips fly to their levels
+    u=a.T(120.);X,Y,Z=p.pt([a.pl.at(120.,300)]);U,V,_=q.pt([b_.pl.at(b_.u(u),300)]);m=max(m,float(np.hypot(X-U,Y-V)[0]) if t>TO+.36 else 0)
+    if WHEEL[0]<t<WHEEL[-1]+.3:X,Y,Z=p.pt([(300,-600,0)]);U,V,_=q.pt([(300,-600-scroll(t+.5/FPS)+scroll(t),0)]);m=max(m,float(np.hypot(X-U,Y-V)[0]))          # the library while it scrolls
+    if any(0<=t-CUTT[j]<.27 for j in GO+(3,)):m=max(m,32.)          # a piece is being eaten away
+    if bT+.2<t<bS+.6:m=max(m,20.)          # clips stand up and lie down
+    if cgo(0)<t<cin(14)+.05:m=max(m,30.)          # cards fly to the library
+    if PICK[0]<t<D1+.1:m=max(m,40.)          # the first clips fly close by
+    if WL-LFD<t<WL+1.65:m=max(m,34.)          # the studio clips fly to their levels
     if b32-.24<t<b32+.06:m=max(m,52.)          # the floating rows snap together
     if b35+.25<t<b36+1.45:m=max(m,28.)          # clips circle the monitor
-    air_=t<.8 or 2.45<t<4.5 or 4.6<t<7.5 or WL-.45<t<b24+.2 or b26<t<b27+.4 or b28-.1<t<b29+.05 or HT0<t<TLAND+.1 or b31+.2<t<b32+.35 or b35<t<b36+1.4;return int(clamp(math.ceil(m/(4. if m<18 else 3.2)),5 if air_ else 3,96))
+    air_=t<.8 or TO<t<cin(14)+.05 or PICK[0]<t<D1+.5 or WL-.6<t<b24+.2 or b26<t<bT+.4 or bS-.1<t<b29+.05 or HT0<t<TLAND+.1 or b31+.2<t<b32+.35 or b35<t<b36+1.4;return int(clamp(math.ceil(m/(4. if m<18 else 3.2)),5 if air_ else 3,96))
 def frame(n,smp=None,post=True):
     t=n/FPS;nf=n//2
-    if b37-1e-6<=t<b40-1e-6:return master(2961+(n-round(b37*FPS))//2)[0]
-    if t>=b40-1e-6:
-        g=ending(t,endpic(n));q=t-b40;f=g.astype(np.float32);return np.clip(f+bloom(g,.40)+grain(n,.55*ss(q/.6))[...,None],0,255).astype(np.uint8)
+    if b37-1e-6<=t<CL-1e-6:return master(2961+(n-round(b37*FPS))//2)[0]          # the finished recap itself, frame for frame
+    if t>=CL-1e-6:
+        g=ending(t,endpic(n));q=t-CL;f=g.astype(np.float32);return np.clip(f+bloom(g,.40)+grain(n,.55*ss(q/.6))[...,None],0,255).astype(np.uint8)
     behind(t+.25/FPS,nf);k=smp or samples(n);_ac[:]=0
     for i in range(k):
         world(WS.c,t+(i+.5*(k>1))/k*.5/FPS if k>1 else t,nf);cv2.add(_ac,WS.a,_ac,dtype=cv2.CV_16U)
@@ -35,7 +35,7 @@ def frame(n,smp=None,post=True):
     TS.c.clear(0);words(TS.c,t);a=TS.a;y=np.nonzero(a[...,3].max(1))[0]
     if len(y):s=slice(y[0],y[-1]+1);a=a[s].astype(np.float32);f[s]=f[s]*(1-a[...,3:]/255)+a[...,:3]
     return cv2.add(f,0,dtype=cv2.CV_8U)
-def endpic(n):return master(int(clamp(3201+(n-round(b40*FPS))//2,3201,3212)))[1]          # the recap's own last picture, before its own end card starts
+def endpic(n):return master(2961+round((CL-b37)*30)-1)[1]          # its last picture stands still while it goes dark
 if __name__=='__main__':
     m,out,*a=sys.argv[1:]
     if m=='still':

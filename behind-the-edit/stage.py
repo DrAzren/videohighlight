@@ -4,8 +4,10 @@ import sys
 RC=os.path.join(HERE,'..','recap');sys.path.insert(0,RC)
 from edl import b
 PJ=json.load(open(os.path.join(AS,'project.json')));TK=dict(np.load(os.path.join(AS,'tracks.npz')));HZ=120
-T0=b(20);END=60.                                        # this film runs on the last minute of the recap's soundtrack, note for note
+T0=b(18);END=60.                                        # while the timeline plays, second t of this film is second T0+t of the recap
 B=lambda bar,beat=0:b(bar,beat)-T0                      # bar and beat of the recap -> seconds here
+def heard(t):          # the second of the recap's soundtrack that is heard at t: bars 16-17 under the title, bars 20-37 without a break under the edit, bar 39 to the end under the closing titles
+    return b(16)+t if t<B(20) else T0+t if t<B(38) else b(39)-B(38)+t
 SHOTS=[s for s in PJ['shots']];SID={s['id']:s for s in SHOTS};LAY=PJ['layers']
 CO=dict(v1=('#56708c','#2a3441'),ov=('#6a78b8','#2b3152'),t1=('#e3b75f','#c9973f'),t2=('#b8955a','#8f6f38'),fx=('#8d7bbb','#5d4f86'),lk=('#7a6aa8','#463b69'),a1=('#8fe6d6','#17443f'),a2=('#9fb6ff','#26365f'),a3=('#cfe8c2','#34492f'),a4=('#ffbca5','#6a3529'),a5=('#ffb6c8','#5e3140'))
 NAMES=dict(t1='T1',t2='T2',fx='FX',lk='LK',ov='V2',v1='V1',a1='A1',a2='A2',a3='A3',a4='A4',a5='A5')
@@ -78,14 +80,14 @@ def panel(c,w,h,r=22,a=1.,top='#1d2026',bot='#131519',edge=.10,sh=1.):
     c.drawRRect(rr(.8,.8,w-1.6,h-1.6,r-.8),_edge(w,h,edge*a))
 def _edge(w,h,e):p=grad(0,0,w*.2,h,[('#fff0cf',e*2.4),('#ffffff',e*.7),('#ffffff',e*.45)],[0,.25,1]);p.setStyle(skia.Paint.kStroke_Style);p.setStrokeWidth(1.6);return p
 MW,MH,MX,MY=580,1106,20,62          # monitor panel, and where the 540 x 960 picture sits in it
-def monitor(c,img,T,play=True,a=1.,prev=None,wipe=None,lum=1.,glowa=0.,tot=113.6,ui=1.,title='Preview',rim=0.):
+def monitor(c,img,T,play=True,a=1.,prev=None,wipe=None,lum=1.,glowa=0.,tot=113.6,ui=1.,title='Preview',rim=0.,btn=0.):
     """img: the picture. wipe: (second picture, 0..1): everything left of the gold line shows the second one"""
     if ui>0:
         panel(c,MW,MH,24,a*ui)
         if rim>0:          # its frame glows with the music
             for w_,b_ in((26,.05),(12,.12),(4.2,.40)):c.drawRRect(rr(.8,.8,MW-1.6,MH-1.6,23),P(GOLD,clamp(b_*rim),w=w_,blend=ADD))
         text(c,title,MX+4,42,27,INK2,a*ui,UIB);text(c,'1080 × 1920',MW-MX-4,42,24,INK3,a*ui,al=1)
-        y=MY+960+50;text(c,tc(T),MX+4,y,30,GOLD,a*ui,UIB,tn=True);text(c,tc(tot),MW-MX-4,y,27,INK3,a*ui,tn=True,al=1);icon(c,'pause' if play else 'play',MW/2,y-10,34,INK,a*ui);c.drawRect(R(MX,MY+965,540,3),P('#ffffff',.14*a*ui));c.drawRect(R(MX,MY+965,540*clamp(T/tot),3),P(GOLD,.95*a*ui))
+        y=MY+960+50;text(c,tc(T),MX+4,y,30,GOLD,a*ui,UIB,tn=True);text(c,tc(tot),MW-MX-4,y,27,INK3,a*ui,tn=True,al=1);(c.drawCircle(MW/2,y-10,24+19*btn,P(GOLD,.20*btn*a*ui)),c.drawCircle(MW/2,y-10,24+19*btn,P(GOLDL,.95*btn*a*ui,w=2.6))) if btn>.01 else None;icon(c,'pause' if play else 'play',MW/2,y-10,34+12*btn,mixc(INK,GOLDL,btn),a*ui);c.drawRect(R(MX,MY+965,540,3),P('#ffffff',.14*a*ui));c.drawRect(R(MX,MY+965,540*clamp(T/tot),3),P(GOLD,.95*a*ui))
     if glowa>0:lit(c,glow('#8a7a5a',1.4),MX-300,MY-240,1140,1440,glowa*.35)
     c.save();c.clipRRect(rr(MX,MY,540,960,10*ui),True)
     c.drawRect(R(MX,MY,540,960),P('#050506'))

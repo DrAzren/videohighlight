@@ -15,8 +15,8 @@ def _follow(x,up,dn):
     for i,q in enumerate(x):v+=(q-v)*(up if q>v else dn);o[i]=v
     return o
 _low=TK['low']/np.percentile(TK['low'],99.5);KICK_=_follow(np.clip(_low,0,1.2),.75,.055);_all=(TK['score']+TK['hook']);_all=_all/np.percentile(_all,99.5);LOUD_=_follow(np.clip(_all,0,1.2),.30,.03);_I=np.arange(len(KICK_))
-def kick(t):return float(np.interp((T0+t)*HZ,_I,KICK_))
-def loud(t):return float(np.interp((T0+t)*HZ,_I,LOUD_))
+def kick(t):return float(np.interp(heard(t)*HZ,_I,KICK_))
+def loud(t):return float(np.interp(heard(t)*HZ,_I,LOUD_))
 # ------------------------------------------------------------------ many small lights in one call
 def _white(a):q=np.clip(a,0,1)*255;return skia.Image.fromarray(np.dstack([q]*4).round().astype(np.uint8).copy(),colorType=skia.kBGRA_8888_ColorType,alphaType=skia.kPremul_AlphaType).withDefaultMipmaps()
 @functools.lru_cache(1)
