@@ -154,7 +154,7 @@ def g_wall(c,cam,tl,t,T):
     for l in WCL:
         k=int(l['id'][1:]);L=LLAND[l['id']];q=t-L;v,h=tl.lane(tl.nl-1-l['lane']) if tl.nl>4 else tl.v['ov'];w=(l['t1']-l['t0'])*tl.pps;C=tl.pl.at(tl.u(l['t0'])+min(w/2,300),v+h/2,10+(12+l['lane']*14));tx,ty=MX+(k%3)*180,MY+(k//3)*192
         if L-.40<t<L+.04:trail(c,cam,lambda q_:wallpos(l,clamp((q_-L+.40)/.40),tl,t)[0],min(t,L),.18,30,GOLD if k%3 else VIO,.65,11)
-        if 0<=q<.55:
+        if 0<=q<.55 and T<46:          # only while the fifteen are on the monitor
             a=(1-q/.55)**1.6;B_=mp.at(tx+90,ty+96,6);s=np.linspace(0,1,18)[:,None];hd=ss(q/.16);Q=C+(B_-C)*s*hd+np.array([0,-70,150.])*np.sin(math.pi*s*hd);ribbon(c,cam,Q,9,GOLD if k%3 else TEAL,.75*a,edge=np.ones(18)*.9)
             with on(c,cam,mp.lift(3)):
                 for w_,b_ in((14,.16),(3.2,.95)):c.drawRect(R(tx+2,ty+2,176,188),P(GOLDL,b_*(1-ramp(q,.12,.5))*ramp(q,.03,.10),w=w_,blend=ADD))

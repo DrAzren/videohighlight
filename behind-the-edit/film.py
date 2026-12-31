@@ -425,7 +425,7 @@ def sound(c,cam,tl,t,T,A,Z):
                     q=t-HOOKC;w=(19.6-14.97)*tl.pps;pl=Plane(tl.pl.at(tl.u(14.97)+3+30*q,v+900*q*q,10-80*q),tl.pl.U*math.cos(.25*q)+tl.pl.V*math.sin(.25*q),tl.pl.V*math.cos(.25*q)-tl.pl.U*math.sin(.25*q));al=1-ramp(q,.12,.5)
                     if al>0:slab(c,cam,pl,w,H,8*al,aclip(w,H,'',HOOKX,14.97,tl.pps,'a1',REF['hook'],a=al),a=al)
             if a['bus']=='score':fin=.55*ramp(t,b26+1.05,b26+1.35) if t<b27 else .27
-            w=(t1-t0)*tl.pps;A0=max(t0,A-1);W1=min(t1,Z+1)-A0;fl=.5*math.exp(-max(t-L,0)*7) if t<L+.7 else 0
+            w=(t1-t0)*tl.pps;A0=max(t0,A-1);W1=min(t1,Z+1)-A0;fl=.5*math.exp(-(t-L)*7) if L<=t<L+.7 else 0;ar=ss(ramp(t,L-.24,L-.08))
             if A0>t0:fin=0.
             if t1>Z+1:fout=0.
             nm='Soundtrack' if a['bus']=='score' else 'Opening music' if tl.pps>40 else ''
@@ -433,7 +433,8 @@ def sound(c,cam,tl,t,T,A,Z):
                 if a['bus']=='hook':t1=min(t1,12.8);W1=min(t1,Z+1)-A0;fout=0.
                 else:t0=12.8;A0=max(t0,A-1);W1=min(t1,Z+1)-A0;fin=0.
                 if W1<=0:continue
-            slab(c,cam,Plane(tl.pl.at(tl.u(A0),v,up+zr['a1']),tl.pl.U,tl.pl.V),W1*tl.pps,H,min(up,8),aclip(W1*tl.pps,H,nm if A0==t0 or tl.pps<40 else '',HOOKX if a['bus']=='hook' else TK['score'],A0,tl.pps,'a1',REF[a['bus']],gen=g,flash=fl,fin=fin,fout=fout,sel=float(b26+.3<t<b26+1.3 and a['bus']=='hook') ),side='#0a2320',part=part)
+            slab(c,cam,Plane(tl.pl.at(tl.u(A0),v,up+zr['a1']),tl.pl.U,tl.pl.V),W1*tl.pps,H,min(up,8),aclip(W1*tl.pps,H,nm if A0==t0 or tl.pps<40 else '',HOOKX if a['bus']=='hook' else TK['score'],A0,tl.pps,'a1',REF[a['bus']],gen=g,flash=fl,fin=fin,fout=fout,sel=float(b26+.3<t<b26+1.3 and a['bus']=='hook'),a=ar),side='#0a2320',part=part,a=ar)
+            if ar<1 or t<L+.25:ribbon(c,cam,tl.pl.lift(up+10).at(np.linspace(-tl.hw,tl.hw,40)[:,None],v),9,TEAL,.9*ar*(1-ramp(t,L,L+.25)),'#E8FFFA',edge=np.ones(40)*.9)
             if t>=b26 and part=='face' and t<b27:blade(c,cam,tl.pl.lift(14),tl.u(14.97),v,H,t-HOOKC)
             continue
         if t<L-.22:continue
