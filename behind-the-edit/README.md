@@ -17,7 +17,7 @@ Rebuild order (media goes in `../work`, which is not in git; needs the recap bui
 | 5 | `python3 sound.py` | `../work/bte/mix_bte.wav` |
 | 6 | `./master.sh` | final MP4 |
 
-With the project package, steps 1 to 5 are already done or are done by one script: unpack it, put the recap MP4 (version 13) in `work/out`, run `./restore.sh`, then `./master.sh`.
+With the project package, steps 1 to 5 are already done or are done by one script: unpack both zip files into the same folder, put the recap MP4 (version 13) in `work/out`, run `./restore.sh`, then `./master.sh`.
 
 - `film.py`: the choreography. Camera poses, what happens when, captions and the closing screen. Change the film here.
 - `glow.py`: the light and particles of every scene. `fx.py`: the tools it uses (sheets of light, ribbons, dots, rings). `lights.py`: prepares the generated light clips.
