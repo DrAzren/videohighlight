@@ -370,6 +370,7 @@ def g_ring(c,cam,tl,t,T):
     if 0<=q<1.6:X,Y,_=cam.pt([mp.at(MW/2,MH/2,0)]);f=1-ss(ramp(t,b36+1.3,b37-.5));ring(c,cam,mp.lift(-20),MW/2,MH/2,q,1500,1.2,GOLD,24,.75*f);speedlines(c,q+.03,.95,float(X[0]),float(Y[0]),80,99,.8*f,r0=420)
 # ------------------------------------------------------------------ the closing title: the light of the whole year gathers into one number
 Z2=300.
+L2=b41+BT/2          # when the second closing title starts
 @functools.lru_cache(1)
 def grains():          # places inside the figures 2026
     m=Sheet(1080,420);m.c.clear(0);text(m.c,'2026',540,330,Z2,'#ffffff',1,DISP,-.012,al=.5);a=m.a[...,3]>140;y,x=np.nonzero(a);r=np.random.default_rng(7);e=np.nonzero(cv2.morphologyEx(a.astype(np.uint8),cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8)));i=r.choice(len(x),2300,False);j=r.choice(len(e[0]),1500,False)
@@ -394,15 +395,15 @@ def ending(t,under):
         with on(c,cam,pl.lift(1)):
             text(c,'2026',0,0,Z2*s_,'#FFF6DF',.75*math.exp(-max(q-1.05,0)*5)*al,DISP,-.012,al=.5)
             for v in(x,x2):sheen(c,'2026',0,0,Z2,DISP,v,.95*out,track=-.012)
-        for h in(b41,b42):q2=t-h;ring(c,cam,pf,0,0,q2,1250,.8,GOLD if h==b41 else TEAL,12,.5*out)
+        for h in(L2,b42):q2=t-h;ring(c,cam,pf,0,0,q2,1250,.8,GOLD if h==L2 else TEAL,12,.5*out)
         for j in range(9):          # small lights run along the edges of the figures
             v=(q*.55+hsh(j,6))%1.;G=grains()[2300+int(hsh(j+int(q*.55+hsh(j,6)),3)*1499)];X,Y,_=cam.pt([(G[0],G[1]+100,4)]);z=34*math.sin(math.pi*v);dots(c,X,Y,X,Y,np.array([z]),np.array([.95*al*math.sin(math.pi*v)]),ink('#FFF6DF'),3)
     g=eo(ramp(q,.85,1.45));c.drawRect(R(W/2-400*g,y0+64,800*g,3),grad(W/2-400,0,W/2+400,0,[(GOLD,0),(GOLD,out),(GOLD,0)]))
-    swap=b41-.16-b40
-    for i,(s_,d) in enumerate((('A YEAR OF STORIES,',BT*1.5),('IMPACT & INSPIRATION',BT*2))):
-        k_=eo(ramp(q,d-.06,d+.46));o=ei(ramp(q,swap+i*.03,swap+.22+i*.03),2);line(c,s_,y0+158+i*78,56,k_,o,out,INK)
+    swap=L2-.25-b40          # the first title is gone before the next line comes
+    for i,(s_,d) in enumerate((('A YEAR OF STORIES,',BT*1.5),('IMPACT & INSPIRATION',BT*1.75))):
+        k_=eo(ramp(q,d-.06,d+.46));o=ei(ramp(q,swap+i*.03,swap+.17+i*.03),2);line(c,s_,y0+158+i*78,56,k_,o,out,INK)
     for i,(s_,beat) in enumerate((('365 DAYS.',0),('COUNTLESS STORIES.',1),('ONE PURPOSE.',2))):
-        tb=b41+beat*BT;k_=eo(ramp(t,tb-.05,tb+.40));line(c,s_,y0+158+i*82,58,k_,0,out,GOLDL if i==2 else INK,gold=i==2)
+        tb=L2+beat*BT;k_=eo(ramp(t,tb-.05,tb+.40));line(c,s_,y0+158+i*82,58,k_,0,out,GOLDL if i==2 else INK,gold=i==2)
         if 0<=t-tb<.8:Q=Plane((0,(158+i*82-20)+100-0,0),(1,0,0),(0,1,0));[sparks(c,cam,(gx*(230 if i!=1 else 380),(158+i*82-20)+100-0,20),t-tb,34 if i<2 else 70,1600+i*2+gx,820,.75,500,(gx,-.2,.4),.8,GOLDL,2.8,2.4,.8*out) for gx in(-1,1)]
     return BK.a[...,:3]
 def line(c,s,y,size,k,o,out,col,gold=False):
