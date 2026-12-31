@@ -24,4 +24,5 @@ With the project package, steps 1 to 5 are already done or are done by one scrip
 - `stage.py`: the monitor, library and timeline. `parts.py`: standing waveform, blade, markers and the tool panels. `engine.py`: camera, planes, text, light.
 - `sound.py`: the recap's soundtrack from 0:53.4 to its end, sample for sample, with light interface sounds under it.
 - `python3 render.py still OUT.jpg 4 .5 1.5 8.4 12.0 32.3` previews single moments; `python3 render.py range OUT.mp4 0 600 .3 2 2` renders a small, quick preview of frames 0 to 600.
+- `python3 flash.py FILM.mp4` checks that the film has no more than three large flashes in any second, which is the limit for light-sensitive viewers. Run it after every change to the light.
 - Time in the film is `t`; time in the recap is `T0 + t` while the timeline plays, so what is seen is what is heard.
